@@ -1,0 +1,214 @@
+\documentclass[oneside, phd, openany]{BYUPhys}
+\usepackage{amssymb}
+\usepackage{physics}
+\usepackage[colorlinks=true, urlcolor=blue]{hyperref}
+\usepackage[capitalize]{cleveref}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{pdfpages}
+\usepackage{enumitem}
+\usepackage[backend=biber, style=phys]{biblatex}
+
+\addbibresource{my_library.bib}
+
+\hypersetup{pdfpagemode=UseNone}
+
+\setlength{\headheight}{15pt}
+\setlist[itemize]{itemsep=3pt, topsep=3pt}
+% Your name
+  \Author{J. Nicholas Porter}
+
+% Enter the year your thesis is approved (for senior thesis or capstone)
+  \Year{2026}
+
+% If you have a long title, split it between multiple lines using the \\ command
+  \Title{Bragging About Diffraction:\\Three-dimensional Structural Microscopy via Coherent X-ray Scattering Analysis}
+
+% Your research advisor
+\AdvisorTitle{Chair}
+  \Advisor{Richard Sandberg}
+
+% For honors theses, enter the name of the honors Representative
+% The text of your abstract
+  \Abstract{
+    abstract
+  }
+
+ \Keywords{Bragg coherent diffraction imaging, materials science, computational imaging, high-dimensional optimization, physics education}
+
+% Acknowledge those who helped and supported you
+  \Acknowledgments{
+    Something sappy.
+    % Thanks to Logen for that one conversation that gave me deeper insight into photon-matter interactions.
+  }
+
+%% The members of your committee (masters only need A and B, PhD need all 4)
+ \MemberA{David Allred}
+ \MemberB{Brandon Campbell}
+ \MemberC{Ross Harder}
+ \MemberD{Benjamin Frandsen}
+%
+
+\begin{document}
+
+% Start page counting in roman numerals
+\frontmatter
+
+% This command makes the formal preliminary pages.
+% You can comment it out during the drafting process if you want to save paper.
+\makepreliminarypages
+
+% Make the table of contents.
+\tableofcontents
+\listoffigures
+\listoftables
+
+% Start regular page counting at page 1
+\mainmatter
+
+\chapter{Introduction} \label{ch:intro}
+    
+\section{Strain and Structure}
+    Human history is often categorized by our mastery of certain materials: the stone age, copper age, bronze age, and iron age. The tools made from each of these materials had a lasting and qualitative impact on the societies of their respective periods. For the same reason some have referred to the late 20th and early 21st century as ``the silicon age.''\autocite{chabal_fundamental_2001} Much of this history has hinged on a macroscopic understanding of properties such as malleability, oxidation, and conductivity. We now know that these and many other materials properties are the accumulated effects of an incredibly large number of incredibly small interactions. Modern materials science is an inherently multiscale field of study.
+    
+    The basic unit of any crystalline material is the unit cell. By tiling the unit cell, one may calculate (albeit tediously) the exact position of each atom in an ideal crystal, \textit{ad infinitum}. Such calculations are impossible in reality, however, due to stress-induced lattice distortions present in any real crystal. These distortions can be quantified using a three dimensional vector field $\mathbf{u}$ that describes the displacement of atoms from their original or ``ideal'' locations relative to some reference. Strain represents non-uniformity in this atomic displacement field, and is defined as a tensor $\varepsilon$,
+    \begin{equation}
+        \mathbf{\varepsilon} = \frac{1}{2}\bqty{J\mathbf{u} + \pqty{J\mathbf{u}}^T} = \mqty[
+        \pdv{u_x}{x} & \frac{1}{2}\pqty{\pdv{u_y}{x} + \pdv{u_x}{y}} & \frac{1}{2}\pqty{\pdv{u_z}{x} + \pdv{u_x}{z}}
+        \\
+        \frac{1}{2}\pqty{\pdv{u_x}{y} + \pdv{u_y}{x}} & \pdv{u_y}{y} & \frac{1}{2}\pqty{\pdv{u_z}{y} + \pdv{u_y}{z}}
+        \\
+        \frac{1}{2}\pqty{\pdv{u_x}{z} + \pdv{u_z}{x}} & \frac{1}{2}\pqty{\pdv{u_y}{z} + \pdv{u_z}{y}} & \pdv{u_z}{z}
+        ],
+    \end{equation}
+    where $J$ is the Jacobian operator, and $(x,y,z)$ are the axes of a 3D Cartesian space.\autocite{slaughter_linearized_2002} The diagonal terms of $\varepsilon$ describe compression or expansion along their respective axes, while its off-diagonal terms describe shearing. Because the shear terms are redundant ($\varepsilon_{ij}=\varepsilon_{ji}$), $\varepsilon$ is sometimes referred to as a six-component strain tensor. 
+    
+    In order to minimize the total internal energy, strained crystals often restructure themselves around defects. Such defects effectively concentrate strain into small regions of abrupt change and allow the remainder of the crystal to relax. Crystal defects are often categorized by their dimensionality, for example, point defects (single-atom vacancies or inclusions), line defects (dislocations), and surface defects (stacking faults and grain boundaries). Most metals and ceramics naturally produce so many line and surface defects that they are considered polycrystalline, i.e. composed of many small crystal grains. 
+    
+\section{Coherent Diffraction Imaging}
+    Observation is a critical part of scientific inquiry. Since human beings are only equipped to directly observe a tiny fraction of what the universe holds, a major imperative for scientists is the continual development of indirect observation methods. In microscopy, for example, we were once limited by the focusing, resolution and sensitivity of the human eye. The invention of the compound microscope extended the eye's focusing ability by several orders of magnitude. Later inventions such as film and digital photography eventually improved upon the eye's resolution and spectral sensitivity.
+    
+    However, even these tools can not overcome constraints imposed by the wavelike physics of light. The maximum resolution of a lens-based imaging system is determined by the angle subtended by the objective lens relative to the object of interest---a tighter focus can resolve smaller objects. In addition, the minimum feature size that can theoretically be resolved in any imaging system is proportional to the illuminating wavelength. Unfortunately, these two constraints work against each other. Light at very short (x-ray) wavelengths generally interacts very little with matter, which makes tight-focusing lenses nearly impossible to manufacture. In only a few lifetimes, the limiting factor in micro-observation has shifted from biological to technological, and finally to physical. 
+    
+    In order to optimize for both the wavelength and diffraction limits we must turn to lensless techniques such as coherent diffraction imaging (CDI). Because light propagation is unitary (invariant under time reversal) the same equations that govern propagation forward in time can also be used to reconstruct an earlier light field from a later one. Thus, we may obtain the image of an object (i.e. the light field immediately after interaction) by backpropagating its diffraction pattern (i.e. the light field some distance downstream):
+    \begin{equation}\label{eq:prop}
+        \Psi(\mathbf{q}) = P_z\bqty{\psi(\mathbf{r})},
+    \end{equation}
+    where $\psi(\mathbf{r})$ is the complex exit wave as a spatial function in the object plane, $\Psi(\mathbf{q})$ is the complex diffraction pattern in the detection plane, and $P_z$ represents propagation of some distance $z$. 
+    
+    In the far-field limit, the $P_z$ operator may be expressed,
+    \begin{align}\label{eq:fraunhofer}
+        \Psi(\mathbf{q}) = -\frac{i k e^{ikz}}{2 \pi z} \iint_{-\infty}^{\infty} \psi(\mathbf{r}) e^{-i\frac{k}{z}(\mathbf{r\cdot q})} \,d\mathbf{r},
+    \end{align}
+    where $k$ is the illuminating wavenumber, and $z$ is assumed to be along a direction orthogonal to the planes of $\mathbf{r}$ and $\mathbf{q}$. This is generally the preferred propagation model for CDI due to its expressing of the diffraction pattern as a Fourier transform of the exit wave:
+    \begin{equation}
+        \Psi(\mathbf{q}) = C \mathcal{F}\bqty{\psi(\mathbf{r})}_{\mathbf{r}\to\frac{k}{z}\mathbf{q}}.
+    \end{equation}
+    In this limit, therefore, reconstructing $\psi$ is as simple as taking the inverse Fourier transform of $\Psi$.
+    
+    Unfortunately, an image sensor does not measure the full amplitude and phase profile of a light field, but rather its intensity. While amplitude can easily be calculated as the square root of intensity, the phase profile of that diffraction pattern is completely lost. This is known as ``the phase problem,'' and it prevents backpropagation as shown in [placeholder]. In optimization terms, the problem is underconstrained and therefore open to significant ambiguity.
+    
+    The ambiguity can be resolved, however, by imposing \textit{assumed} constraints, such as the ``compact support'' constraint, which underlies the first phase retrieval algorithm,\autocite{gerchberg_practical_1972} commonly known today as error reduction (ER).\autocite{fienup_phase_1982} This method assumes that the object of interest is illuminated in isolation, and therefore that the edges of the image plane (the support region) may be set to zero. 
+    
+\section{Bragg Coherent Diffraction Imaging}
+        The entire field of x-ray crystallography is founded on Bragg's law which states *equation*. The space of an atomic planes, as discussed in the previous section, is only constant in an ideal crystal-- that is, one that is infinite and strain free. In reality, the Bragg condition is partially satisfied over a narrow range of $d$, $\lambda$, or $\theta$. The exact distribution of reflected light around the Bragg Condition is determined by the surface of the crystal and its atomic displacement field. Furthermore, by rocking the crystal (typically by no more than half a degree in either direction) and measuring the diffraction pattern at many steps along the way, we end up with a three dimensional diffraction pattern which fortuitously can be inverted to produce a full three dimensional image of the object. To understand why this is the case, we must consider the geometry of reciprocal space.
+        
+        The Fourier transform of a lattice is another lattice. A crystal can be described equally well by its lattice in direct space or its lattice in reciprocal space. 
+        
+        Assuming kinematic scattering, the reflected wave vector must have the same magnitude as the incident wave vector though its direction is undetermined. The locus of all possible reflections therefore defines a sphere in k-space known as the Ewald sphere. Since k-space is also the same as reciprocal space, the crystal's reciprocal lattice can be overlaid 
+    
+    \begin{itemize}
+        \item Geometric description (Ewald sphere)
+        \item Small-angle tomography
+        \item Full derivation (following \textcite{godard_use_2021})
+        \item The reason we use the electron density as the starting point is because, when the light interacts with the crystal, the photon wave functions collapse to that exact distribution. In other words, the light field \textit{is} the electron density field.
+        \item Multipeak BCDI
+    \end{itemize}
+    
+\section{Laue Diffraction Microscopy}
+    \begin{itemize}
+        \item Geometric description (Ewald shell)
+        \item Relationship to Bragg scattering 
+        \item scope vs resolution tradeoff
+    \end{itemize}
+\section{Overview}
+
+    This thesis describes my contributions to x-ray crystallography and material science via Bragg coherent diffraction imaging. 
+    -describe each paper
+    
+\chapter{Adaptively coupled phase retrieval in multi-peak Bragg coherent diffraction imaging} \label{ch:cpr}
+	In an ideal BCDI experiment, only the crystal(s) of interest would satisfy the Bragg condition. In practice, however, the experimenter has little control over what the x-ray beam illuminates before and after the intended target. If an unintentionally illuminated crystal happens to satisfy the Bragg condition at nearly the same orientation as the targeted crystal, it may cast its own reflection onto the detector, corrupting the measurement. In multi-peak BCDI, however, the redundancy offered by the separate Bragg peaks makes it possible to detect and remove these ``alien'' peaks algorithmically. The following article describes an algorithm I developed for adaptively masking out measured regions that are likely to contain aliens, as well as other spurious artifacts that may corrupt an otherwise useful measurement.
+    
+    \fullcite{porter_adaptively_2026}
+    \includepdf[pages=-]{article_imports/jnp_jac_2026}
+
+\chapter{Cohere---A Computing Solution for Coherent Diffraction Imaging Reconstruction} \label{ch:cohere}
+    The Cohere software package was developed primarily by Barbara Frosik for APS sector 34. Cohere is designed to provide a full data-processing pipeline for BCDI experiments. My most significant contribution to this software was the development and implementation of adaptively coupled phase retrieval algorithms for multipeak BCDI. Additionally, I played a role in developing real-time visualization features, extending compatibility to other beamlines, implementing additional phase retrieval algorithms, and improving the codebase's readability and efficiency. The following article describes the features and usage of Cohere, and represents thousands of hours of collective effort across more than a decade of development.
+    \includepdf[pages=1-]{article_imports/bf_cohere_2026}
+
+\chapter{Coherent diffraction imaging in the undergraduate laboratory} \label{ch:245}
+    In the visible spectrum, the availability of high-quality lenses allows traditional imaging systems to be compact and efficient. The reader almost certainly has multiple diffraction-limited cameras within arms reach.\autocite{blahnik_smartphone_2021} The advantages of CDI only become apparent at very high energies, where quality lenses are much more difficult to manufacture. As a result, even the simplest forms of CDI---as well as the computational tools that enable them---are typically confined to advanced research teams with access to coherent x-ray sources. In the past few years, however, the advanced undergraduate lab course at BYU has begun to implement visible-light CDI as a major part of its optics unit. The following paper describes the curriculum I helped make for that part of the course, as well as a software application that I developed for interactive phase retrieval that allows students to trigger and observe each operation in the iterative algorithm.
+    
+    \fullcite{porter_coherent_2025}
+	\includepdf[pages=2-]{article_imports/jnp_ajp_2025}
+
+\chapter{Contributions to Other Projects} \label{ch:other}
+\section{Au on STO} \label{sec:sto}
+    Because light carries momentum, reflection imparts a force on the reflecting object. While this force is negligible in nearly all humanly-accessible situations, it can have a significant effect on objects with very little mass reflecting a large amount of light. This is the principle behind the theoretical ``solar sail'' method of space propulsion. It also underlies the frustrating habit of fourth-generation synchrotrons to push nanocrystals out of the Bragg condition. This has motivated a host of techniques to stabilize such crystals for BCDI.
+\section{Tabletop HHG ptychography} \label{sec:hhg}
+    \begin{itemize}
+        \item Cite paper only (no need to include full)
+        \item describe ptychography setup and code
+        \item maybe tie into how this helped me with other projects?
+    \end{itemize}
+\section{ESRF ID01 + APS 20-ID} \label{sec:20id}
+    \begin{itemize}
+        \item Describe experiments
+        \item Describe hopefully publication that has come out of it...
+    \end{itemize}
+
+\chapter{Multiscale, multi-material, 3D Microscopy via Combined Bragg/Laue Diffraction} \label{ch:laue-bcdi}
+
+\chapter{Conclusion} \label{ch:next}
+\section{Multigrain BCDI}
+    \begin{itemize}
+        \item Matt's Thesis
+        \item reiterate importance of inter-granular dynamics
+    \end{itemize}
+\section{Dislocation dynamics in polycrystalline samples}
+    \begin{itemize}
+        \item Reiterate possibilities/challenges of polycrystalline samples
+        \item Al micropillars + nanoindenter
+    \end{itemize}
+
+% Start labeling chapters with letters and calling them appendices
+\begin{appendices}
+\chapter{Properties of the Fourier transform} \label{apx:fourier}
+    The Fourier transform is one of the most important mathematical operations invented in the past millennium. Originally designed to model heat diffusion, it is now used in fields as widely separated as signal processing, differential equation analysis, music production, data compression, spectroscopy, and (most pertinent to this work) optical propagation. In this appendix, we briefly review a selection of useful, if sometimes unintuitive, properties of the Fourier transform, specifically the discrete Fourier transform. Most (if not all) of the items given here are essentially restatements or special cases of more formally defined properties such as linearity or the convolution theorem. However, it is instructive to show how these properties manifest in real applications. We shall refer to the direct and reciprocal domains as $D$ and $D'$. Unless otherwise specified, any property that applies in one direction also applies in the other.
+    
+    \begin{table}
+    \centering
+    \begin{tabular}{cc}
+        \toprule
+        Operation or property & Reciprocal version \\
+        \midrule
+        Distance & Frequency \\
+        Too small to resolve & Too large to contain \\
+        Multiplication & Convolution \\
+        Binning & Cropping \\
+        Translation & Phase ramp \\
+        \bottomrule
+    \end{tabular}
+    \end{table}
+        
+\end{appendices}
+
+% Make the bibliography.
+\printbibliography
+
+% Make the index
+\printindex
+
+\end{document}
