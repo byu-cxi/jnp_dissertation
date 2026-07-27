@@ -69,11 +69,22 @@
 \mainmatter
 
 \chapter{Introduction} \label{ch:intro}
+    Observation is a critical part of scientific inquiry. Since human beings are only equipped to directly observe a tiny fraction of what the universe holds, a major imperative for scientists is the continual development of indirect observation methods. In microscopy, for example, we were once limited by the focusing, resolution and sensitivity of the human eye. The invention of the compound microscope extended the eye's focusing ability by several orders of magnitude. Later inventions such as film and digital photography eventually improved upon the eye's resolution and spectral sensitivity.
     
-\section{Strain and Structure}
+    However, even these tools can not overcome constraints imposed by the wavelike physics of light. The maximum resolution of a lens-based imaging system is determined by the angle subtended by the objective lens relative to the object of interest---a tighter focus can resolve smaller objects. In addition, the minimum feature size that can theoretically be resolved in any imaging system is proportional to the illuminating wavelength. Unfortunately, these two constraints work against each other. Light at very short (x-ray) wavelengths generally interacts very little with matter, which makes tight-focusing lenses nearly impossible to manufacture. In only a few lifetimes, the limiting factor in micro-observation has shifted from biological to technological, and finally to physical. 
+    
+    While traditional imaging may be forced to compromise between the wavelength and diffraction limits, some methods are able to optimize for both simultaneously. This thesis describes an investigation into several such techniques. These enable three-dimensional imaging of structural variations within a single nanocrystal buried within a polycrystalline material.
+    
+\section{Materials}
     Human history is often categorized by our mastery of certain materials: the stone age, copper age, bronze age, and iron age. The tools made from each of these materials had a lasting and qualitative impact on the societies of their respective periods. For the same reason some have referred to the late 20th and early 21st century as ``the silicon age.''\autocite{chabal_fundamental_2001} Much of this history has hinged on a macroscopic understanding of properties such as malleability, oxidation, and conductivity. We now know that these and many other materials properties are the accumulated effects of an incredibly large number of incredibly small interactions. Modern materials science is an inherently multiscale field of study.
     
-    The basic unit of any crystalline material is the unit cell. By tiling the unit cell, one may calculate (albeit tediously) the exact position of each atom in an ideal crystal, \textit{ad infinitum}. Such calculations are impossible in reality, however, due to stress-induced lattice distortions present in any real crystal. These distortions can be quantified using a three dimensional vector field $\mathbf{u}$ that describes the displacement of atoms from their original or ``ideal'' locations relative to some reference. Strain represents non-uniformity in this atomic displacement field, and is defined as a tensor $\varepsilon$,
+\subsection{Crystals}
+    Because many materials are naturally crystalline (or polycrystalline), crystals are a major focus in solid state and materials physics. The basic unit of any crystalline material is the unit cell, defined by basis vectors $\bqty{\mathbf{a}_1, \mathbf{a}_2, \mathbf{a}_3}$. We may also define a reciprocal lattice with basis $\bqty{\mathbf{b}_1, \mathbf{b}_2, \mathbf{b}_3}$, such that
+    \begin{equation}
+        \mathbf{a}_i\cdot\mathbf{b}_j = 2\pi\delta_{ij}.
+    \end{equation}
+    
+    By tiling unit cells, one may calculate the exact position of any atom in an ideal crystal. Such calculations are impossible in reality, however, due to stress-induced lattice distortions present in any real crystal. These distortions can be quantified using a three-dimensional vector field $\mathbf{u}$ that describes the displacement of atoms from their original or ``ideal'' locations relative to some reference. Strain represents non-uniformity in this atomic displacement field, and is defined as a tensor $\varepsilon$,
     \begin{equation}
         \mathbf{\varepsilon} = \frac{1}{2}\bqty{J\mathbf{u} + \pqty{J\mathbf{u}}^T} = \mqty[
         \pdv{u_x}{x} & \frac{1}{2}\pqty{\pdv{u_y}{x} + \pdv{u_x}{y}} & \frac{1}{2}\pqty{\pdv{u_z}{x} + \pdv{u_x}{z}}
@@ -85,14 +96,25 @@
     \end{equation}
     where $J$ is the Jacobian operator, and $(x,y,z)$ are the axes of a 3D Cartesian space.\autocite{slaughter_linearized_2002} The diagonal terms of $\varepsilon$ describe compression or expansion along their respective axes, while its off-diagonal terms describe shearing. Because the shear terms are redundant ($\varepsilon_{ij}=\varepsilon_{ji}$), $\varepsilon$ is sometimes referred to as a six-component strain tensor. 
     
-    In order to minimize the total internal energy, strained crystals often restructure themselves around defects. Such defects effectively concentrate strain into small regions of abrupt change and allow the remainder of the crystal to relax. Crystal defects are often categorized by their dimensionality, for example, point defects (single-atom vacancies or inclusions), line defects (dislocations), and surface defects (stacking faults and grain boundaries). Most metals and ceramics naturally produce so many line and surface defects that they are considered polycrystalline, i.e. composed of many small crystal grains. 
+\subsection{X-ray Crystallography}
+    The field of x-ray crystallography, the application of x-rays to characterize crystal structures, is almost exclusively founded on Bragg's law. This law states that any crystal with atomic planes spaced by a distance $d$ will become highly reflective when
+    \begin{equation}
+        n\lambda = 2d\sin\theta,
+    \end{equation}
+    where $n$ is an integer, $\lambda$ is the illuminating wavelength, and $\theta$ is the grazing angle between the incident photons and the atomic planes.\autocite{bragg_reflection_1913} Because $d$ is typically on the order of angstroms, Bragg's law is almost exclusively applied using x-rays.
     
-\section{Coherent Diffraction Imaging}
-    Observation is a critical part of scientific inquiry. Since human beings are only equipped to directly observe a tiny fraction of what the universe holds, a major imperative for scientists is the continual development of indirect observation methods. In microscopy, for example, we were once limited by the focusing, resolution and sensitivity of the human eye. The invention of the compound microscope extended the eye's focusing ability by several orders of magnitude. Later inventions such as film and digital photography eventually improved upon the eye's resolution and spectral sensitivity.
+    Consider a photon scattering off an atom. Let $\mathbf{k}_i$ be the incident wavevector and $\mathbf{k}_s$ be the scattered wavevector. If we assume kinematic (i.e. non-absorptive) scattering, such that
+    \begin{equation}
+        \abs{\mathbf{k}_i} = \abs{\mathbf{k}_s} = \frac{2\pi}{\lambda},
+    \end{equation}
+    then the set of all possible scattering vectors
+    \begin{equation}
+        \Delta\mathbf{k} = \mathbf{k}_s - \mathbf{k}_i,
+    \end{equation}
+    define a spherical shell in reciprocal space, known as the Ewald sphere. Fascinatingly, we can alternatively define the Bragg condition as any scattering interaction such that $\Delta\mathbf{k}$ lies on a reciprocal lattice point. Therefore, we often refer to a particular Bragg reflection as ``the $\{hkl\}$ peak,'' replacing $\{hkl\}$ with the indices of the reciprocal lattice vector.
     
-    However, even these tools can not overcome constraints imposed by the wavelike physics of light. The maximum resolution of a lens-based imaging system is determined by the angle subtended by the objective lens relative to the object of interest---a tighter focus can resolve smaller objects. In addition, the minimum feature size that can theoretically be resolved in any imaging system is proportional to the illuminating wavelength. Unfortunately, these two constraints work against each other. Light at very short (x-ray) wavelengths generally interacts very little with matter, which makes tight-focusing lenses nearly impossible to manufacture. In only a few lifetimes, the limiting factor in micro-observation has shifted from biological to technological, and finally to physical. 
-    
-    In order to optimize for both the wavelength and diffraction limits we must turn to lensless techniques such as coherent diffraction imaging (CDI). Because light propagation is unitary (invariant under time reversal) the same equations that govern propagation forward in time can also be used to reconstruct an earlier light field from a later one. Thus, we may obtain the image of an object (i.e. the light field immediately after interaction) by backpropagating its diffraction pattern (i.e. the light field some distance downstream):
+\section{Coherent Diffraction Imaging}    
+    Because light propagation is unitary (invariant under time reversal) the same equations that govern propagation forward in time can also be used to reconstruct an earlier light field from a later one. Thus, we may obtain the image of an object (i.e. the light field immediately after interaction) by backpropagating its diffraction pattern (i.e. the light field some distance downstream):
     \begin{equation}\label{eq:prop}
         \Psi(\mathbf{q}) = P_z\bqty{\psi(\mathbf{r})},
     \end{equation}
@@ -114,18 +136,27 @@
     
     While the ER method is guaranteed to never increase the mean-square error (MSE) between $\Psi$ and $\sqrt{I_\mathrm{meas}}$, it is also guaranteed to stagnate at local minima. Due to the large number of elements to be optimized (an amplitude and phase for each pixel in an image), the phase retrieval problem often has many such local minima. In the 50+ years since ER was developed, other methods have sought to accelerate convergence, eliminate stagnation, and improve accuracy for CDI reconstructions. Notable examples include hybrid input-output (HIO),\autocite{fienup_reconstruction_1978} dynamic support region (commonly called ``shrinkwrap''),\autocite{marchesini_x-ray_2003} relaxed averaged alternating reflections (RAAR),\autocite{luke_relaxed_2004}, maximum likelihood refinement (ML),\autocite{thibault_maximum-likelihood_2012}, generalized proximal smoothing (GPS),\autocite{pham_generalized_2019} and many more.
     
-\section{Bragg Coherent Diffraction Imaging}
-        The entire field of x-ray crystallography is founded on Bragg's law which states that any crystal with atomic planes spaced by a distance $d$ will become highly reflective when
-        \begin{equation}
-            n\lambda = 2d\sin\theta,
-        \end{equation}
-        where $n$ is an integer, $\lambda$ is the illuminating wavelength, and $\theta$ is the grazing angle between the incident photons and the atomic planes. In practice, imperfections in any real crystal mean the Bragg condition is partially satisfied over a narrow range of $d$, $\lambda$, or $\theta$. The exact distribution of reflected light around the Bragg Condition is determined by the three-dimensional shape of the crystal and its lattice displacement field $\mathbf{u}$. The diffraction produced at a given crystal orientation is equivalent to sampling the crystal's reciprocal space along the Ewald sphere.
-        
-        Furthermore, measuring the diffraction produced at many angles near $\theta$ creates a three dimensional diffraction pattern which can be inverted to produce a full three dimensional image of the object.
-        
-        The Fourier transform of a lattice is another lattice. A crystal can be described equally well by its lattice in direct space or its lattice in reciprocal space. 
-        
-        Assuming kinematic scattering, the reflected wave vector must have the same magnitude as the incident wave vector though its direction is undetermined. The locus of all possible reflections therefore defines a sphere in k-space known as the Ewald sphere. Since k-space is also the same as reciprocal space, the crystal's reciprocal lattice can be overlaid 
+\subsection{Bragg Coherent Diffraction Imaging}
+    
+    
+    
+    In practice, imperfections in any real crystal mean the Bragg condition is partially satisfied over a narrow range of $d$, $\lambda$, or $\theta$. The exact distribution of reflected light around the Bragg condition is determined by the three-dimensional shape of the crystal and its lattice displacement field $\mathbf{u}$.
+    
+    
+    
+    
+    \begin{equation}
+        R(\mathbf{Q}) = S(\mathbf{q})\ast\sum_{h,k,l}F_{hkl}\delta(h\mathbf{b}_1+k\mathbf{b}_2+l\mathbf{b}_3),
+    \end{equation}
+    where $h$, $k$, and $l$ are integers, $\bqty{\mathbf{b}_1, \mathbf{b}_2, \mathbf{b}_3}$ are the reciprocal lattice basis vectors, $\mathbf{Q}$ is any position in reciprocal space, $\mathbf{q}$ is a position within the first Brillouin zone, and $F$ is the structure factor defined 
+    
+    The diffraction produced at a given crystal orientation is equivalent to sampling the crystal's reciprocal space along the Ewald sphere.
+    
+    Furthermore, measuring the diffraction produced at many angles near $\theta$ creates a three dimensional diffraction pattern which can be inverted to produce a full three dimensional image of the object. 
+    
+    The Fourier transform of a lattice is another lattice. A crystal can be described equally well by its lattice in direct space or its lattice in reciprocal space. 
+    
+    Assuming kinematic scattering, the reflected wave vector must have the same magnitude as the incident wave vector though its direction is undetermined. The locus of all possible reflections therefore defines a sphere in k-space known as the Ewald sphere. Since k-space is also the same as reciprocal space, the crystal's reciprocal lattice can be overlaid 
     
     \begin{itemize}
         \item Geometric description (Ewald sphere)
@@ -135,7 +166,7 @@
         \item Multipeak BCDI
     \end{itemize}
     
-\section{Laue Diffraction Microscopy}
+\subsection{Laue Diffraction Microscopy}
     \begin{itemize}
         \item Geometric description (Ewald shell)
         \item Relationship to Bragg scattering 
