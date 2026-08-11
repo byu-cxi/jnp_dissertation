@@ -71,9 +71,9 @@
 \chapter{Introduction} \label{ch:intro}
     Observation is a critical part of scientific inquiry. Since human beings are only equipped to directly observe a tiny fraction of what the universe holds, a major imperative for scientists is the continual development of indirect observation methods. In microscopy, for example, we were once limited by the focusing, resolution and sensitivity of the human eye. The invention of the compound microscope extended the eye's focusing ability by several orders of magnitude. Later inventions such as film and digital photography eventually improved upon the eye's resolution and spectral sensitivity.
     
-    However, even these tools can not overcome constraints imposed by the wavelike physics of light. The maximum resolution of a lens-based imaging system is determined by the angle subtended by the objective lens relative to the object of interest---a tighter focus can resolve smaller objects. In addition, the minimum feature size that can theoretically be resolved in any imaging system is proportional to the illuminating wavelength. Unfortunately, these two constraints work against each other. Light at very short (x-ray) wavelengths generally interacts very little with matter, which makes tight-focusing lenses nearly impossible to manufacture. In only a few lifetimes, the limiting factor in micro-observation has shifted from biological to technological, and finally to physical. 
+    However, even these tools can not overcome constraints imposed by the wavelike physics of light. The maximum resolution of a lens-based imaging system is determined by the angle subtended by the objective lens relative to the object of interest---a tighter focus can resolve smaller objects. In addition, the minimum feature size that can theoretically be resolved in any imaging system is proportional to the illuminating wavelength. Unfortunately, these two constraints work against each other. Light at very short (e.g. x-ray) wavelengths generally interacts very little with matter, which makes tight-focusing lenses nearly impossible to manufacture. In only a few lifetimes, the limiting factor in micro-observation has shifted from biological to technological, and finally to physical. 
     
-    While traditional imaging may be forced to compromise between the wavelength and diffraction limits, some methods are able to optimize for both simultaneously. This thesis describes an investigation into several such techniques. These enable three-dimensional imaging of structural variations within a single nanocrystal buried within a polycrystalline material.
+    While traditional imaging may be forced to compromise between the wavelength and diffraction limits, some methods are able to optimize for both simultaneously. This thesis describes recent advances in several such techniques, allowing three-dimensional imaging of crystal lattice distortions within individual nanoparticles. \Cref{ch:intro} introduces key concepts that underlie much of the work described in later chapters. \Cref{ch:cpr,ch:cohere,ch:245} inclusive are reproductions of journal articles that describe my primary scientific accomplishments as a Ph.D. candidate. \Cref{ch:other} gives brief accounts of contributions I have made to other projects, with resulting academic papers cited rather than reproduced in full. \Cref{ch:next} concludes the main body of this thesis with a description of possible short- and long-term directions of future inquiry. This document also includes several appendices which, while they add little weight to the foregoing scientific accomplishments, may yet prove useful for the students who will carry this project forward after me.
     
 \section{Materials}
     Human history is often categorized by our mastery of certain materials: the stone age, copper age, bronze age, and iron age. The tools made from each of these materials had a lasting and qualitative impact on the societies of their respective periods. For the same reason some have referred to the late 20th and early 21st century as ``the silicon age.''\autocite{chabal_fundamental_2001} Much of this history has hinged on a macroscopic understanding of properties such as malleability, oxidation, and conductivity. We now know that these and many other materials properties are the accumulated effects of an incredibly large number of incredibly small interactions. Modern materials science is an inherently multiscale field of study.
@@ -124,17 +124,31 @@
     \begin{align}\label{eq:fraunhofer}
         \Psi(\mathbf{q}) = -\frac{i k e^{ikz}}{2 \pi z} \iint_{-\infty}^{\infty} \psi(\mathbf{r}) e^{-i\frac{k}{z}(\mathbf{r\cdot q})} \,d\mathbf{r},
     \end{align}
-    where $k$ is the illuminating wavenumber, and $z$ is assumed to be along a direction orthogonal to the planes of $\mathbf{r}$ and $\mathbf{q}$. This is generally the preferred propagation model for CDI due to its expressing of the diffraction pattern as a Fourier transform of the exit wave:
+    where $k=\abs{\mathbf{k}}=2\pi/\lambda$ is the illuminating wavenumber, and $z$ is assumed to be along a direction orthogonal to the planes of $\mathbf{r}$ and $\mathbf{q}$. This is generally the preferred propagation model for CDI for two reasons. First, everything outside the integral remains constant in an experiment, and can be safely ignored when working in arbitrary units. Second, it frames the diffraction pattern as a Fourier transform of the exit wave:
     \begin{equation}
-        \Psi(\mathbf{q}) = C \mathcal{F}\bqty{\psi(\mathbf{r})}_{\mathbf{r}\to\frac{k}{z}\mathbf{q}}.
+        \Psi(\mathbf{q}) \propto \mathcal{F} \bqty{\psi(\mathbf{r})}_{\mathbf{r}\to\frac{k}{z}\mathbf{q}}.
     \end{equation}
     In this limit, therefore, reconstructing $\psi$ is as simple as taking the inverse Fourier transform of $\Psi$.
     
     Unfortunately, an image sensor does not measure the full amplitude and phase profile of a light field, but rather its intensity. While amplitude can easily be calculated as the square root of intensity, the phase profile of that diffraction pattern is completely lost. This is known as ``the phase problem,'' and it prevents backpropagation as shown in [placeholder]. In optimization terms, the problem is underconstrained and therefore open to significant ambiguity.
     
+\subsection{Phase Retrieval}
     The ambiguity can be resolved, however, by imposing \textit{assumed} constraints, such as the ``compact support'' constraint, which underlies the first phase retrieval algorithm,\autocite{gerchberg_practical_1972} commonly known today as error reduction (ER).\autocite{fienup_phase_1982} This method consists of alternately projecting between the object and detector planes. In the detector plane, the amplitude profile of $\Psi$ is constrained to match that of the measured diffraction pattern $\sqrt{I_\mathrm{meas}}$. In the object plane, we assume that the object of interest is illuminated in isolation, and therefore force the outer edges (the ``support region'') of $\psi$ to be zero.
     
-    While the ER method is guaranteed to never increase the mean-square error (MSE) between $\Psi$ and $\sqrt{I_\mathrm{meas}}$, it is also guaranteed to stagnate at local minima. Due to the large number of elements to be optimized (an amplitude and phase for each pixel in an image), the phase retrieval problem often has many such local minima. In the 50+ years since ER was developed, other methods have sought to accelerate convergence, eliminate stagnation, and improve accuracy for CDI reconstructions. Notable examples include hybrid input-output (HIO),\autocite{fienup_reconstruction_1978} dynamic support region (commonly called ``shrinkwrap''),\autocite{marchesini_x-ray_2003} relaxed averaged alternating reflections (RAAR),\autocite{luke_relaxed_2004}, maximum likelihood refinement (ML),\autocite{thibault_maximum-likelihood_2012}, generalized proximal smoothing (GPS),\autocite{pham_generalized_2019} and many more.
+    While the ER method is guaranteed to never increase the mean-square error (MSE) between $\Psi$ and $\sqrt{I_\mathrm{meas}}$, it is also guaranteed to stagnate at local minima. Due to the large number of elements to be optimized (an amplitude and phase for each pixel in an image), the phase retrieval problem often has many such local minima. In the 50+ years since ER was developed, other methods have sought to accelerate convergence, eliminate stagnation, and improve accuracy for CDI reconstructions. Notable examples include hybrid input-output (HIO),\autocite{fienup_reconstruction_1978} dynamic support region (commonly called ``shrinkwrap''),\autocite{marchesini_x-ray_2003} relaxed averaged alternating reflections (RAAR),\autocite{luke_relaxed_2004} maximum likelihood refinement (ML),\autocite{thibault_maximum-likelihood_2012} generalized proximal smoothing (GPS),\autocite{pham_generalized_2019} and many more.
+    
+    Regardless of the algorithm used, any phase retrieval process has two prerequisites: coherence and oversampling. Coherence is a physical property of the illuminating light and may be defined as the degree of correlation between phases at different points in a beam. In the longitudinal dimension, this is determined by monochromator bandwidth:
+    \begin{equation}
+        \xi_l = \frac{\lambda^2}{2\Delta\lambda}
+    \end{equation}
+    
+    Oversampling is an informational property of the measurement that describes the size ratio between the smallest features in the diffraction pattern and the physical pixels on the detector. This concept derives from the Nyquist-Shannon sampling theory, which states that a signal measured at a given sampling rate $f_s$ can be considered faithful only for frequencies at or below the Nyquist frequency,
+    \begin{equation}
+        f_N = \frac{f_s}{2}.
+    \end{equation}
+    Because the Fourier diffraction model decomposes an image into spatial frequencies, the same constraint applies to diffraction fringes.
+    
+    While the exact requirements for coherence and oversampling are still debated and somewhat algorithm-dependent, it is widely accepted that both are important.
     
 \subsection{Bragg Coherent Diffraction Imaging}
     
@@ -172,10 +186,6 @@
         \item Relationship to Bragg scattering 
         \item scope vs resolution tradeoff
     \end{itemize}
-\section{Overview}
-
-    This thesis describes my contributions to x-ray crystallography and material science via Bragg coherent diffraction imaging. 
-    -describe each paper
     
 \chapter{Adaptively coupled phase retrieval in multi-peak Bragg coherent diffraction imaging} \label{ch:cpr}
 	In an ideal BCDI experiment, only the crystal(s) of interest would satisfy the Bragg condition. In practice, however, the experimenter has little control over what the x-ray beam illuminates before and after the intended target. If an unintentionally illuminated crystal happens to satisfy the Bragg condition at nearly the same orientation as the targeted crystal, it may cast its own reflection onto the detector, corrupting the measurement. In multi-peak BCDI, however, the redundancy offered by the separate Bragg peaks makes it possible to detect and remove these ``alien'' peaks algorithmically. The following article describes an algorithm I developed for adaptively masking out measured regions that are likely to contain aliens, as well as other spurious artifacts that may corrupt an otherwise useful measurement.
@@ -207,8 +217,7 @@
         \item Describe experiments
         \item Describe hopefully publication that has come out of it...
     \end{itemize}
-
-\chapter{Multiscale, multi-material, 3D Microscopy via Combined Bragg/Laue Diffraction} \label{ch:laue-bcdi}
+\section{Multiscale, multi-material, 3D Microscopy via Combined Bragg/Laue Diffraction} \label{sec:laue-bcdi}
 
 \chapter{Conclusion} \label{ch:next}
 \section{Multigrain BCDI}
