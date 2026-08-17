@@ -3,6 +3,7 @@
 \usepackage{physics}
 \usepackage[colorlinks=true, urlcolor=blue]{hyperref}
 \usepackage[capitalize]{cleveref}
+\usepackage{subcaption}
 \usepackage{algorithm}
 \usepackage[noend]{algpseudocode}
 \usepackage{booktabs}
@@ -75,10 +76,10 @@
     
     While traditional imaging may be forced to compromise between the wavelength and diffraction limits, some methods are able to optimize for both simultaneously. This thesis describes recent advances in several such techniques, allowing three-dimensional imaging of crystal lattice distortions within individual nanoparticles. \Cref{ch:intro} introduces key concepts that underlie much of the work described in later chapters. \Cref{ch:cpr,ch:cohere,ch:245} inclusive are reproductions of journal articles that describe my primary scientific accomplishments as a Ph.D. candidate. \Cref{ch:other} gives brief accounts of contributions I have made to other projects, with resulting academic papers cited rather than reproduced in full. \Cref{ch:next} concludes the main body of this thesis with a description of possible short- and long-term directions of future inquiry. This document also includes several appendices which, while they add little weight to the foregoing scientific accomplishments, may yet prove useful for the students who will carry this project forward after me.
     
-\section{Materials}
+\section{Materials}\label{intro:materials}
     Human history is often categorized by our mastery of certain materials: the stone age, copper age, bronze age, and iron age. The tools made from each of these materials had a lasting and qualitative impact on the societies of their respective periods. For the same reason some have referred to the late 20th and early 21st century as ``the silicon age.''\autocite{chabal_fundamental_2001} Much of this history has hinged on a macroscopic understanding of properties such as malleability, oxidation, and conductivity. We now know that these and many other materials properties are the accumulated effects of an incredibly large number of incredibly small interactions. Modern materials science is an inherently multiscale field of study.
     
-\subsection{Crystals}
+\subsection{Crystals}\label{intro:crystals}
     \begin{figure} 
         \centering
         \includegraphics[width=0.8\textwidth]{diagrams/trigonal_hexagonal.pdf}
@@ -88,7 +89,7 @@
     Because many materials are naturally crystalline (or polycrystalline), crystals are a major focus in solid state and materials physics. The basic unit of any crystal is the primitive unit cell, a parallelepiped defined by three basis vectors $\mathbf{A}=\bqty{\mathbf{a}_1, \mathbf{a}_2, \mathbf{a}_3}$. By leveraging symmetries in the primitive unit cell, it is often possible to construct a \textit{conventional} unit cell whose shape is more mathematically convenient. \Cref{fig:unitcells} shows three different types of unit cells and the basis vectors used to construct them.
     
     From the primitive basis, we can also produce a reciprocal lattice with basis $\mathbf{B}=\bqty{\mathbf{b}_1, \mathbf{b}_2, \mathbf{b}_3}$, such that
-    \begin{equation} \label{eq:reciprocal_lattice}
+    \begin{equation} \label{eq:reciplat}
         \sum_{\mathbf{m}\in\mathbb{Z}^3} \delta\pqty{\mathbf{q - m\cdot B}}
         =
         \mathcal{F}\bqty{\sum_{\mathbf{n}\in\mathbb{Z}^3} \delta\pqty{\mathbf{r - n\cdot A}}},
@@ -107,24 +108,41 @@
     \end{equation}
     where $J$ is the Jacobian operator, and $(x,y,z)$ are the axes of a 3D Cartesian space.\autocite{slaughter_linearized_2002} The diagonal terms of $\varepsilon$ describe compression or expansion along their respective axes, while its off-diagonal terms describe shearing. Because the shear terms are redundant ($\varepsilon_{ij}=\varepsilon_{ji}$), $\varepsilon$ is sometimes referred to as a six-component strain tensor.
         
-\subsection{X-ray Crystallography}
+\subsection{X-ray Crystallography}\label{intro:crystallography}
     The field of x-ray crystallography, the application of x-rays to characterize crystal structures, is almost exclusively founded on Bragg's law. This law states that any crystal with atomic planes spaced by a distance $d$ will become highly reflective when
-    \begin{equation}
+    \begin{equation} \label{eq:bragg}
         n\lambda = 2d\sin\theta,
     \end{equation}
-    where $n$ is an integer, $\lambda$ is the illuminating wavelength, and $\theta$ is the grazing angle between the incident photons and the atomic planes.\autocite{bragg_reflection_1913} Because $d$ is typically on the order of angstroms, Bragg's law is almost exclusively applied using x-rays.
+    where $n$ is an integer, $\lambda$ is the illuminating wavelength, and $\theta$ is the grazing angle.\autocite{bragg_reflection_1913} While \cref{eq:bragg} is scalar, the geometry is always assumed to be such that $\theta$ is measured against the reflecting planes and $d$ is perpendicular to them, as depicted in \cref{fig:scat_dir}.
     
-    Consider a photon scattering off an atom. Let $\mathbf{k}_i$ be the incident wavevector and $\mathbf{k}_s$ be the scattered wavevector. If we assume kinematic (i.e. non-absorptive) scattering, such that
-    \begin{equation}
-        \abs{\mathbf{k}_i} = \abs{\mathbf{k}_s} = \frac{2\pi}{\lambda},
+    \begin{figure}
+        \label{fig:scattering}
+        \centering
+        \includegraphics[width=0.8\textwidth]{diagrams/scattering.pdf}
+        \caption[Direct and reciprocal scattering geometry]{Diagram showing the Bragg condition geometry. (a) In direct space, incident photons are initially in phase. Those that reflect from deeper in the crystal must travel a longer path which depends on the incident angle $\theta$ and interplanar distance $d$. At the Bragg condition, the extra path gained per extra plane is an integer multiple of the wavelength $\lambda$, resulting in constructive interference. (b) In reciprocal space, the incident and scattered wavevectors ($\mathbf{k}_i$ and $\mathbf{k}_s$, respectively) both originate from the origin. In this space, the Bragg condition may be interpreted as a coincidence of their difference $\Delta\mathbf{k}$ with a reciprocal lattice point of the crystal.}
+        \phantomsubcaption{\label{fig:scat_dir}}
+        \phantomsubcaption{\label{fig:scat_rcp}}
+    \end{figure}
+    
+    Consider the same scenario in reciprocal space (\cref{fig:scat_rcp}), letting $\mathbf{k}_i$ be the incident wavevector and $\mathbf{k}_s$ be the scattered wavevector, and assuming kinematic elastic scattering, such that
+    \begin{equation}\label{eq:2pilambda}
+        k_i = k_s = \frac{2\pi}{\lambda}.
     \end{equation}
-    then the set of all possible scattering vectors
-    \begin{equation}
+    Then the locus of all possible scattering vectors
+    \begin{equation}\label{eq:deltak}
         \Delta\mathbf{k} = \mathbf{k}_s - \mathbf{k}_i,
     \end{equation}
-    define a spherical shell in reciprocal space, known as the Ewald sphere. Fascinatingly, we can alternatively define the Bragg condition as any scattering geometry such that $\Delta\mathbf{k}$ lies on a reciprocal lattice point. Therefore, we often refer to a particular Bragg reflection as ``the $\{hkl\}$ peak,'' replacing $\{hkl\}$ with the indices of the reciprocal lattice vector.
-    
-\section{Coherent Diffraction Imaging}    
+    is a spherical shell known as the Ewald sphere. Using \cref{eq:2pilambda}, recognizing that $\mathbf{k}_i$, $\mathbf{k}_s$, and $\Delta\mathbf{k}$ create an isosceles triangle such that $\sin\theta=\Delta k/2$, we can rewrite \cref{eq:bragg} as
+    \begin{equation}
+        \Delta\mathbf{k} = n\frac{2\pi}{d}\hat{\mathbf{d}},
+    \end{equation}
+    where $\hat{\mathbf{d}}$ is the direction of $d$, i.e. perpendicular to the planes. Finally, because reflecting planes may be drawn diagonally using linear combinations of the principle basis vectors, we may generalize this to
+    \begin{equation}\label{eq:braggk}
+        \Delta\mathbf{k} = h\mathbf{b}_1 + k\mathbf{b}_2 + l\mathbf{b}_3,
+    \end{equation}
+    where the integers $h$, $k$, and $l$ are known as the Miller indices.
+
+\section{Coherent Diffraction Imaging}\label{intro:cdi}
     Because light propagation is unitary (invariant under time reversal) the same equations that govern propagation forward in time can also be used to reconstruct an earlier light field from a later one. Thus, we may obtain the image of an object (i.e. the light field immediately after interaction) by backpropagating its diffraction pattern (i.e. the light field some distance downstream):
     \begin{equation}\label{eq:prop}
         \Psi(\mathbf{q}) = P_z\bqty{\psi(\mathbf{r})},
@@ -141,10 +159,17 @@
     \end{equation}
     In this limit, therefore, reconstructing $\psi$ is as simple as taking the inverse Fourier transform of $\Psi$.
     
-    Unfortunately, an image sensor does not measure the full amplitude and phase profile of a light field, but rather its intensity. While amplitude can easily be calculated as the square root of intensity, the phase profile of that diffraction pattern is completely lost. This is known as ``the phase problem,'' and it prevents backpropagation as shown in [placeholder]. In optimization terms, the problem is underconstrained and therefore open to significant ambiguity.
+    Unfortunately, an image sensor does not measure the full amplitude and phase profile of a light field, but rather its intensity. While amplitude can easily be calculated as the square root of intensity, the phase profile of that diffraction pattern is completely lost. This is known as ``the phase problem,'' and it prevents reconstruction via simple backpropagation as shown in \cref{fig:phaseproblem}. In optimization terms, the problem is underconstrained and therefore open to significant ambiguity.
     
-\subsection{Phase Retrieval}
-    The ambiguity can be resolved, however, by imposing \textit{assumed} constraints, such as the ``compact support'' constraint, which underlies the first phase retrieval algorithm,\autocite{gerchberg_practical_1972} commonly known today as error reduction (ER).\autocite{fienup_phase_1982} This method consists of alternately projecting between the object and detector planes. In the detector plane, the amplitude profile of $\Psi$ is constrained to match that of the measured diffraction pattern $\sqrt{I_\mathrm{meas}}$. In the object plane, we assume that the object of interest occupies no more than half of the available image space along any dimension, and therefore force the outer edges (the ``support region'') of $\psi$ to be zero.
+    \begin{figure}
+        \label{fig:phaseproblem}
+        \centering
+        \includegraphics[width=0.9\linewidth]{diagrams/phase_problem.pdf}
+        \caption[The phase problem]{An example of the phase problem. On the left is an image representing a hypothetical exit wave $\psi$. On the top row, that image is Fourier transformed to produce a complex image (with phase represented as hue). The inverse Fourier transform of this reproduces the original. On the bottom row, the Fourier transform is also taken, but only the magnitude is kept. Without the phases, an inverse Fourier transform is unrecognizable as the original image. Fourier amplitudes are shown in log-scale to increase visibility.}
+    \end{figure}
+    
+\subsection{Phase Retrieval}\label{intro:phaseretrieval}
+    The phase problem can be resolved, however, by imposing \textit{assumed} constraints, such as the ``compact support'' constraint, which underlies the first phase retrieval algorithm,\autocite{gerchberg_practical_1972} commonly known today as error reduction (ER).\autocite{fienup_phase_1982} This method consists of alternately projecting between the object and detector planes. In the detector plane, the amplitude profile of $\Psi$ is constrained to match that of the measured diffraction pattern $\sqrt{I_\mathrm{meas}}$. In the object plane, we assume that the object of interest occupies no more than half of the available image space along any dimension, and therefore force the outer edges (the ``support region'') of $\psi$ to be zero.
     
     While the ER method is guaranteed to never increase the mean-square error (MSE) between $\Psi$ and $\sqrt{I_\mathrm{meas}}$, it is also guaranteed to stagnate at local minima. Due to the large number of elements to be optimized (an amplitude and phase for each pixel in an image), the phase retrieval problem often has many such local minima. In the 50+ years since ER was developed, other methods have sought to accelerate convergence, eliminate stagnation, and improve accuracy for CDI reconstructions. These include hybrid input-output (HIO),\autocite{fienup_reconstruction_1978} dynamic support region (commonly called ``shrinkwrap''),\autocite{marchesini_x-ray_2003} relaxed averaged alternating reflections (RAAR),\autocite{luke_relaxed_2004} maximum likelihood refinement (ML),\autocite{thibault_maximum-likelihood_2012} generalized proximal smoothing (GPS),\autocite{pham_generalized_2019} and many more.
     
@@ -158,7 +183,7 @@
         \label{eq:cohtrans}
         \xi_t = \frac{\lambda z_s}{\Delta x_s},
     \end{equation}
-    where $\Delta x_s$ is the source width and $z_s$ is the distance from source to sample. Note that the presence of $\lambda$ in the numerators of both \cref{eq:cohlong,eq:cohtrans} implies that, for light at very short wavelengths such as x-rays, the size, distance, and bandwidth of the beam source become very important. Without specialized algorithms to account for partial coherence, phase retrieval requires that an object be no longer than $\xi_l$ in the longitudinal dimension and no wider than $\xi_t/2$ in the transverse dimension.
+    where $\Delta x_s$ is the source width and $z_s$ is the distance from source to sample. Note that the presence of $\lambda$ in the numerators of both \cref{eq:cohlong,eq:cohtrans} implies that, for light at very short wavelengths such as x-rays, the size, distance, and bandwidth of the beam source become very important. Without specialized algorithms to account for partial coherence, phase retrieval requires that an object be no longer than $\xi_l$ in the longitudinal dimension and no wider than $\xi_t/2$ in the transverse dimension (to allow for the support region).
     
     The other prerequisite for phase retrieval, oversampling, is an informational property of the measurement that describes the size ratio between the smallest features in the diffraction pattern and the physical pixels on the detector. This concept derives from the Nyquist-Shannon sampling theory, which states that a signal measured at a given sampling rate $f_s$ can be considered faithful only for frequencies at or below the Nyquist frequency,
     \begin{equation}
@@ -168,18 +193,20 @@
     \begin{equation}
         p_d = \frac{\lambda z_d}{2w},
     \end{equation}
-    where $z_d$ is the sample-to-detector distance and $w$ is the largest dimension of the sample. 
+    where $z_d$ is the sample-to-detector distance and $w$ is the largest dimension of the sample.
     
-\subsection{Bragg Coherent Diffraction Imaging}
-    In practice, imperfections in any real crystal mean the Bragg condition is partially satisfied over a narrow range of $d$, $\lambda$, or $\theta$. The exact distribution of reflected light around the Bragg condition is determined by the three-dimensional shape of the crystal and its lattice displacement field $\mathbf{u}$.
+\section{Bragg Coherent Diffraction Imaging}\label{intro:bcdi}
+    In theory, a crystal's reciprocal space is an array of points, each corresponding to a particular Bragg geometry (see \cref{eq:reciplat,eq:braggk}). In practice, surfaces and strain widen the Bragg condition to a range of $d$, $\lambda$, and/or $\theta$. This allows the shape and lattice distortions in the crystal to act as a three-dimensional complex aperture which can be reconstructed from its diffraction pattern using phase retrieval. This is Bragg coherent diffraction imaging (BCDI) and it is where the two threads introduced in \cref{intro:materials,intro:cdi} come together.
     
-    
-    
-    
-    \begin{equation}
-        R(\mathbf{Q}) = S(\mathbf{q})\ast\sum_{h,k,l}F_{hkl}\delta(h\mathbf{b}_1+k\mathbf{b}_2+l\mathbf{b}_3),
+\subsection{Mathematical Formulation}\label{intro:bcdimath}
+    In BCDI, the object function to be recovered is given as
+    \begin{equation}\label{eq:rho_u}
+        \psi(\mathbf{r}) = \rho(\mathbf{r})e^{i\mathbf{u(r)\cdot G}},
     \end{equation}
-    where $h$, $k$, and $l$ are integers, $\bqty{\mathbf{b}_1, \mathbf{b}_2, \mathbf{b}_3}$ are the reciprocal lattice basis vectors, $\mathbf{Q}$ is any position in reciprocal space, $\mathbf{q}$ is a position within the first Brillouin zone, and $F$ is the structure factor defined 
+    where $\mathbf{r}$ is a position in direct space, $\rho$ is the electron density within the crystal (typically a binary envelope), $\mathbf{u}$ is the lattice displacement field, and $\mathbf{G}$ is a scattering vector that exactly satisfies \cref{eq:braggk}.
+
+\subsection{Small-Angle Tomography}\label{intro:smallangle}
+    
     
     The diffraction produced at a given crystal orientation is equivalent to sampling the crystal's reciprocal space along the Ewald sphere.
     
@@ -268,6 +295,8 @@
         \bottomrule
     \end{tabular}
     \end{table}
+
+\chapter{Derivation of \Cref{eq:rho_u}}
         
 \end{appendices}
 
