@@ -11,6 +11,7 @@
 \usepackage{tabularx}
 \usepackage{pdfpages}
 \usepackage{enumitem}
+\usepackage[cal=pxtx]{mathalpha}
 \usepackage[backend=biber, style=phys]{biblatex}
 
 \addbibresource{my_library.bib}
@@ -152,10 +153,10 @@
     
     In the far-field limit, the $P_z$ operator may be expressed,
     \begin{align}\label{eq:fraunhofer}
-        \Psi(\mathbf{q}) = -\frac{i k e^{ikz}}{2 \pi z} \iint_{-\infty}^{\infty} \psi(\mathbf{r}) e^{-i\frac{k}{z}(\mathbf{r\cdot q})} \,d\mathbf{r},
+        \Psi(\mathbf{q}) = -\frac{i k e^{ikz}}{2 \pi z} \iint_{-\infty}^{\infty} \psi(\mathbf{r}) e^{-i\frac{k}{z}(\mathbf{q\cdot r})} \,d\mathbf{r},
     \end{align}
     where $k=\abs{\mathbf{k}}=2\pi/\lambda$ is the illuminating wavenumber, and $z$ is assumed to be along a direction orthogonal to the planes of $\mathbf{r}$ and $\mathbf{q}$. This is generally the preferred propagation model for CDI for two reasons. First, everything outside the integral remains constant in an experiment, and can be safely ignored when working in arbitrary units. Second, it frames the diffraction pattern as a Fourier transform of the exit wave:
-    \begin{equation}
+    \begin{equation}\label{eq:fourier}
         \Psi(\mathbf{q}) \propto \mathcal{F} \bqty{\psi(\mathbf{r})}_{\mathbf{r}\to\frac{k}{z}\mathbf{q}}.
     \end{equation}
     In this limit, therefore, reconstructing $\psi$ is as simple as taking the inverse Fourier transform of $\Psi$.
@@ -203,7 +204,38 @@
     \begin{equation}\label{eq:rho_u}
         \psi(\mathbf{r}) = \rho(\mathbf{r})e^{i\mathbf{u(r)\cdot G}},
     \end{equation}
-    where $\mathbf{r}$ is a position in direct space, $\rho$ is the electron density within the crystal (typically a binary envelope), $\mathbf{u}$ is the lattice displacement field, and $\mathbf{G}$ is a scattering vector that exactly satisfies \cref{eq:braggk}. A full derivation of \cref{eq:rho_u} from multi-electron scattering has been given by Godard.\autocite{godard_use_2021} An abridged version adjusted to the notation of this manuscript is given as Appendix \ref{apx:rho_u}. 
+    where $\mathbf{r}$ is a position in direct space, $\rho$ is the electron density within the crystal (typically a binary envelope), $\mathbf{u}$ is the lattice displacement field, and $\mathbf{G}$ is a scattering vector that exactly satisfies \cref{eq:braggk}. The following derivation of \cref{eq:rho_u} from multi-atom scattering is adapted from Godard.\autocite{godard_use_2021}
+    
+    If we assume that photon-atom interactions are both elastic ($\Delta \lambda = 0$) and rare (no multiple scattering), then we may express the far-field scattering from a uniform illumination as
+    \begin{equation}
+        \label{eq:godard1}
+        \Psi(\mathbf{Q}) = \int_{\mathbb{R}^3}\rho_e(\mathbf{r})e^{-\mathbf{Q\cdot r}}~d^3\mathbf{r},
+    \end{equation}
+    where $\mathbf{Q}=\Delta\mathbf{k}$ is the scattering vector, and $\rho_e(\mathbf{r})$ is an arbitrary electron density function. For simplicity, $\Psi$ is assumed to have absorbed all constants which would otherwise have come before the integral. For a crystal with strain small enough to approximate as homogeneous over a unit cell, that electron density is given as
+    \begin{equation}
+        \label{eq:godard3}
+        \rho_e(\mathbf{r}) = \sum_{\mathbf{n}\in\mathbb{Z}^3}\rho(\mathbf{r_n})\rho_0(\mathbf{r-r_n-u(r_n)}),
+    \end{equation}
+    where $\mathbf{n}$ enumerates lattice cells in three dimensions, $\rho$ is a binary envelope function, and $\rho_0$ gives the electron density of a single cell. In other words, each cell $\mathbf{n}$ for which $\rho(\mathbf{r_n})$ is non-zero contributes one ``tile'' of $\rho_0$, shifted first to the $\mathbf{n}$-th position and then again to account for the lattice displacement at $\mathbf{r_n}$. Substituting \cref{eq:godard3} into \cref{eq:godard1}, we have
+    \begin{equation}
+        \label{eq:godard4}
+        \Psi(\mathbf{Q}) = \sum_{\mathbf{n}\in\mathbb{Z}^3}\int_{\mathcal{C}_0}\rho(\mathbf{r_n})\rho_0(\mathbf{r-r_n-u(r_n)})e^{-\mathbf{Q\cdot r}}~d^3\mathbf{r},
+    \end{equation}
+    where $\mathcal{C}_0$ is the unit cell. By redefining our coordinates using $\mathbf{r'\equiv r-r_n-u(r_n)}$, we may separate the sum from the integral,
+    \begin{align}
+        \Psi(\mathbf{Q}) &= 
+        \int_{\mathcal{C}_0}\rho_0(\mathbf{r'})e^{-\mathbf{Q\cdot r'}}~d^3\mathbf{r'} \times
+        \sum_{\mathbf{n}\in\mathbb{Z}^3}\rho(\mathbf{r_n})e^{-\mathbf{Q\cdot r}}e^{-\mathbf{Q\cdot r_n}} \\        
+        \label{eq:godard5}
+        &= S(\mathbf{Q})\sum_{\mathbf{n}\in\mathbb{Z}^3}\rho(\mathbf{r_n})e^{-\mathbf{Q\cdot r}}e^{-\mathbf{Q\cdot r_n}},
+    \end{align}
+    where $S(\mathbf{Q})$ is the crystal's structure factor in reciprocal space. For BCDI, it is convenient to define $\mathbf{Q}=\mathbf{G}+\mathbf{q}$, i.e, the deviation $\mathbf{q}$ from a reciprocal lattice vector $\mathbf{G}$. Applying this, we have 
+    \begin{equation}
+        \Psi(\mathbf{q}) = 
+        S(\mathbf{G+q})\sum_{\mathbf{n}\in\mathbb{Z}^3}\rho(\mathbf{r_n})e^{-\mathbf{G\cdot r}}e^{-\mathbf{G\cdot r_n}}e^{-\mathbf{q\cdot r}}e^{-\mathbf{q\cdot r_n}}.
+    \end{equation}
+    Finally, we may 
+    
 
 \subsection{Small-Angle Tomography}\label{intro:smallangle}
     
@@ -856,20 +888,82 @@
     \end{table}
 	
 \chapter{Contributions to Other Projects} \label{ch:other}
+% 1. Write one sentence in which your contribution across these four projects is the grammatical subject of a main clause. If you can't, section drafting won't supply the argument.
+Outside of my work in multipeak BCDI, my contributions to other projects have enabled additional science through collaboration. The sum total result of these contributions is that I became better at doing my main projects and my main projects were able to enable measurable scientific progress across the range of other projects. 
+% 2. Which job is this chapter doing — evidentiary breadth (Ch. 2–4's methods held up across facilities, samples, modalities), bridge to Ch. 6 (these experiments generated the open questions), or independent voice? If more than one, in what order?
+First bridge then breadth
+% 3. In what order do the four sections make an argument? Chronology and facility are not orders.
+I want to go in order from ``impacted me the most'' to ``I impacted the most.''
+The project that built me the most was ptychography project. In fact, I did most of the groundwork before the HHG setup was even made (I was originally on a different project). By the time my software was needed, the data collection and analysis pipelines already existed, and were modular enough to easily adapt to a new experiment. I just had to write a few new controllers for Taylor's apparatus. That project would have gotten done (albeit more slowly) without me, but working on that project built critical skills in me, which I carried over to the BCDI work. I learned how to develop a very widely functional software package. I learned how to think about coherent imaging in real scientific parameters down to the nitty gritty of writing interfaces with apparatus devices. 
+Gold second 
+Stephan \& Mauricio's work at id01 and 20id third 
+The project I built the most is the multi-scale multi-material. That is because its an experiment that hasn't been done yet but couldn't have even been proposed without the earlier three chapters of this thesis. 
+% 4. Which section, if written today, changes what the other three have to say? Write that one first.
+Laue+BCDI. It's the experimental island that my whole graduate career has been building a bridge to, and now the bridge is there.
+% 5. Ch. 1 promises "brief accounts of contributions I have made to other projects." Does that describe the chapter you just defined in (1)? One of the two is wrong.
+Yep the intro is wrong. These should be the contributions themselves, not accounts of my making them.
+% 6. Direct answer to the thinness worry: does each section contain at least one thing a reader cannot get from the cited paper? If yes, the chapter isn't thin at any length. If no, that section is a bibliography entry wearing a heading.
+Yes.
+
 \section{Au on STO} \label{other:sto}
-    Because light carries momentum, reflection imparts a force on the reflecting object. While this force is negligible in nearly all humanly-accessible situations, it can have a significant effect on objects with very little mass reflecting a large amount of light. This is the principle behind the theoretical ``solar sail'' method of space propulsion. It also underlies the frustrating habit of fourth-generation synchrotrons to push nanocrystals out of the Bragg condition. This has motivated a host of techniques to stabilize such crystals for BCDI.
+    Because light carries momentum, reflection imparts a force on the reflecting object. While this force is negligible in nearly all humanly-accessible situations, it can have a significant effect on objects with very little mass reflecting a large amount of light. This is the principle behind the theoretical ``solar sail'' method of space propulsion. It also underlies the frustrating habit of fourth-generation synchrotrons to push nanocrystals out of the Bragg condition. This has motivated the development of techniques to stabilize such crystals for BCDI.
+%    What's the claim? The paragraph stops at "This has motivated the development of techniques." Motivated whom, to do what, and what did you do?
+
+%    What was measured, and what number separates stabilized from unstabilized — dwell time in the Bragg condition, drift rate, usable rocking curves?
+
+%    Which was yours: fabrication, beamtime, analysis, code? Name the one you'd defend under questioning.
+
+%    What did the epitaxial STO substrate buy that an arbitrary substrate wouldn't — lattice mismatch, adhesion, thermal path? A reader who works on substrates looks here first.
+
+%    Result, enabling technique used in Ch. 2, or null result? Each earns different space, and only one earns a figure.
+
+%    Where does the reader first meet beam-induced motion in this dissertation? If Ch. 1 or 2 established fourth-gen brightness, does the solar-sail opening start at a point they've passed?
+
 \section{Tabletop HHG ptychography} \label{other:hhg}
-    \begin{itemize}
-        \item Cite paper only (no need to include full)
-        \item describe ptychography setup and code
-        \item maybe tie into how this helped me with other projects?
-    \end{itemize}
+%    Ptychography is a different modality — transmission, scanning, no crystal. What licenses it in a Bragg-CDI dissertation? The answer must be a claim, not "I was also an author."
+
+%    What did you build or write? Name the deliverable, not the collaboration.
+
+%    Your bullet says "maybe tie into how this helped me with other projects." That hesitation is hiding the section's argument. Which capability transferred, and where in Ch. 2–4 can a reader see its consequence? Point at a section number.
+
+%    What does a tabletop HHG source do that a synchrotron doesn't, and vice versa? Does that comparison do work for the coherence/oversampling argument in §intro:cdi, or is it decoration?
+
+%    Where exactly does "cite paper only" fall? What must appear here because it's yours and is not in the paper?
+
+%    If a committee member asks "what did this teach you that changed how you approached multipeak BCDI?" — that answer probably is the section. Is it in the outline?
+
 \section{ESRF ID01 + APS 20-ID} \label{other:20id}
-    \begin{itemize}
-        \item Describe experiments
-        \item Describe hopefully publication that has come out of it...
-    \end{itemize}
+%    Why two facilities in one section? What single claim do they jointly support? If none, this is two sections or half of one.
+
+%    State each experiment's scientific question without naming a beamline. If you can't, it's being described by its logistics.
+
+%    What worked, what didn't, and what did you learn about the method rather than the sample? Method lessons are what belong in a methods dissertation.
+
+%    "Describe hopefully publication" — what's the status today, in writing? A dissertation can't cite a hope. What's the fallback structure if it doesn't exist at deposit?
+
+%    Which parts of Ch. 2's adaptive coupling did this data exercise, and did they hold? Was any of the algorithm developed because of what happened here? If yes, that causal link belongs near the front of the chapter, not buried in §5.3.
+
+%    What does a reader need to judge the measurement — energy, detector, rocking range, sample environment, peak count? Is that a table?
+
+%    Does this set up Ch. 6's multigrain/polycrystalline work? Then name the forward link here, rather than letting Ch. 6 assert a debt the reader never saw incurred.
+
 \section{Multiscale, multi-material, 3D Microscopy via Combined Bragg/Laue Diffraction} \label{other:laue-bcdi}
+%    Your title claims 3D structural microscopy via coherent x-ray scattering; multiscale multi-material microscopy is the widest version of that claim. Is this section the culmination of the argument or a report on an unfinished experiment? That answer decides whether it belongs in Ch. 5 or Ch. 6 — right now it's convincingly in neither.
+Decide after I flesh out the section a bit more.
+%    What does combining Bragg and Laue buy that either alone doesn't? State it as a scope-versus-resolution tradeoff with numbers, not as the word "multiscale."
+Laue by itself can image internal strain with slightly submicron resolution and over a field of view that can extend for hundreds of microns. BCDI can improve that resolution by nearly two orders of magnitude. However, it does so at the cost of only being able to image something that can be contained within the coherence's volume which is typically on the order of a few cubic microns. Combining the two affords Laue the context of phenomena that affect the large view image but are too small to resolve and provides BCDI context that affects the small scale image but are too large to capture. It would allow, for example, a ten nanometer crystal (smaller than a single pixel in Laue) 
+%    Laue geometry isn't in Ch. 1 anymore. Where does the reader learn it, what's the minimum they need, and does that belong in the intro or here?
+The reader needs to know about thick Ewald shell. They need to know about pink beam vs. monobeam. In the context of the gold on STO paper they need to understand just how much power is being dumped into these tiny crystals when you illuminate them with a pink beam. The pink beam is so bright that before the APS upgrade we were getting motion from crystals that were ten times the size of anything we are hoping to image here. They also need to know about energy scans (imaging a bragg peak by incrementing in beam energy rather than crystal angle) and there needs to be a figure. 
+%    State the intended experiment as a falsifiable expectation: we expected to observe X in sample Y at scale Z.
+We expect to see identifiable strain features associated precipitated nanocrystals within the sapphire matrix.  Based on the current state of the samples that we have so far, I anticipate that it will be very hard to get any meaningful image out of the sapphire with laue analysis. There are some samples that were made at lower temperatures which may have allowed the sapphire to completely amorphize which then would have healed better during annealing. The other problem is that crystals get less crystalline near their surfaces and the smaller the crystal is the more of it is close to a surface. when workign with half micron crystals we saw some limited edge effects smaller crystals tend to be even more diffuse and then there's the added strain that comes from being implanted in a structure that wants to hold a certain shape. The implanted nanocyrstals are going to be difficult to image. 
+%    What did you fabricate, what did you fail to fabricate, and why — specifically enough that the next student doesn't repeat it? Sort failures into fundamental (physics forbids it) and contingent (equipment, time, beamtime). Readers weight those differently. This is the section that most rewards nitty-gritty and the one you'll be most tempted to summarize.
+In the process of attempting to recreate the samples described in Richard's paper, we found that nickel may not have been a suitable implantation material. The binding energy to form pure nickel oxide is significantly less than the binding energy of the oxygen ions in sapphire and so we had assumed that no oxides would form. However, we failed to consider oxygen transport through the sapphire during annealing as well as the formation of nickel aluminate which is an alloy. In both of these cases the nickel proved less than ideal. While XRD analysis did show the existence of nickel crystals approximately 20 nanometers long, cross sections taken by fibbing out wedges and looking at the cross section in an SEM were unable to show any evidence of crystals. There are a number of possible reasons for this. First, the insulating sapphire makes any kind of scanning electron microscopy difficult due to charging. Second, the density of particles may not have been high enough to capture any in the handful of cross sections we did. That second problem is made worse by the fact that our nickel was deposited at higher energies (in order to limit oxygen diffusion) however, this also means the initially deposited population of nickel was more diffuse than the platinum populations would have been in Richard's sample. While it is tempting to assume that more time and better recipes could have produced the desired nickel-based samples, I suspect that the effort would not be justified by the potential reward particularly since viable platinum samples have now been sourced from the same research group at Oregon State that provided Richard's sample. There's a few reasons why platinum, in hindsight, was the better basis for a sample of this type. First, platinum is higher mass which means its implantation depth is less broadened. This is related to Bragg's law (not the XRD one, the ). Second, platinum is a noble metal which entirely removes the problems with oxidation and alloying. look up whether diffusion rates of implanted atoms could be related to residual matrix strain. We chose nickel because we didn't have access to furnaces that could go up to the temperatures that we wanted. We went with a lower mass ion which would diffuse more quickly through the matrix and therefore hypothesized that we would be able to agglomerate particles in a reasonable time at lower temperatures. 
+%    Can you state the sample spec a combined Bragg/Laue experiment requires — grain size range, material contrast, mosaicity, thickness? A spec is the most defensible artifact an incomplete experiment can produce.
+Much like every other experimental constraint, there is an ideal set of parameters for a combined BCDI/Laue experiment which are entirely unattainable but which can hopefully be nearly attained. First is a uniform monocrystallinity of the sapphire matrix. Ideally the matrix would be completely single crystal which would make strain modeling much simpler. In practice, ion implantation is a relatively violent process and often involves a nearly complete restructuring of the upper layers of sapphire. In our fabrication processes we hoped that this damage would be healed through annealing, however discussions with dr something from Oregon revealed a step that we hadn't considered which is low temperature implantation. Because this prevents partial healing during the implantation it can sometimes lead to fewer nucleation sites and by extension fewer individual grains and more epitaxial healing. Another ideal set of parameters deals with the size and size homogeneity of the formed nanoparticles. This is because smaller grains are more difficult to image with BCDI but also may have higher potential for interesting physics due to an insufficient amount of material to form strong epitaxial interfaces with the matrix through large facets. A third constraint which affects both of the previously noted problems, is the ``success rate'' for implanted atoms forming particles unless every implanted atom ends up as part of a nanoparticle - every atom that doesn't end up as a nanoparticle ends up as a point defect floating somewhere in the matrix causing strain and acting as a potential nucleation site for polycrystalline regrowth during annealing. 
+%    Does the failed-fabrication material live here or in an appendix "for the students who will carry this project forward" (your Ch. 1 promise)? What stays is what the argument needs; what moves is what the successor needs. Check whether those are the same paragraphs — they usually aren't.
+This is a good question, but I'm not sure I should try to answer it until I have a better idea of what the section contains.
+%    If the honest status is "attempted, incomplete," do the first two sentences say so? A section that states its limit early reads as a scientist reporting; one that withholds it reads as a plan that failed to notice.
+lead with: This section deals with an ongoing effort to produce multi-scale multi-material imaging etc. While this has not yet come to fruition, its very proposal would not have been possible without particularly the work presented in chapters 2-3 because depending on the density of nanoparticles there is very likely to be a high density of aliens. This is made worse by the fact that small crystals produce large diffraction patterns and so each measurement represents a large parcel of reciprocal space which could be populated by any stray reflection. The multipeak algorithim presented in chapter two as well as the reconstruction pipeline presented in chapter three make this a much more tractible issue.
 
 \chapter{Conclusion} \label{ch:next}
 \section{Multigrain BCDI}
