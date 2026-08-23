@@ -12,7 +12,7 @@
 \usepackage{pdfpages}
 \usepackage{enumitem}
 \usepackage[cal=pxtx]{mathalpha}
-\usepackage[backend=biber, style=phys]{biblatex}
+\usepackage[backend=biber]{biblatex}
 
 \addbibresource{my_library.bib}
 
@@ -20,6 +20,8 @@
 
 \setlength{\headheight}{15pt}
 \setlist[itemize]{itemsep=3pt, topsep=3pt}
+\newcommand{\todo}[1]{{\color{red} [To-do: #1]}}
+
 % Your name
   \Author{J. Nicholas Porter}
 
@@ -76,10 +78,10 @@
     
     However, even these tools can not overcome constraints imposed by the wavelike physics of light. The maximum resolution of a lens-based imaging system is determined by the angle subtended by the objective lens relative to the object of interest---a tighter focus can resolve smaller objects. In addition, the minimum feature size that can theoretically be resolved in any imaging system is proportional to the illuminating wavelength. Unfortunately, these two constraints work against each other. Light at very short (e.g. x-ray) wavelengths generally interacts very little with matter, which makes tight-focusing lenses nearly impossible to manufacture. In only a few lifetimes, the limiting factor in micro-observation has shifted from biological to technological, and finally to physical. 
     
-    While traditional imaging may be forced to compromise between the wavelength and diffraction limits, some methods are able to optimize for both simultaneously. This thesis describes recent advances in several such techniques, allowing three-dimensional imaging of crystal lattice distortions within individual nanoparticles. \Cref{ch:intro} introduces key concepts that underlie much of the work described in later chapters. \Cref{ch:multipeak,ch:cohere,ch:245} inclusive are reproductions of journal articles that describe my primary scientific accomplishments as a Ph.D. candidate. \Cref{ch:other} gives brief accounts of contributions I have made to other projects, with resulting academic papers cited rather than reproduced in full. \Cref{ch:next} concludes the main body of this thesis with a description of possible short- and long-term directions of future inquiry. This document also includes several appendices which, while they add little weight to the foregoing scientific accomplishments, may yet prove useful for the students who will carry this project forward after me.
+    While traditional imaging may be forced to compromise between the wavelength and diffraction limits, some methods are able to optimize for both simultaneously. This thesis describes recent advances in several such techniques, allowing three-dimensional imaging of crystal lattice distortions within individual nanoparticles. \Cref{ch:intro} introduces key concepts that underlie much of the work described in later chapters. \Cref{ch:multipeak,ch:cohere,ch:245} inclusive are reproductions of journal articles that describe my primary scientific accomplishments as a Ph.D. candidate. \Cref{ch:other} describes significant contributions to and from projects for which I was not a principal investigator. \Cref{ch:future} concludes the main body of this thesis with lines of future inquiry, including a promising experiment planned for the months after my departure. This document also includes several appendices which may prove useful for the students who will carry this project forward after me.
     
 \section{Materials}\label{intro:materials}
-    Human history is often categorized by our mastery of certain materials: the stone age, copper age, bronze age, and iron age. The tools made from each of these materials had a lasting and qualitative impact on the societies of their respective periods. For the same reason some have referred to the late 20th and early 21st century as ``the silicon age.''\autocite{chabal_fundamental_2001} Much of this history has hinged on a macroscopic understanding of properties such as malleability, oxidation, and conductivity. We now know that these and many other materials properties are the accumulated effects of an incredibly large number of incredibly small interactions. Modern materials science is an inherently multiscale field of study.
+    Human history is often categorized by our mastery of certain materials: the stone age, copper age, bronze age, and iron age. The tools made from each of these materials had a lasting and qualitative impact on the societies of their respective periods. For the same reason some have referred to the late 20th and early 21st century as ``the silicon age.'' \cite{chabal_fundamental_2001} Much of this history has hinged on a macroscopic understanding of properties such as malleability, oxidation, and conductivity. We now know that these and many other materials properties are the accumulated effects of an incredibly large number of incredibly small interactions. Modern materials science is an inherently multiscale field of study.
     
 \subsection{Crystals}\label{intro:crystals}
     \begin{figure} 
@@ -91,6 +93,10 @@
     Because many materials are naturally crystalline (or polycrystalline), crystals are a major focus in solid state and materials physics. The basic unit of any crystal is the primitive unit cell, a parallelepiped defined by three basis vectors $\mathbf{A}=\bqty{\mathbf{a}_1, \mathbf{a}_2, \mathbf{a}_3}$. By leveraging symmetries in the primitive unit cell, it is often possible to construct a \textit{conventional} unit cell whose shape is more mathematically convenient. \Cref{fig:unitcells} shows three different types of unit cells and the basis vectors used to construct them.
     
     From the primitive basis, we can also produce a reciprocal lattice with basis $\mathbf{B}=\bqty{\mathbf{b}_1, \mathbf{b}_2, \mathbf{b}_3}$, such that
+    \begin{equation}\label{eq:ab-orthogonal}
+        \mathbf{a}_i \cdot \mathbf{b}_j = 2\pi\delta_{ij}
+    \end{equation}
+    and
     \begin{equation} \label{eq:reciplat}
         \sum_{\mathbf{m}\in\mathbb{Z}^3} \delta\pqty{\mathbf{q - m\cdot B}}
         =
@@ -99,7 +105,7 @@
     where $\mathbf{r}$ is a position in direct space, $\mathbf{q}$ is an inverse position in reciprocal space, and $\mathcal{F}$ is the Fourier transform. This relationship still holds when $\mathbf{A}$ defines a conventional (non-primitive) lattice, but must be taken in conjunction with certain selection rules. These originate from the fact that a conventional unit cell is always an integer multiple larger in volume than the primitive unit cell and therefore overpopulates reciprocal space by the same factor.
     
     By tiling unit cells, one may calculate the exact position of any atom in an ideal crystal. Such calculations are impossible in practice, however, due to stress-induced lattice distortions present in any real crystal. These distortions can be quantified using a three-dimensional vector field $\mathbf{u}$ that describes the displacement of atoms from their original or ``ideal'' locations relative to some reference. Strain represents non-uniformity in this atomic displacement field, and is defined as a tensor $\varepsilon$,
-    \begin{equation}
+    \begin{equation}\label{eq:straintensor}
         \mathbf{\varepsilon} = \frac{1}{2}\bqty{J\mathbf{u} + \pqty{J\mathbf{u}}^T} = \mqty[
         \pdv{u_x}{x} & \frac{1}{2}\pqty{\pdv{u_y}{x} + \pdv{u_x}{y}} & \frac{1}{2}\pqty{\pdv{u_z}{x} + \pdv{u_x}{z}}
         \\
@@ -108,14 +114,14 @@
         \frac{1}{2}\pqty{\pdv{u_x}{z} + \pdv{u_z}{x}} & \frac{1}{2}\pqty{\pdv{u_y}{z} + \pdv{u_z}{y}} & \pdv{u_z}{z}
         ],
     \end{equation}
-    where $J$ is the Jacobian operator, and $(x,y,z)$ are the axes of a 3D Cartesian space.\autocite{slaughter_linearized_2002} The diagonal terms of $\varepsilon$ describe compression or expansion along their respective axes, while its off-diagonal terms describe shearing. Because the shear terms are redundant ($\varepsilon_{ij}=\varepsilon_{ji}$), $\varepsilon$ is sometimes referred to as a six-component strain tensor.
+    where $J$ is the Jacobian operator, and $(x,y,z)$ are the axes of a 3D Cartesian space.\cite{slaughter_linearized_2002} The diagonal terms of $\varepsilon$ describe compression or expansion along their respective axes, while its off-diagonal terms describe shearing. Because the shear terms are redundant ($\varepsilon_{ij}=\varepsilon_{ji}$), $\varepsilon$ is sometimes referred to as a six-component strain tensor.
         
 \subsection{X-ray Crystallography}\label{intro:crystallography}
     The field of x-ray crystallography, the application of x-rays to characterize crystal structures, is almost exclusively founded on Bragg's law. This law states that any crystal with atomic planes spaced by a distance $d$ will become highly reflective when
     \begin{equation} \label{eq:bragg}
         n\lambda = 2d\sin\theta,
     \end{equation}
-    where $n$ is an integer, $\lambda$ is the illuminating wavelength, and $\theta$ is the grazing angle.\autocite{bragg_reflection_1913} While \cref{eq:bragg} is scalar, the geometry is always assumed to be such that $\theta$ is measured against the reflecting planes and $d$ is perpendicular to them, as depicted in \cref{fig:scat_dir}.
+    where $n$ is an integer, $\lambda$ is the illuminating wavelength, and $\theta$ is the grazing angle.\cite{bragg_reflection_1913} While \cref{eq:bragg} is scalar, the geometry is always assumed to be such that $\theta$ is measured against the reflecting planes and $d$ is perpendicular to them, as depicted in \cref{fig:scat_dir}.
     
     \begin{figure}
         \label{fig:scattering}
@@ -134,11 +140,11 @@
     \begin{equation}\label{eq:deltak}
         \Delta\mathbf{k} = \mathbf{k}_s - \mathbf{k}_i,
     \end{equation}
-    is a spherical shell known as the Ewald sphere. Using \cref{eq:2pilambda}, recognizing that $\mathbf{k}_i$, $\mathbf{k}_s$, and $\Delta\mathbf{k}$ create an isosceles triangle such that $\sin\theta=\Delta k/2$, we can rewrite \cref{eq:bragg} as
+    is a spherical shell of radius $k_s$ centered on $-\mathbf{k}_i$, known as the Ewald sphere. Using \cref{eq:2pilambda}, recognizing that $\mathbf{k}_i$, $\mathbf{k}_s$, and $\Delta\mathbf{k}$ create an isosceles triangle such that $\sin\theta=\Delta k/2$, we can rewrite \cref{eq:bragg} as
     \begin{equation}
         \Delta\mathbf{k} = n\frac{2\pi}{d}\hat{\mathbf{d}},
     \end{equation}
-    where $\hat{\mathbf{d}}$ is the direction of $d$, i.e. perpendicular to the planes. Finally, because reflecting planes may be drawn diagonally using linear combinations of the principle basis vectors, we may generalize this to
+    where $\hat{\mathbf{d}}$ is the direction of $d$, i.e. perpendicular to the planes. Finally, because reflecting planes may be drawn diagonally using linear combinations of the principal basis vectors, we may generalize this to
     \begin{equation}\label{eq:braggk}
         \Delta\mathbf{k} = h\mathbf{b}_1 + k\mathbf{b}_2 + l\mathbf{b}_3,
     \end{equation}
@@ -171,11 +177,11 @@
     \end{figure}
     
 \subsection{Phase Retrieval}\label{intro:phaseretrieval}
-    The phase problem can be resolved, however, by imposing \textit{assumed} constraints, such as the ``compact support'' constraint, which underlies the first phase retrieval algorithm,\autocite{gerchberg_practical_1972} commonly known today as error reduction (ER).\autocite{fienup_phase_1982} This method consists of alternately projecting between the object and detector planes. In the detector plane, the amplitude profile of $\Psi$ is constrained to match that of the measured diffraction pattern $\sqrt{I_\mathrm{meas}}$. In the object plane, we assume that the object of interest occupies no more than half of the available image space along any dimension, and therefore force the outer edges (the ``support region'') of $\psi$ to be zero.
+    The phase problem can be resolved, however, by imposing \textit{assumed} constraints, such as the ``compact support'' constraint, which underlies the first iterative phase retrieval (IPR) algorithm,\cite{gerchberg_practical_1972} commonly known today as error reduction (ER).\cite{fienup_phase_1982} This method consists of alternately projecting between the object and detector planes. In the detector plane, the amplitude profile of $\Psi$ is constrained to match that of the measured diffraction pattern $\sqrt{I_\mathrm{meas}}$. In the object plane, we assume that the object of interest occupies no more than half of the available image space along any dimension, and therefore force the outer edges (the ``support region'') of $\psi$ to be zero.
     
-    While the ER method is guaranteed to never increase the mean-square error (MSE) between $\Psi$ and $\sqrt{I_\mathrm{meas}}$, it is also guaranteed to stagnate at local minima. Due to the large number of elements to be optimized (an amplitude and phase for each pixel in an image), the phase retrieval problem often has many such local minima. In the 50+ years since ER was developed, other methods have sought to accelerate convergence, eliminate stagnation, and improve accuracy for CDI reconstructions. These include hybrid input-output (HIO),\autocite{fienup_reconstruction_1978} dynamic support region (commonly called ``shrinkwrap''),\autocite{marchesini_x-ray_2003} relaxed averaged alternating reflections (RAAR),\autocite{luke_relaxed_2004} maximum likelihood refinement (ML),\autocite{thibault_maximum-likelihood_2012} generalized proximal smoothing (GPS),\autocite{pham_generalized_2019} and many more.
+    While the ER method is guaranteed to never increase the mean-square error (MSE) between $\Psi$ and $\sqrt{I_\mathrm{meas}}$, it is also guaranteed to stagnate at local minima. Due to the large number of elements to be optimized (an amplitude and phase for each pixel in an image), the phase retrieval problem often has many such local minima. In the 50+ years since ER was developed, other methods have sought to accelerate convergence, eliminate stagnation, and improve accuracy for CDI reconstructions. Some notable examples are hybrid input-output (HIO),\cite{fienup_reconstruction_1978} dynamic support region (commonly called ``shrinkwrap''),\cite{marchesini_x-ray_2003} relaxed averaged alternating reflections (RAAR),\cite{luke_relaxed_2004} maximum likelihood refinement (ML),\cite{thibault_maximum-likelihood_2012} and generalized proximal smoothing (GPS),\cite{pham_generalized_2019}.
     
-    Regardless of the algorithm used, any phase retrieval process has two prerequisites: coherence and oversampling.\autocite{spence_coherence_2004} Coherence is a physical property of the illuminating light, generally expressed as a length scale within which phases in the beam may be considered well correlated. The longitudinal coherence length is given as
+    Regardless of the algorithm used, any phase retrieval process has two prerequisites: coherence and oversampling.\cite{spence_coherence_2004} Coherence is a physical property of the illuminating light, generally expressed as a length scale within which phases in the beam may be considered well correlated. The longitudinal coherence length is given as
     \begin{equation}
         \label{eq:cohlong}
         \xi_l = \frac{\lambda^2}{\Delta\lambda},
@@ -204,9 +210,9 @@
     \begin{equation}\label{eq:rho_u}
         \psi(\mathbf{r}) = \rho(\mathbf{r})e^{i\mathbf{u(r)\cdot G}},
     \end{equation}
-    where $\mathbf{r}$ is a position in direct space, $\rho$ is the electron density within the crystal (typically a binary envelope), $\mathbf{u}$ is the lattice displacement field, and $\mathbf{G}$ is a scattering vector that exactly satisfies \cref{eq:braggk}. The following derivation of \cref{eq:rho_u} from multi-atom scattering is adapted from Godard.\autocite{godard_use_2021}
+    where $\mathbf{r}$ is a position in direct space, $\rho$ is the electron density within the crystal (typically a binary envelope), $\mathbf{u}$ is the lattice displacement field, and $\mathbf{G}$ is a scattering vector that exactly satisfies \cref{eq:braggk}. The following derivation of \cref{eq:rho_u} from multi-atom scattering is adapted from Godard.\cite{godard_use_2021}
     
-    If we assume that photon-atom interactions are both elastic ($\Delta \lambda = 0$) and rare (no multiple scattering), then we may express the far-field scattering from a uniform illumination as
+    If we assume that photon-atom interactions are both elastic ($\Delta \lambda = 0$) and unlikely (no multiple scattering), then we may express the far-field scattering from a uniform illumination as
     \begin{equation}
         \label{eq:godard1}
         \Psi(\mathbf{Q}) = \int_{\mathbb{R}^3}\rho_e(\mathbf{r})e^{-\mathbf{Q\cdot r}}~d^3\mathbf{r},
@@ -216,7 +222,7 @@
         \label{eq:godard3}
         \rho_e(\mathbf{r}) = \sum_{\mathbf{n}\in\mathbb{Z}^3}\rho(\mathbf{r_n})\rho_0(\mathbf{r-r_n-u(r_n)}),
     \end{equation}
-    where $\mathbf{n}$ enumerates lattice cells in three dimensions, $\rho$ is a binary envelope function, and $\rho_0$ gives the electron density of a single cell. In other words, each cell $\mathbf{n}$ for which $\rho(\mathbf{r_n})$ is non-zero contributes one ``tile'' of $\rho_0$, shifted first to the $\mathbf{n}$-th position and then again to account for the lattice displacement at $\mathbf{r_n}$. Substituting \cref{eq:godard3} into \cref{eq:godard1}, we have
+    where $\mathbf{n}$ enumerates lattice cells in three dimensions, $\rho$ is the crystal's density as a function of space, and $\rho_0$ gives the electron density of a single cell. In other words, each cell $\mathbf{n}$ for which $\rho(\mathbf{r_n})$ is non-zero contributes one ``tile'' of $\rho_0$, shifted first to the $\mathbf{n}$-th lattice site and then again to account for the lattice displacement at $\mathbf{r_n}$. Substituting \cref{eq:godard3} into \cref{eq:godard1}, we have
     \begin{equation}
         \label{eq:godard4}
         \Psi(\mathbf{Q}) = \sum_{\mathbf{n}\in\mathbb{Z}^3}\int_{\mathcal{C}_0}\rho(\mathbf{r_n})\rho_0(\mathbf{r-r_n-u(r_n)})e^{-\mathbf{Q\cdot r}}~d^3\mathbf{r},
@@ -225,22 +231,82 @@
     \begin{align}
         \Psi(\mathbf{Q}) &= 
         \int_{\mathcal{C}_0}\rho_0(\mathbf{r'})e^{-\mathbf{Q\cdot r'}}~d^3\mathbf{r'} \times
-        \sum_{\mathbf{n}\in\mathbb{Z}^3}\rho(\mathbf{r_n})e^{-\mathbf{Q\cdot r}}e^{-\mathbf{Q\cdot r_n}} \\        
+        \sum_{\mathbf{n}\in\mathbb{Z}^3}\rho(\mathbf{r_n})e^{-\mathbf{Q\cdot (r_n+u(r_n))}} \\        
         \label{eq:godard5}
-        &= S(\mathbf{Q})\sum_{\mathbf{n}\in\mathbb{Z}^3}\rho(\mathbf{r_n})e^{-\mathbf{Q\cdot r}}e^{-\mathbf{Q\cdot r_n}},
+        &= S(\mathbf{Q})\sum_{\mathbf{n}\in\mathbb{Z}^3}\rho(\mathbf{r_n})e^{-\mathbf{Q\cdot (r_n+u(r_n))}},
     \end{align}
-    where $S(\mathbf{Q})$ is the crystal's structure factor in reciprocal space. For BCDI, it is convenient to define $\mathbf{Q}=\mathbf{G}+\mathbf{q}$, i.e, the deviation $\mathbf{q}$ from a reciprocal lattice vector $\mathbf{G}$. Applying this, we have 
-    \begin{equation}
+    where $S(\mathbf{Q})$ is the crystal's structure factor in reciprocal space. For BCDI, it is convenient to define $\mathbf{Q=G+q}$, i.e, the deviation $\mathbf{q}$ from a reciprocal lattice vector $\mathbf{G}$. Applying this, we have 
+    \begin{equation}\label{eq:godard8}
         \Psi(\mathbf{q}) = 
-        S(\mathbf{G+q})\sum_{\mathbf{n}\in\mathbb{Z}^3}\rho(\mathbf{r_n})e^{-\mathbf{G\cdot r}}e^{-\mathbf{G\cdot r_n}}e^{-\mathbf{q\cdot r}}e^{-\mathbf{q\cdot r_n}}.
+        S(\mathbf{G+q})\sum_{\mathbf{n}\in\mathbb{Z}^3}\rho(\mathbf{r_n})e^{-\mathbf{G\cdot (r_n+u(r_n))}}e^{-\mathbf{q\cdot (r_n+u(r_n))}}.
     \end{equation}
-    Finally, we may 
+    Assuming that $\mathbf{|q| \ll |G|}$, we may treat the structure factor as constant for a given peak,
+    \begin{equation}\label{eq:sf-const}
+        S(\mathbf{G+q}) \approx S(\mathbf{G}),
+    \end{equation}
+    and lump it into $\Psi$ with the other coefficients.
+    Assuming further that $\mathbf{r_n \ll u(r_n)}$, we may remove the cross-term,
+    \begin{equation}\label{eq:qdotu-zero}
+        q\cdot u(r_n) \approx 0.
+    \end{equation}
+    Finally, since $\mathbf{r_n = n \cdot A}$ and $\mathbf{G = m \cdot B}$ (where $\mathbf{m}$ is an indexing vector similar to $\mathbf{n}$), it follows from \cref{eq:ab-orthogonal} that
+    \begin{equation}\label{gdotr-2pi}
+        e^{\mathbf{G\cdot r_n}} = 1.
+    \end{equation}
+    Substituting \cref{eq:sf-const,eq:qdotu-zero,gdotr-2pi} into \cref{eq:godard8}, we arrive at 
+        \begin{equation}\label{eq:godardfinal}
+        \Psi(\mathbf{q}) = \sum_{\mathbf{n}\in\mathbb{Z}^3}\bqty{\rho(\mathbf{r_n}) e^{-\mathbf{G\cdot u(r_n)}} e^{-\mathbf{q\cdot r_n}}},
+    \end{equation}
+    which is equivalent to the discrete Fourier transform of \cref{eq:rho_u}.
     
-
-\subsection{Small-Angle Tomography}\label{intro:smallangle}
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.8\linewidth]{diagrams/smalltomo.png}
+        \caption[Geometry of non-zero-order tomography in reciprocal space]{Geometry of non-zero-order tomography in reciprocal space. \todo{finish caption}}
+        \label{fig:smalltomo}
+    \end{figure}
+    
+    Because the diffraction pattern produced in \cref{eq:godardfinal} is three-dimensional, it cannot be captured by a single two-dimensional image. As in other forms of tomography, an incremental rotation of the sample creates a stack of sampled planes in reciprocal space. Unlike standard tomography, however, this ``rocking curve'' need only span (at most) a few degrees. This is because all the information about $\rho(\mathbf{r})$ is convolved into each Bragg peak. Since these peaks are removed from the center of rotation in reciprocal space, a small rotation is enough to sweep across $\Psi(\mathbf{q})$, as shown in \cref{fig:smalltomo}. In fact, for measurements where $\mathbf{q}$ is sufficiently small, the sampled region may even be approximated as a parallelepiped, allowing its geometry to be corrected through an affine transformation.
     
 \subsection{Multipeak BCDI}\label{intro:multipeak}
-
+    Performing phase retrieval on a single Bragg diffraction pattern results in a 3D image of $\psi$, whose point-wise amplitude is proportional to the crystal's electron density $\rho$ and whose phase is the point-wise dot product of the crystal's lattice displacement field $\mathbf{u}$ with the scattering vector $\mathbf{G}$. Thus, while a single peak is sufficient to reconstruct a crystal's density, the full vector displacement field (and by extension, the strain tensor given in \cref{eq:straintensor}) can only be recovered by combining information from a set of Bragg peaks whose collective $\mathbf{G}$ vectors span three dimensions. Multipeak reconstruction techniques fall broadly into three categories: parallel,\cite{hofmann_3d_2017, newton_concurrent_2020, wilkin_experimental_2021} serial,\cite{gao_bragg_2021, porter_adaptively_2026} and unified.\cite{maddali_concurrent_2023, meziere_atomic_2024}
+    \begin{figure}
+        \centering
+        \begin{subfigure}{0.9\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{diagrams/cpr_parallel.png}
+            \phantomsubcaption{}
+            \label{fig:cpr-parallel}
+        \end{subfigure}
+        \par\medskip
+        \begin{subfigure}{0.9\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{diagrams/cpr_serial.png}
+            \phantomsubcaption{}
+            \label{fig:cpr-serial}
+        \end{subfigure}
+        \par\medskip
+        \begin{subfigure}{0.9\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{diagrams/cpr_unified.png}
+            \phantomsubcaption{}
+            \label{fig:cpr-unified}
+        \end{subfigure}
+        \caption[Comparison of update functions multipeak reconstruction methods]{A comparison of the update functions used in the three main approaches to multipeak BCDI reconstruction. (top) parallel... (middle) serial... (bottom) unified...\todo{finish caption}}
+        \label{fig:cpr-compare}
+    \end{figure}
+    
+    Parallel methods (\cref{fig:cpr-parallel}) apply the iterative phase retrieval algorithms discussed in \cref{intro:phaseretrieval} to all measured peaks simultaneously and align the resulting set of direct-space images. They then calculate a shared displacement field $\mathbf{u(r)}$ by minimizing
+    \begin{equation}
+        E(\mathbf{r}) = \sum_{j}\bqty{\mathbf{u(r)\cdot G}_j - \arg(\psi_j(\mathbf{r}))}^2,
+    \end{equation}
+    where $j$ enumerates the peaks. This, combined with the average density profile produced the very first demonstrations of multipeak BCDI.\cite{hofmann_3d_2017}\todo{trace the citation trail to make sure this is really the first} However, if each $\psi_j$ is then updated to match the newly optimized $\rho$ and $\mathbf{u}$ using \cref{eq:rho_u}, the entire process may be repeated. This leads to a single coupled reconstruction rather than a best fit to several independent ones.\cite{newton_concurrent_2020, wilkin_experimental_2021} With frequent coupling, high-signal measurements are able to guide low-signal ones, allowing for the inclusion of datasets that would be difficult to reconstruct in isolation.
+    
+    In serial techniques (\cref{fig:cpr-serial}), only one peak is phased at a time. Phase retrieval on the selected peak proceeds as normal, but rather than calculating a new $(\rho,\mathbf{u})$ object each time, the partially phased $\psi_j$ is used to update a working $\rho$ and $\mathbf{u}$, which are in turn projected (\cref{eq:rho_u}) to form the initial guess for $\psi_{j+1}$.\cite{gao_bragg_2021, porter_adaptively_2026} This has several advantages over the parallel approach. First, the parallel method is a Jacobi relaxation (every $\psi_j$ sees the same $\rho$ and $\mathbf{u}$). The serial method is a Gauss-Seidel relaxation ($\psi_{j+1}$ sees $\rho$ and $\mathbf{u}$ already improved by $\psi_j$), which tends to converge about more quickly than Jacobi.\cite{press_numerical_2007} The serial method also has a smaller memory footprint (fewer arrays), cheaper scaling to more peaks (the same allocation used for $\psi_j$ can be overwritten for $\psi_{j+1}$), and no need to align 3D images before coupling. The algorithm presented in \cref{ch:multipeak} is a serial technique.\cite{porter_adaptively_2026}
+    
+    Unified multipeak methods (\cref{fig:cpr-unified}) are those that circumvent the traditional iterative phase retrieval loop entirely, instead using non-convex optimization techniques to directly fit $\rho$ and $\mathbf{u}$ to the entire corpus of collected data. These methods provide valuable interdisciplinary insights from fields such as data science\cite{maddali_concurrent_2023} and molecular dynamics.\cite{meziere_atomic_2024} Unfortunately, published examples are orders of magnitude more computationally expensive than any parallel or serial methods and have yet to be widely adopted.
+    
+    \todo{segue?}
     
 \chapter{Adaptively coupled phase retrieval in multi-peak Bragg coherent diffraction imaging} \label{ch:multipeak}
 \chaptermark{Adaptively coupled phase retrieval in multi-peak BCDI}
@@ -253,16 +319,16 @@
     Recent advances in Bragg Coherent Diffraction Imaging experimental techniques permit routine measure of multiple Bragg peaks from a single crystalline grain. The resulting images contain the full lattice distortion vector field which can be differentiated to provide lattice strain and rotation. With the advent of fourth generation synchrotron light sources, such multi-peak datasets are produced at high rates facilitating the need for rapid phase retrieval of the multiple peaks and subsequent image analysis. Here we describe and demonstrate a new implementation of a coupled phase retrieval technique for multi-peak Bragg coherent diffraction imaging which simultaneously treats each Bragg peak of the dataset and produces a three dimensional image of the crystal's morphology and lattice distortion field. In addition, this method leverages the redundant information contained in the several Bragg diffraction patterns to detect and suppress spurious signal appearing on the detector in a subset of the measurements. Compared to manual data editing, adaptive coupling produces a more consistent phase profile in reciprocal space and sharper surfaces in direct space, with no significant difference in computational cost. These improvements reduce the need for manual preprocessing and enable robust, high‑throughput analysis of multi-peak BCDI data, supporting near‑real‑time strain microscopy at modern synchrotron facilities.
         
     \section{Introduction}
-    Bragg coherent diffraction imaging (BCDI) is an important form of lensless imaging \autocite{williams_three-dimensional_2003, pfeifer_three-dimensional_2006, newton_three-dimensional_2010, miao_beyond_2015}. Like other forms of coherent diffraction imaging, it is based on the retrieval of phase information from spatially oversampled coherent diffraction intensities \autocite{fienup_phase_1982, fienup_reconstruction_1987, marchesini_x-ray_2003}, which can then be back-propagated to create a nanometer-scale resolution image of the diffracting object once phase retrieval is complete. In the case of BCDI, this diffraction pattern is obtained by reflecting coherent x-rays from atomic planes within a crystal according to Bragg's law \autocite{patterson_diffraction_1939}. In this geometry, ``rocking'' the crystal through the Bragg condition in fine angular increments while measuring the two dimensional diffraction intensity around a Bragg peak is equivalent to sweeping out a three-dimensional volume of that crystal's reciprocal space \autocite{williams_three-dimensional_2003}. In the elastic single-scattering limit, this measurement is mathematically related to the object through a single 3D Fourier transform operation.
+    Bragg coherent diffraction imaging (BCDI) is an important form of lensless imaging \cite{williams_three-dimensional_2003, pfeifer_three-dimensional_2006, newton_three-dimensional_2010, miao_beyond_2015}. Like other forms of coherent diffraction imaging, it is based on the retrieval of phase information from spatially oversampled coherent diffraction intensities \cite{fienup_phase_1982, fienup_reconstruction_1987, marchesini_x-ray_2003}, which can then be back-propagated to create a nanometer-scale resolution image of the diffracting object once phase retrieval is complete. In the case of BCDI, this diffraction pattern is obtained by reflecting coherent x-rays from atomic planes within a crystal according to Bragg's law \cite{patterson_diffraction_1939}. In this geometry, ``rocking'' the crystal through the Bragg condition in fine angular increments while measuring the two dimensional diffraction intensity around a Bragg peak is equivalent to sweeping out a three-dimensional volume of that crystal's reciprocal space \cite{williams_three-dimensional_2003}. In the elastic single-scattering limit, this measurement is mathematically related to the object through a single 3D Fourier transform operation.
     
     Bragg diffraction is highly sensitive to the spacing of atomic planes, and any variation in that spacing due to crystalline deviatoric strain is encoded in the coherent interference surrounding the corresponding Bragg peak. For a small region around the reciprocal lattice point $\mathbf{G}$, this encoding can be approximated as
     \begin{align}
         \label{eq:proj}
         \Psi(\mathbf{q}) &\propto \mathcal{F}\left[\rho(\mathbf{r})e^{i(\mathbf{u}(\mathbf{r})\cdot \mathbf{G})}\right],
     \end{align}
-    where $\Psi$ is the complex diffraction pattern, $\rho$ is proportional to the diffracting crystal's electron density, $\mathbf{u}$ is the atomic displacement field. Because of the projection $\mathbf{u\cdot G}$, at least three noncoplanar reflections are required to provide a full 3D image of the lattice distortion (and by extension the full strain tensor) within a crystal \autocite{pfeifer_three-dimensional_2006, harder_orientation_2007, robinson_coherent_2009, favre-nicolin_analysis_2010, newton_three-dimensional_2010, yang_coherent_2013, ulvestad_situ_2016, hofmann_3d_2017, ulvestad_three-dimensional_2017, yau_bragg_2017, cherukara_three-dimensional_2018, hruszkewycz_strain_2018, singer_nucleation_2018, kawaguchi_gas-induced_2019, hofmann_nanoscale_2020}.
+    where $\Psi$ is the complex diffraction pattern, $\rho$ is proportional to the diffracting crystal's electron density, $\mathbf{u}$ is the atomic displacement field. Because of the projection $\mathbf{u\cdot G}$, at least three noncoplanar reflections are required to provide a full 3D image of the lattice distortion (and by extension the full strain tensor) within a crystal \cite{pfeifer_three-dimensional_2006, harder_orientation_2007, robinson_coherent_2009, favre-nicolin_analysis_2010, newton_three-dimensional_2010, yang_coherent_2013, ulvestad_situ_2016, hofmann_3d_2017, ulvestad_three-dimensional_2017, yau_bragg_2017, cherukara_three-dimensional_2018, hruszkewycz_strain_2018, singer_nucleation_2018, kawaguchi_gas-induced_2019, hofmann_nanoscale_2020}.
     
-    In recent years, several coupled phase retrieval (CPR) techniques have been demonstrated in which, rather than combining the results of individually phased Bragg peaks, the phase retrieval problems associated with each peak are synthesized into a single optimization problem \autocite{newton_concurrent_2020, gao_bragg_2021, wilkin_experimental_2021, maddali_concurrent_2023, Meziere2024}. This larger problem requires a reconstructed object to simultaneously agree with all Bragg peaks. Due to the limitations of measurement, a low error solution to the phase problem that satisfies all collected data is pathologically rare. However, for small amounts of evenly distributed noise, an equal compromise between all measurements is likely to be closer to the truth than a perfect fit to any one.
+    In recent years, several coupled phase retrieval (CPR) techniques have been demonstrated in which, rather than combining the results of individually phased Bragg peaks, the phase retrieval problems associated with each peak are synthesized into a single optimization problem \cite{newton_concurrent_2020, gao_bragg_2021, wilkin_experimental_2021, maddali_concurrent_2023, meziere_atomic_2024}. This larger problem requires a reconstructed object to simultaneously agree with all Bragg peaks. Due to the limitations of measurement, a low error solution to the phase problem that satisfies all collected data is pathologically rare. However, for small amounts of evenly distributed noise, an equal compromise between all measurements is likely to be closer to the truth than a perfect fit to any one.
     
     Unfortunately, the equal-compromise approach---which we will refer to as static coupling---fails in the case of a large, localized discrepancy, such as a second Bragg peak caused by another (unwanted) crystal, as shown in \cref{fig:bcdi}a. These accidental reflections are colloquially referred to as ``aliens,'' a term comparing their unexpected appearance and unknown origin to visitors from outer space. The generally preferred approach to the alien problem has been to manually remove the problematic data, either by erasing sections of a measured Bragg peak or by discarding the measurement entirely. However, while increasingly brilliant x-ray facilities worldwide allow for more sensitive measurements, that very sensitivity will also reduce the amount of data that can be collected without aliens. This, combined with an ever-accelerating rate of data production, necessitates a more efficient, precise, and objective method for alien removal.
     
@@ -273,7 +339,7 @@
         \label{fig:bcdi}
     \end{figure}
     
-    A second challenge associated with multi-peak BCDI, illustrated in \cref{fig:bcdi}b, is that the coordinate system used for measurement is different for each peak \autocite{maddali_general_2020}. One solution is to resample the data into a common reference frame before performing phase retrieval. However, transforming the unique geometry of each peak measurement to a common frame skews the initially rectangular 3D images into parallelepipeds which only partially fill the array onto which they are resampled. As a result, diffraction bars which extended to the edges of the original measurement may be truncated in the resampled array, producing Gibbs-phenomenon artifacts in the reconstruction. The alternative, transforming the reconstructing object into each measurement geometry when phasing the corresponding peak, is not without its own drawbacks. While often preferred for being more faithful to the measurement, this method can require thousands of interpolations throughout a reconstruction, which introduces a risk of compounding errors and increases reconstruction time by orders of magnitude.
+    A second challenge associated with multi-peak BCDI, illustrated in \cref{fig:bcdi}b, is that the coordinate system used for measurement is different for each peak \cite{maddali_general_2020}. One solution is to resample the data into a common reference frame before performing phase retrieval. However, transforming the unique geometry of each peak measurement to a common frame skews the initially rectangular 3D images into parallelepipeds which only partially fill the array onto which they are resampled. As a result, diffraction bars which extended to the edges of the original measurement may be truncated in the resampled array, producing Gibbs-phenomenon artifacts in the reconstruction. The alternative, transforming the reconstructing object into each measurement geometry when phasing the corresponding peak, is not without its own drawbacks. While often preferred for being more faithful to the measurement, this method can require thousands of interpolations throughout a reconstruction, which introduces a risk of compounding errors and increases reconstruction time by orders of magnitude.
     
     In this article, we present two adaptive coupling methods for multi-peak BCDI that leverage redundant information to mitigate the effects of spurious or incomplete measurements. These methods vastly increase the robustness of CPR, producing high-quality reconstructions despite aliens and resampled data, all while adding a negligible computational cost. By reducing the need for manual data processing and enabling faster reconstructions, adaptive coupling can dramatically accelerate the analysis of multi-peak BCDI data. \Cref{mp:adaptive} describes both techniques in detail, including how they fit into a particular CPR framework. In \cref{mp:results}, we demonstrate these methods by reconstructing the density and atomic displacement field of a Au crystal from five Bragg peaks, one of which contains an alien. Finally, \cref{mp:conclusion} concludes the article with a discussion of the potential implications of such a technique.
     
@@ -355,7 +421,7 @@
         \label{eq:u}
         \mathbf{u}'(\mathbf{r}) &= \mathbf{u}(\mathbf{r}) + \beta\left(\frac{\psi(\mathbf{r})}{|\psi(\mathbf{r})|} - \mathbf{u}(\mathbf{r})\cdot \mathbf{G}_p\right)\frac{\mathbf{G}_p}{\mathbf{G}_p\cdot\mathbf{G}_p},
     \end{align}
-    where $\beta$ is a weighting parameter which biases the update toward new ($\beta=1$) or old ($\beta=0$) information and may be adjusted at any point in the reconstruction. The updated density/displacement are then projected onto the new peak using \cref{eq:proj}, and phasing continues with the corresponding diffraction pattern. This static coupling largely follows the CPR method described in \autocite{gao_bragg_2021}, the main differences being the weighting parameter $\beta$ and the option to allow multiple iterations between peak-switches.
+    where $\beta$ is a weighting parameter which biases the update toward new ($\beta=1$) or old ($\beta=0$) information and may be adjusted at any point in the reconstruction. The updated density/displacement are then projected onto the new peak using \cref{eq:proj}, and phasing continues with the corresponding diffraction pattern. This static coupling largely follows the CPR method described in \cite{gao_bragg_2021}, the main differences being the weighting parameter $\beta$ and the option to allow multiple iterations between peak-switches.
     
     Into this framework we implement two novel techniques: adaptive peak weighting and adaptive artifact removal. A single iteration of the complete algorithm is given in \cref{alg:iter}. On a conceptual level, both methods work on the principle that, because the Bragg peaks all come from the same crystal, \textit{any} discrepancy indicates an error in measurement and, by extension, a bad constraint. The weight given to any particular measurement should therefore be proportional to how well it agrees with all other measurements. In the following descriptions, $\Psi$ refers to the diffraction pattern as projected from the density and displacement fields (see \cref{eq:proj}) without any additional phasing.
     
@@ -364,7 +430,7 @@
         \label{eq:nmi}
         \mathrm{NMI}(M_p,|\Psi|) = \frac{H(M_p) + H(|\Psi|)}{H(M_p, |\Psi|)} - 1,
     \end{equation}
-    where $M_p$ and $|\Psi|$ are respectively the measured and calculated diffraction amplitudes, both of which have been convolved with a Gaussian $(\sigma=1~\mathrm{voxel})$ to suppress high-frequency fluctuations, and $H$ is the numerically estimated Shannon entropy of an array (or joint entropy of two arrays). Mutual information compares overall structure by examining the frequency with which two similar-valued elements in one array are also similar-valued in the other \autocite{feixas_information_2014}. After switching to a peak but before phasing begins, the NMI is calculated and appended to a running list $C_p$ associated with that peak. 
+    where $M_p$ and $|\Psi|$ are respectively the measured and calculated diffraction amplitudes, both of which have been convolved with a Gaussian $(\sigma=1~\mathrm{voxel})$ to suppress high-frequency fluctuations, and $H$ is the numerically estimated Shannon entropy of an array (or joint entropy of two arrays). Mutual information compares overall structure by examining the frequency with which two similar-valued elements in one array are also similar-valued in the other \cite{feixas_information_2014}. After switching to a peak but before phasing begins, the NMI is calculated and appended to a running list $C_p$ associated with that peak. 
     
     In general, the NMI should increase as the reconstruction progresses, and a persistently low NMI indicates the presence of spurious information. On this basis, each peak is periodically assigned a weight $w_p$, defined as the median value of $C_p$ (scaled so that the ``heaviest'' peak has unit weight). The global weighting parameter $\beta$ is then replaced with $w_p\beta$ in \cref{eq:rho,eq:u}, reducing the update strength for all but the most confident peak. Additionally, peaks whose weight falls below a user-defined threshold $w_0$ are not allowed to alter the support region while phasing, e.g. with shrinkwrap.
     
@@ -412,7 +478,7 @@
     
     Before resampling, a second diffraction pattern was superimposed onto the $(1\bar11)$ peak. This artificial alien, originally measured from a separate Au crystal, was scaled to have a peak intensity 10\% that of the primary diffraction pattern, with Poisson noise regenerated to match the dynamic range. The alien was intentionally placed along one of the primary's diffraction bars, such that erasing the alien would also erase some of the intended measurement.
     
-    Each reconstruction was performed in Cohere, a BCDI-focused phase retrieval software developed at APS \autocite{frosik_advancedphotonsourcecohere_2024}, with 1000 total iterations of phase retrieval broken into alternating blocks of 75 hybrid input-output (HIO) steps and 25 error reduction (ER) steps \autocite{fienup_phase_1982}. Shrinkwrap \autocite{marchesini_x-ray_2003} was applied with 1~voxel gaussian pre-smoothing and 10\%~threshold after every HIO iteration (with exceptions described below). Peak-switching was applied after every fifth iteration, with an initial value of $\beta=1$ in \cref{eq:rho,eq:u}, reduced to 0.8, 0.6, 0.5, and 0.4 respectively after every 200 iterations.
+    Each reconstruction was performed in Cohere, a BCDI-focused phase retrieval software developed at APS \cite{frosik_advancedphotonsourcecohere_2024}, with 1000 total iterations of phase retrieval broken into alternating blocks of 75 hybrid input-output (HIO) steps and 25 error reduction (ER) steps \cite{fienup_phase_1982}. Shrinkwrap \cite{marchesini_x-ray_2003} was applied with 1~voxel gaussian pre-smoothing and 10\%~threshold after every HIO iteration (with exceptions described below). Peak-switching was applied after every fifth iteration, with an initial value of $\beta=1$ in \cref{eq:rho,eq:u}, reduced to 0.8, 0.6, 0.5, and 0.4 respectively after every 200 iterations.
     
     We consider three reconstruction cases, each of which was repeated with 25 random initializations. In the first case, no alien was present, and the five peaks were phased using CPR with static coupling. In the second case, the alien was added, then manually removed from the $(1\bar11)$ peak prior to phasing by setting a rectangular volume of 92x256x84 voxels to zero (prior to resampling). Again, CPR was applied with static coupling. In the third case, the alien was added to the $(1\bar11)$ peak, and the crystal was phased using the adaptive coupling techniques described in this article. No significant difference was observed in the computational speeds of these three groups.
     
@@ -428,25 +494,25 @@
     \begin{figure}
         \centering
         \includegraphics[width=0.9\linewidth]{multipeak_figs/alien_removal_wide.pdf}
-        \caption[Comparison of alien removal methods: diffraction patterns]{A 2D slice of the Au crystal's $1\bar11$ Bragg peak amplitude profile resampled in the crystal reference frame and colored on a log-scale, (a) as measured without an alien, (b) with an artificially added alien, (c) with the alien removed by manual editing, and (d) with the alien removed by adaptive coupling. The irregular shape of the alien does not fit cleanly into the (originally) rectangular region cut out of (c), which erases some desired signal and leaves some alien signal. By contrast, adaptive coupling is able to mask a more tightly fitted region around the alien, and replaces the erased intensity with projected values. The 3D image arrays were sliced through the center of the alien rather than the main peak.}
+        \caption[Alien removal comparison: diffraction patterns]{A 2D slice of the Au crystal's $1\bar11$ Bragg peak amplitude profile resampled in the crystal reference frame and colored on a log-scale, (a) as measured without an alien, (b) with an artificially added alien, (c) with the alien removed by manual editing, and (d) with the alien removed by adaptive coupling. The irregular shape of the alien does not fit cleanly into the (originally) rectangular region cut out of (c), which erases some desired signal and leaves some alien signal. By contrast, adaptive coupling is able to mask a more tightly fitted region around the alien, and replaces the erased intensity with projected values. The 3D image arrays were sliced through the center of the alien rather than the main peak.}
         \label{fig:alien-removal}
     \end{figure}
     
     \begin{figure}
         \centering
         \includegraphics[width=0.9\linewidth]{multipeak_figs/rec_2_annotated.pdf}
-        \caption[Comparison of alien removal methods: Reconstructed density/lattice displacement]{Table of cross-sectional images showing the crystal density and displacement as reconstructed from five Bragg peaks using (a) static coupling with no alien present, (b) static coupling with an alien manually removed from one peak, and (c) adaptive coupling with an alien present in one peak. Each displacement component is labeled along with an arrow indicating the positive direction, and the size of the cross-section is overlaid on the density of (a). Both (a) and (b) both show strong oscillations normal to crystal facets---a common Fourier artifact, which is significantly less pronounced in (c). To see where the cross-section is located in the 3D object, see \cref{fig:isosurface}.}
+        \caption[Alien removal comparison: Reconstructed density/lattice displacement]{Table of cross-sectional images showing the crystal density and displacement as reconstructed from five Bragg peaks using (a) static coupling with no alien present, (b) static coupling with an alien manually removed from one peak, and (c) adaptive coupling with an alien present in one peak. Each displacement component is labeled along with an arrow indicating the positive direction, and the size of the cross-section is overlaid on the density of (a). Both (a) and (b) both show strong oscillations normal to crystal facets---a common Fourier artifact, which is significantly less pronounced in (c). To see where the cross-section is located in the 3D object, see \cref{fig:isosurface}.}
         \label{fig:rec-table}
     \end{figure}
     
     \Cref{fig:alien-removal} illustrates how adaptive coupling not only removes the alien, but also fills in the space it had occupied. By contrast, manual data editing introduces a large region of zero intensity which, while probably better than the alien, still constrains the reconstruction with information known to be false. Additionally, \cref{fig:rec-table} shows that static coupling also produces oscillations that radiate inward from each facet (Gibbs phenomena) in the reconstructed density and displacement fields. These artifacts are much less pronounced in reconstructions using adaptive coupling.
     
-    The 25 reconstructions from each group were used to calculate a phase retrieval transfer function (PRTF), which describes the consistency of retrieved phases as a function of spatial frequency \autocite{chapman_high-resolution_2006}. The resolution of repeated, independent reconstructions can be estimated by finding the frequency and corresponding half-period at which the PRTF falls below $0.5$. The curve shown in \cref{fig:prtf} is an average of PRTFs calculated for all but the alien-containing $(1\bar11)$ peak. It shows that adaptive coupling (green line) in the presence of an alien was not only more consistent than static coupling with manual alien removal (orange line)---it was also more consistent than static coupling with no alien at all (blue line).
+    The 25 reconstructions from each group were used to calculate a phase retrieval transfer function (PRTF), which describes the consistency of retrieved phases as a function of spatial frequency \cite{chapman_high-resolution_2006}. The resolution of repeated, independent reconstructions can be estimated by finding the frequency and corresponding half-period at which the PRTF falls below $0.5$. The curve shown in \cref{fig:prtf} is an average of PRTFs calculated for all but the alien-containing $(1\bar11)$ peak. It shows that adaptive coupling (green line) in the presence of an alien was not only more consistent than static coupling with manual alien removal (orange line)---it was also more consistent than static coupling with no alien at all (blue line).
     
     \begin{figure}
         \centering
         \includegraphics[width=0.9\linewidth]{multipeak_figs/PRTF_pointfive.pdf}
-        \caption[Comparison of alien removal methods: PRTF]{Phase retrieval transfer function calculated for each of the three cases examined, showing the consistency of retrieved phases as a function of spatial frequency. A horizontal black line indicates a resolution threshold of $0.5$, with vertical lines indicating its intersection with each function. An additional dashed vertical line has been added to indicate the edge length of voxels in the reconstructed images. Based on this metric, adaptive coupling with an alien produced more consistent reconstructions even than static coupling without an alien.}
+        \caption[Alien removal comparison: transfer function]{Phase retrieval transfer function calculated for each of the three cases examined, showing the consistency of retrieved phases as a function of spatial frequency. A horizontal black line indicates a resolution threshold of $0.5$, with vertical lines indicating its intersection with each function. An additional dashed vertical line has been added to indicate the edge length of voxels in the reconstructed images. Based on this metric, adaptive coupling with an alien produced more consistent reconstructions even than static coupling without an alien.}
         \label{fig:prtf}
     \end{figure}
     
@@ -483,7 +549,7 @@
     In this paper we will discuss the features of the cohere phase retrieval package, a complete solution for phase retrieval starting with raw data pre-processing, through reconstruction, and concluding with a post-processing step that corrects in the images for the diffraction geometry.
     
     \section{Introduction} \label{coh:intro}
-    In Bragg coherent diffraction imaging (BCDI) techniques, a coherent x-ray diffraction profile in the far field is backpropagated to produce high resolution images of the diffracting object, as illustrated in \cref{fig:coh-ipr}. Because the diffracted phase profile is lost in measurement, this reconstruction requires the use of iterative phase retrieval (IPR) algorithms. In addition to being computationally expensive \autocite{robinson_coherent_2009, fienup_phase_1982, marchesini_x-ray_2003}, such algorithms are often difficult to use without expertise. Furthermore, active research in the field continues to produce and adjust these algorithms with the aim of obtaining better images more efficiently. With current and proposed fourth generation x-ray sources, coherent imaging data will increase dramatically in volume and rate. Given these factors, keeping up with the dramatically increasing rates of data production at current and proposed fourth-generation x-ray sources will require software tools that minimize the time needed to implement, understand, and run phase retrieval algorithms.
+    In Bragg coherent diffraction imaging (BCDI) techniques, a coherent x-ray diffraction profile in the far field is backpropagated to produce high resolution images of the diffracting object, as illustrated in \cref{fig:coh-ipr}. Because the diffracted phase profile is lost in measurement, this reconstruction requires the use of iterative phase retrieval (IPR) algorithms. In addition to being computationally expensive \cite{robinson_coherent_2009, fienup_phase_1982, marchesini_x-ray_2003}, such algorithms are often difficult to use without expertise. Furthermore, active research in the field continues to produce and adjust these algorithms with the aim of obtaining better images more efficiently. With current and proposed fourth generation x-ray sources, coherent imaging data will increase dramatically in volume and rate. Given these factors, keeping up with the dramatically increasing rates of data production at current and proposed fourth-generation x-ray sources will require software tools that minimize the time needed to implement, understand, and run phase retrieval algorithms.
     
     \begin{figure}
         \centering
@@ -494,15 +560,15 @@
     
     Here we describe the architecture of Cohere, a Python-based framework for coherent x-ray diffraction phase retrieval. Cohere is divided into modular components. The \texttt{cohere\_core} package provides computational algorithms and general data preprocessing, while remaining abstracted from any specific computational backend. This design allows new numerical libraries to be supported through lightweight interfaces, without modifying algorithm source code. The \texttt{cohere\_ui} package serves as the user interface for the phase retrieval workflow, offering both command-line tools for scripting and a graphical user interface (GUI) for interactive configuration. Together, these components form an extensible, end-to-end workflow encompassing data preprocessing, phase retrieval using \texttt{cohere\_core}, and image visualization. Instrument-specific preprocessing and visualization are isolated in the \texttt{cohere\_beamlines} module, which encapsulates facility-specific functionality for coherent diffraction beamlines worldwide.
     
-    Cohere is part of a diverse set of software solutions developed and used by the BCDI community. One widely used package for coherent imaging phase retrieval is PyNX \autocite{favre-nicolin_pynx_2020}, maintained at the European Synchrotron Radiation Facility (ESRF). PyNX is equivalent to \texttt{cohere\_core} package, providing a library of routines to design your own phase retrieval recipe. Several interfaces, comparable to \texttt{cohere\_ui}, wrap the PyNX library into a complete workflow. One is the Gwaihir package based on a Jupyter notebook graphical user interface (GUI) design \autocite{simonne_gwaihir_2022}. The BCDI package, started by researchers at ESRF \autocite{carnis_bcdi_2023}, is a large collection of routines for pre/post processing of BCDI data. Specific implementations for beamline at several facilities have been included in that package. Another modern workflow, developed for experiments at the ESRF, is \emph{cdiutils} \autocite{atlan_cdiutils_2024}. Like the BCDI package, it provides an end-to-end workflow with phase retrieval done in PyNX. Another Python package ``Phaser'' developed at Argonne National Laboratory includes several advanced algorithms utilizing automatic differentiation for single and multipeak image reconstruction and was developed using the machine learning toolkit Tensorflow \autocite{maddali_siddharth-maddaliphaser_2020, maddali_siddharth-maddalimrbcdi_2022}.
+    Cohere is part of a diverse set of software solutions developed and used by the BCDI community. One widely used package for coherent imaging phase retrieval is PyNX \cite{favre-nicolin_pynx_2020}, maintained at the European Synchrotron Radiation Facility (ESRF). PyNX is equivalent to \texttt{cohere\_core} package, providing a library of routines to design your own phase retrieval recipe. Several interfaces, comparable to \texttt{cohere\_ui}, wrap the PyNX library into a complete workflow. One is the Gwaihir package based on a Jupyter notebook graphical user interface (GUI) design \cite{simonne_gwaihir_2022}. The BCDI package, started by researchers at ESRF \cite{carnis_bcdi_2023}, is a large collection of routines for pre/post processing of BCDI data. Specific implementations for beamline at several facilities have been included in that package. Another modern workflow, developed for experiments at the ESRF, is \emph{cdiutils} \cite{atlan_cdiutils_2024}. Like the BCDI package, it provides an end-to-end workflow with phase retrieval done in PyNX. Another Python package ``Phaser'' developed at Argonne National Laboratory includes several advanced algorithms utilizing automatic differentiation for single and multipeak image reconstruction and was developed using the machine learning toolkit Tensorflow \cite{maddali_siddharth-maddaliphaser_2020, maddali_siddharth-maddalimrbcdi_2022}.
     
-    Some older packages include Bonsu, written as a hybrid Python/C++ code including a GUI \autocite{newton_bonsu_2012}, and a suite of Matlab codes for BCDI developed over many years for data acquired at beamline 34-ID-C of the Advanced Photon Source (APS), which in fact formed the starting point for Cohere. All the features included in these programs were included in the development of Cohere with significant performance improvement due to the carefully designed flow structure of \texttt{cohere\_core}.
+    Some older packages include Bonsu, written as a hybrid Python/C++ code including a GUI \cite{newton_bonsu_2012}, and a suite of Matlab codes for BCDI developed over many years for data acquired at beamline 34-ID-C of the Advanced Photon Source (APS), which in fact formed the starting point for Cohere. All the features included in these programs were included in the development of Cohere with significant performance improvement due to the carefully designed flow structure of \texttt{cohere\_core}.
     
-    The most widely used IPR algorithms are based on the Gerchberg-Saxton method of alternating projections as described in \autocite{fienup_phase_1982}. These algorithms alternate between reciprocal and direct space using Fast Fourier transformations and applying constraints in each space. \texttt{Cohere\_core} currently implements the Error Reduction (ER) and Hybrid Input-Output (HIO) algorithms defined by Fienup, as well as other algorithms like Relaxed Averaged Alternating Reflectors (RAAR) and Solvent Flipping (SF). Over the last two decades scientists discovered many additions to the basic four steps of Gerchberg-Saxton method that improve reconstruction outcome. Many of these improvements are implemented in \texttt{cohere\_core}.
+    The most widely used IPR algorithms are based on the Gerchberg-Saxton method of alternating projections as described in \cite{fienup_phase_1982}. These algorithms alternate between reciprocal and direct space using Fast Fourier transformations and applying constraints in each space. \texttt{Cohere\_core} currently implements the Error Reduction (ER) and Hybrid Input-Output (HIO) algorithms defined by Fienup, as well as other algorithms like Relaxed Averaged Alternating Reflectors (RAAR) and Solvent Flipping (SF). Over the last two decades scientists discovered many additions to the basic four steps of Gerchberg-Saxton method that improve reconstruction outcome. Many of these improvements are implemented in \texttt{cohere\_core}.
     
-    The shrink wrap method developed by Marchesini \autocite{marchesini_x-ray_2003} and direct space phase constraint proposed by Harder et al. \autocite{harder_imaging_2010} improve the convergence of reconstructions. Both mechanisms tightly wrap the reconstructed object in spatial extent or phase. Another advancement includes work by Guizar-Sicairos and Fienup with respect to the twin-image pathology of phase retrieval \autocite{guizar-sicairos_understanding_2012}. The twin-image stagnation is caused by the presence of both the object and its centro-symmetric inverse in the reconstructed solution. Clark, et al. developed a prediction scheme to determine and account for imperfect coherence properties in the illuminating wavefield and apply it to the reconstruction process, adding another degree of robustness to the reconstruction process \autocite{clark_high-resolution_2012}. A single reconstruction can converge well or not depending on the initial starting estimate. Clark also proposed using a genetic algorithm (GA) \autocite{clark_three-dimensional_2015}, similar to the Guided HIO described by Miao \autocite{chen_application_2007}, to take multiple starting estimates for the phase retrieval iterations and use the principals of GA to deliver the best results.
+    The shrink wrap method developed by Marchesini \cite{marchesini_x-ray_2003} and direct space phase constraint proposed by Harder et al. \cite{harder_imaging_2010} improve the convergence of reconstructions. Both mechanisms tightly wrap the reconstructed object in spatial extent or phase. Another advancement includes work by Guizar-Sicairos and Fienup with respect to the twin-image pathology of phase retrieval \cite{guizar-sicairos_understanding_2012}. The twin-image stagnation is caused by the presence of both the object and its centro-symmetric inverse in the reconstructed solution. Clark, et al. developed a prediction scheme to determine and account for imperfect coherence properties in the illuminating wavefield and apply it to the reconstruction process, adding another degree of robustness to the reconstruction process \cite{clark_high-resolution_2012}. A single reconstruction can converge well or not depending on the initial starting estimate. Clark also proposed using a genetic algorithm (GA) \cite{clark_three-dimensional_2015}, similar to the Guided HIO described by Miao \cite{chen_application_2007}, to take multiple starting estimates for the phase retrieval iterations and use the principals of GA to deliver the best results.
     
-    In addition to previously developed capabilities, Cohere has added several notable recent advances. A novel concept of using Machine Learning (ML) as the initial estimate of the image for phase retrieval is included. As proposed by Yao, et al. \autocite{yao_autophasenn_2022}, the ML starting estimate can be close to the correct solution and phase retrieval is concluded in just a few iterations, as compared to hundreds of iterations when using a random initialization. While this method drastically shortens reconstruction time, it requires availability of trained model based on the properties of the sample being imaged. As another notable addition, an algorithm to automatically identify and remove spurious signals present on the detector has been implemented based on the work published by Pelzer et al. \autocite{pelzer_removal_2021}.
+    In addition to previously developed capabilities, Cohere has added several notable recent advances. A novel concept of using Machine Learning (ML) as the initial estimate of the image for phase retrieval is included. As proposed by Yao, et al. \cite{yao_autophasenn_2022}, the ML starting estimate can be close to the correct solution and phase retrieval is concluded in just a few iterations, as compared to hundreds of iterations when using a random initialization. While this method drastically shortens reconstruction time, it requires availability of trained model based on the properties of the sample being imaged. As another notable addition, an algorithm to automatically identify and remove spurious signals present on the detector has been implemented based on the work published by Pelzer et al. \cite{pelzer_removal_2021}.
     
     Cohere is open source, available to the community for customization and improvements. The source code can be found on GitHub at \url{https://github.com/AdvancedPhotonSource/cohere} with a pip installer for \texttt{cohere\_core}, \texttt{cohere\_ui}, and \texttt{cohere\_beamlines}, available for all common architectures of computers. A supplemental module \texttt{cohere\_examples} containing configuration files and data can be obtained from the cohere project. Documentation is hosted by ReadTheDocs at \url{https://cohere.readthedocs.io}, and includes instructions for both users and developers.
     
@@ -552,7 +618,7 @@
     \subsubsection{Standard Data Pre-processing}
     The python script \texttt{standard\_preprocessing.py} from \texttt{cohere\_ui} parses the configuration files and based on parameters makes decisions. The functional operation consists of common routines, such as removing aliens (stray reflections from non-targeted crystals), adjusting array dimensions, centering, thresholding minimum intensities, and binning.
     
-    The removal of aliens is critical for successful reconstruction. Cohere has two options for removing aliens during the preprocessing stage. First, it can set regions of the image array to zero using a user-defined mask. This mask can either be one or more simple rectangular regions defined within \texttt{config\_data}, or a more complicated region defined in a binary image file. The other option is to use an automatic alien removal algorithm. As explained by Pelzer et al.\ \autocite{pelzer_removal_2021}, the data arrays are cleaned using a clustering method combined with symmetry analysis to identify spurious signals that need to be cleaned from the data array. The thresholding may use the configured intensity threshold parameter or if configured, use the auto estimate. The script concludes with saving a data file(s) ready for reconstruction.
+    The removal of aliens is critical for successful reconstruction. Cohere has two options for removing aliens during the preprocessing stage. First, it can set regions of the image array to zero using a user-defined mask. This mask can either be one or more simple rectangular regions defined within \texttt{config\_data}, or a more complicated region defined in a binary image file. The other option is to use an automatic alien removal algorithm. As explained by Pelzer et al.\ \cite{pelzer_removal_2021}, the data arrays are cleaned using a clustering method combined with symmetry analysis to identify spurious signals that need to be cleaned from the data array. The thresholding may use the configured intensity threshold parameter or if configured, use the auto estimate. The script concludes with saving a data file(s) ready for reconstruction.
     
     \subsubsection{Image Reconstruction}
     The user script \texttt{run\_reconstruction.py} retrieves configured parameters, verifies them, finds resources, invokes the needed reconstruction process(es), and outputs the resulting direct-space image as a \texttt{*.npy} file. Depending on the configured backend computational toolkit, the code can utilize CPU or GPU. In the first instance, the script finds available CPU cores and starts processes if multiple processes are requested. When running on GPU, the script uses \texttt{cohere\_ui} balancer to find available devices, evenly distributes the workload across multiple GPUs where possible. The UI script is designed to be highly general, using the configured parameters to determine whether to perform a standard reconstruction or a more specialized routine (GA, multi-peak, time-evolving, etc.). This flexibility preserves the user experience even as the software extends to support additional methods. \Cref{fig:coh-gui} shows a screenshot of the reconstruction tab in the Cohere GUI. The actual phase retrieval procedures will be described in \cref{coh:core}.
@@ -565,13 +631,13 @@
     \end{figure}
     
     \subsubsection{Image Visualization}
-    Postprocessing of the resulting images is often required in coherent imaging applications. In the case of BCDI, the 3D reconstructed array is defined in a space reciprocal to the (non-orthogonal) sampling space. In order to be viewed as a physically accurate image, it must be transformed to account for the geometry and specific angles of the diffractometer. For APS 34-ID-C the five-circle diffractometer includes three axes for the sample goniometer, and two axes on the detector. The diffractometer is defined in the notation of the \emph{xrayutilities} package \autocite{kriegner_xrayutilities_2013}. The \texttt{cohere\_beamlines} code developed for other beamlines also uses the same package to define its diffractometers. The geometry-corrected images are saved as \texttt{*.vts} files to be compatible with VTK \autocite{schroeder_visualization_2006}. By default, \texttt{beamline\_visualization.py} creates a file containing amplitudes and phases of the reconstructed image along with the coordinate points in an orthogonal coordinate system for each of the amplitude and phase pairs, a support, and optionally unwrapped phases. User has the option to request other analysis that will result in additional files. The other options are interpolated images, resolution in both spaces, and visualization of data in reciprocal space. A visualization program like Paraview \autocite{fabian_paraview_2011} can then read and render the resulting images on a 3D viewer.
+    Postprocessing of the resulting images is often required in coherent imaging applications. In the case of BCDI, the 3D reconstructed array is defined in a space reciprocal to the (non-orthogonal) sampling space. In order to be viewed as a physically accurate image, it must be transformed to account for the geometry and specific angles of the diffractometer. For APS 34-ID-C the five-circle diffractometer includes three axes for the sample goniometer, and two axes on the detector. The diffractometer is defined in the notation of the \emph{xrayutilities} package \cite{kriegner_xrayutilities_2013}. The \texttt{cohere\_beamlines} code developed for other beamlines also uses the same package to define its diffractometers. The geometry-corrected images are saved as \texttt{*.vts} files to be compatible with VTK \cite{schroeder_visualization_2006}. By default, \texttt{beamline\_visualization.py} creates a file containing amplitudes and phases of the reconstructed image along with the coordinate points in an orthogonal coordinate system for each of the amplitude and phase pairs, a support, and optionally unwrapped phases. User has the option to request other analysis that will result in additional files. The other options are interpolated images, resolution in both spaces, and visualization of data in reciprocal space. A visualization program like Paraview \cite{fabian_paraview_2011} can then read and render the resulting images on a 3D viewer.
     
 
     \section{Cohere\_core} \label{coh:core}
     
     \subsection{Backend Choice} \label{coh:backend}
-    The phase retrieval reconstruction is the most resource-intensive process in the data analysis workflow. We recognize that computational resources and libraries will continue to evolve. Therefore, we have abstracted the computational toolkit on which \texttt{cohere\_core} is built away from a specific computational library. Within \texttt{cohere\_core} we have defined the \texttt{cohlib} module, as illustrated in \cref{fig:coh-architecture}. The abstract class \texttt{cohlib} declares basic methods, such as the FFT and IFFT, that are used throughout the phase retrieval algorithms. These declarations are then inherited by implementation classes, which define the actual function calls based on a particular library. In this way, Cohere's core code can utilize different computational libraries while maintaining a single API. At the time of writing, \texttt{cohlib} has been implemented for NumPy \autocite{harris_array_2020}, CuPy for CUDA-capable GPUs \autocite{okuta_cupy_2017}, and PyTorch for both CPU and GPU execution. % TODO: PyTorch is the only one of the three backends with no citation. Add one for consistency.
+    The phase retrieval reconstruction is the most resource-intensive process in the data analysis workflow. We recognize that computational resources and libraries will continue to evolve. Therefore, we have abstracted the computational toolkit on which \texttt{cohere\_core} is built away from a specific computational library. Within \texttt{cohere\_core} we have defined the \texttt{cohlib} module, as illustrated in \cref{fig:coh-architecture}. The abstract class \texttt{cohlib} declares basic methods, such as the FFT and IFFT, that are used throughout the phase retrieval algorithms. These declarations are then inherited by implementation classes, which define the actual function calls based on a particular library. In this way, Cohere's core code can utilize different computational libraries while maintaining a single API. At the time of writing, \texttt{cohlib} has been implemented for NumPy \cite{harris_array_2020}, CuPy for CUDA-capable GPUs \cite{okuta_cupy_2017}, and PyTorch for both CPU and GPU execution. % TODO: PyTorch is the only one of the three backends with no citation. Add one for consistency.
     The user specifies which implementation of the compute library is to be used in the \texttt{config\_rec} file. Extending \texttt{cohlib} to other computational toolkits is just a matter of implementing the specific functions defined in the abstract API using the functions available within the specific toolkit, or hand-coding required functions if they do not exist in the toolkit.
     
     \subsection{Supported Platforms} \label{coh:platforms}
@@ -659,17 +725,17 @@
     
     \section{Notable Advancements} \label{coh:advancements}
 %    An important feature supported by cohere tool is the genetic algorithm (GA) based on.  % TODO: sentence is truncated in the docx -- "based on" what? Finish it.
-    This mode of phase retrieval was inspired by the Guided HIO work of Miao et al.\ \autocite{chen_application_2007}. Genetic algorithms are a powerful tool in optimization where a diverse number of solutions to a problem are treated as a population of individuals. To simulate optimization through an evolutionary process the notion of a genetic crossing is implemented to combine solutions and reinitialize the optimization with the new collection of individuals as a starting point. The crossing is performed between the entire population and the solution that is the best, through some measure of fitness. In the phase retrieval context this takes the form of several phase retrieval images derived from the same dataset with separate initialized random starts. The resulting images are evaluated for fitness that is implemented to reflect some desirable quality of the image. The best ranked image is then combined with the rest of the population through a crossing operation, and the new collection of images is used as initial population to another set of phase retrieval iterations. In cohere, the GA is implemented with highly efficient parallelism.
+    This mode of phase retrieval was inspired by the Guided HIO work of Miao et al.\ \cite{chen_application_2007}. Genetic algorithms are a powerful tool in optimization where a diverse number of solutions to a problem are treated as a population of individuals. To simulate optimization through an evolutionary process the notion of a genetic crossing is implemented to combine solutions and reinitialize the optimization with the new collection of individuals as a starting point. The crossing is performed between the entire population and the solution that is the best, through some measure of fitness. In the phase retrieval context this takes the form of several phase retrieval images derived from the same dataset with separate initialized random starts. The resulting images are evaluated for fitness that is implemented to reflect some desirable quality of the image. The best ranked image is then combined with the rest of the population through a crossing operation, and the new collection of images is used as initial population to another set of phase retrieval iterations. In cohere, the GA is implemented with highly efficient parallelism.
     
-    Multipeak (or multi-reflection) BCDI is a critical part of strain imaging, since no single Bragg peak contains enough information to reconstruct the full 3D distortion of a lattice. Recent years have seen the development of several algorithms for combining the phase retrieval of multiple Bragg peaks into a single optimization problem---directly solving for the crystal most likely to produce the given set of Bragg peaks \autocite{newton_concurrent_2020, gao_bragg_2021, wilkin_experimental_2021, maddali_concurrent_2023, porter_adaptively_2026}. These coupled phase retrieval (CPR) methods have been shown to faithfully reconstruct the crystal even when some of the included peaks would not have converged if phased in isolation.
+    Multipeak (or multi-reflection) BCDI is a critical part of strain imaging, since no single Bragg peak contains enough information to reconstruct the full 3D distortion of a lattice. Recent years have seen the development of several algorithms for combining the phase retrieval of multiple Bragg peaks into a single optimization problem---directly solving for the crystal most likely to produce the given set of Bragg peaks \cite{newton_concurrent_2020, gao_bragg_2021, wilkin_experimental_2021, maddali_concurrent_2023, porter_adaptively_2026}. These coupled phase retrieval (CPR) methods have been shown to faithfully reconstruct the crystal even when some of the included peaks would not have converged if phased in isolation.
     
-    Cohere's multipeak capabilities are based on a technique first proposed by Gao et al.\ \autocite{gao_bragg_2021}, which cyclically applies iterative phase retrieval to one peak at a time. After a small number ($<10$) of iterations, the improved exit wave is backprojected onto a shared (scalar) density field and (vector) atomic displacement field, which then provides an improved initial guess for the next peak. The process repeats, cycling through the available Bragg peaks many times. Phasing peaks in series allows computational cost of this algorithm to scale efficiently, since most of the memory allocated to phase one peak can be reused on the next peak.
+    Cohere's multipeak capabilities are based on a technique first proposed by Gao et al.\ \cite{gao_bragg_2021}, which cyclically applies iterative phase retrieval to one peak at a time. After a small number ($<10$) of iterations, the improved exit wave is backprojected onto a shared (scalar) density field and (vector) atomic displacement field, which then provides an improved initial guess for the next peak. The process repeats, cycling through the available Bragg peaks many times. Phasing peaks in series allows computational cost of this algorithm to scale efficiently, since most of the memory allocated to phase one peak can be reused on the next peak.
     
-    Cohere also implements several new features to improve the robustness of multipeak reconstructions. When back-projecting from a partially phased peak, the new density and displacement fields are a weighted average of the new and old information. The weight used is the product of a global and peak-specific factor. The global weight factor can be changed at any point in the reconstruction, allowing for nuanced control of the overall strength of each update. Each peak's weight factor is dynamically calculated throughout the reconstruction based on how well its respective measurement can be reconciled to the current density/displacement. Additionally, the inherent redundancy of multiple Bragg peaks is used to detect and replace stray reflections (often called ``aliens'') from other crystals. These extensions to the CPR framework are described in detail in \autocite{porter_adaptively_2026}.
+    Cohere also implements several new features to improve the robustness of multipeak reconstructions. When back-projecting from a partially phased peak, the new density and displacement fields are a weighted average of the new and old information. The weight used is the product of a global and peak-specific factor. The global weight factor can be changed at any point in the reconstruction, allowing for nuanced control of the overall strength of each update. Each peak's weight factor is dynamically calculated throughout the reconstruction based on how well its respective measurement can be reconciled to the current density/displacement. Additionally, the inherent redundancy of multiple Bragg peaks is used to detect and replace stray reflections (often called ``aliens'') from other crystals. These extensions to the CPR framework are described in detail in \cite{porter_adaptively_2026}.
     
     Any implementation of CPR must account for the unique measurement geometry associated with each Bragg peak. One approach is to transform the shared density/displacement object into the peak's measurement basis before each projection; the other is to transform each measurement into a common lab basis. Cohere uses the latter method to avoid both the computational cost and risk of compounding error inherent in repeated interpolations.
     
-    Cohere tools added support for reconstruction of coherent diffractive imaging of time-evolving samples with improved temporal resolution \autocite{ulvestad_coherent_2016}, called ``chrono CDI''. The technique reduces the oversampling along one dimension at some time steps while continuing the oversampling at selected time steps. Chrono CDI allows ``imaging of faster dynamics and of radiation-dose-sensitive samples.'' The paper describes an algorithm that reconstructs a set of ``time states'' by periodically sharing the calculations during reconstruction process with the neighbor states. Cohere tools provides an implementation for this type of CDI experiments.
+    Cohere tools added support for reconstruction of coherent diffractive imaging of time-evolving samples with improved temporal resolution \cite{ulvestad_coherent_2016}, called ``chrono CDI''. The technique reduces the oversampling along one dimension at some time steps while continuing the oversampling at selected time steps. Chrono CDI allows ``imaging of faster dynamics and of radiation-dose-sensitive samples.'' The paper describes an algorithm that reconstructs a set of ``time states'' by periodically sharing the calculations during reconstruction process with the neighbor states. Cohere tools provides an implementation for this type of CDI experiments.
     
     \section{Conclusion} \label{coh:conclusion}
     In this article, we have described the design, capabilities, and performance of the Cohere software package for BCDI analysis. The \texttt{cohere\_core}, \texttt{cohere\_ui}, and \texttt{cohere\_beamlines} packages comprise a complete solution from experimental data to the visual interpretation of the sample object. The software's high-level interface reduces the learning curve for users, and the backend- and beamline-agnostic architecture allows for highly versatile deployment. Cohere can be used for research to test new ideas as the modular design promotes new development.
@@ -678,7 +744,7 @@
     
 
 \chapter{Coherent diffraction imaging in the undergraduate laboratory} \label{ch:245}
-    In the visible spectrum, the availability of high-quality lenses allows traditional imaging systems to be compact and efficient. The reader almost certainly has multiple diffraction-limited cameras within arms reach.\autocite{blahnik_smartphone_2021} The advantages of CDI only become apparent at very high energies, where quality lenses are much more difficult to manufacture. As a result, even the simplest forms of CDI---as well as the computational tools that enable them---are typically confined to advanced research teams with access to coherent x-ray sources. In the past few years, however, the advanced undergraduate lab course at BYU has begun to implement visible-light CDI as a major part of its optics unit. The following paper describes the curriculum I helped make for that part of the course, as well as a software application that I developed for interactive phase retrieval that allows students to trigger and observe each operation in the iterative algorithm.
+    In the visible spectrum, the availability of high-quality lenses allows traditional imaging systems to be compact and efficient. The reader almost certainly has multiple diffraction-limited cameras within arms reach.\cite{blahnik_smartphone_2021} The advantages of CDI only become apparent at very high energies, where quality lenses are much more difficult to manufacture. As a result, even the simplest forms of CDI---as well as the computational tools that enable them---are typically confined to advanced research teams with access to coherent x-ray sources. In the past few years, however, the advanced undergraduate lab course at BYU has begun to implement visible-light CDI as a major part of its optics unit. The following paper describes the curriculum I helped make for that part of the course, as well as a software application that I developed for interactive phase retrieval that allows students to trigger and observe each operation in the iterative algorithm.
     
     \fullcite{porter_coherent_2025}
     \pagebreak
@@ -686,7 +752,7 @@
     We present an undergraduate optics instructional laboratory designed to teach skills relevant to a broad range of modern scientific and technical careers. In this laboratory project, students image a custom aperture using coherent diffraction imaging, while learning principles and skills related to digital image processing and computational imaging, including multidimensional Fourier analysis, iterative phase retrieval, noise reduction, finite dynamic range, and sampling considerations. After briefly reviewing these imaging principles, we describe the required experimental materials and setup for this project. Our experimental apparatus is both inexpensive and portable, and a software application we developed for interactive data analysis is freely available.
     
     \section{Introduction} \label{ph:intro}
-    Coherent diffraction imaging (CDI) is an indirect imaging method that has seen significant development over the past half-century. It consists of measuring the diffraction pattern produced by an object under coherent illumination, then applying various algorithms to reconstruct the object. Because these algorithms provide a similar function to the objective (image-forming) lens in traditional imaging, CDI is sometimes called a ``lensless'' imaging technique. The primary application of CDI is in x-ray microscopy, where high photon energies make efficient objective lenses difficult or impossible to manufacture. X-ray CDI has been used to image proteins,\autocite{huldt_diffraction_2003,boutet_coherent_2008} crystals,\autocite{pfeifer_three-dimensional_2006,jones_use_2007} integrated circuits,\autocite{odstrcil_iterative_2018,odstrcil_alignment_2019} quantum dots,\autocite{vartanyants_coherent_2005} and more.
+    Coherent diffraction imaging (CDI) is an indirect imaging method that has seen significant development over the past half-century. It consists of measuring the diffraction pattern produced by an object under coherent illumination, then applying various algorithms to reconstruct the object. Because these algorithms provide a similar function to the objective (image-forming) lens in traditional imaging, CDI is sometimes called a ``lensless'' imaging technique. The primary application of CDI is in x-ray microscopy, where high photon energies make efficient objective lenses difficult or impossible to manufacture. X-ray CDI has been used to image proteins,\cite{huldt_diffraction_2003,boutet_coherent_2008} crystals,\cite{pfeifer_three-dimensional_2006,jones_use_2007} integrated circuits,\cite{odstrcil_iterative_2018,odstrcil_alignment_2019} quantum dots,\cite{vartanyants_coherent_2005} and more.
     
     In this article, we present an optics instructional laboratory designed for upper-division undergraduate students in which they construct an optical setup and carry out a CDI experiment. While CDI itself occupies a relatively small scientific niche, it involves principles that apply to many other fields such as digital signal processing, computational imaging, and sampling. By applying these principles experimentally, students gain skills and insights that will help prepare them for a wide range of scientific and technical careers. In \cref{ph:cdi}, we briefly review a theoretical diffraction model based on Fourier transforms, a nonconvex optimization algorithm for image reconstructions, and a few practical considerations related to digital imaging. In \cref{ph:materials}, we then discuss the experimental optical setup and measurements, including the physical apparatus and software resources required. We conclude with some potential ways the laboratory can be expanded into a longer-term project.
     
@@ -707,12 +773,12 @@
     
     The light then propagates some distance $z$ to another plane. Wave interference alters the amplitudes and phases as the light propagates, resulting in a new light field $\Psi$, i.e., the diffraction pattern denoted by the blue plane in \cref{fig:ph-coords}. The same information is contained in both the complex exit wave and diffraction pattern, though they often look quite different. The primary goal of CDI is to use the diffraction pattern (which is more easily measured) to obtain the exit wave (which is more easily interpreted).
     
-    In the paraxial (small-angle scattering) approximation, the light fields $\psi$ and $\Psi$ are related by the Fresnel equation,\autocite{ware_physics_2015}
+    In the paraxial (small-angle scattering) approximation, the light fields $\psi$ and $\Psi$ are related by the Fresnel equation,\cite{ware_physics_2015}
     \begin{equation}\label{eq:ph-fresnel}
         \Psi(\mathbf{q}) = -\frac{i k e^{ikz} e^{i\frac{k}{2z}q^2}}{2\pi z}
         \int \psi(\mathbf{r}) e^{-i\frac{k}{z}(\mathbf{q}\cdot\mathbf{r})} e^{i\frac{k}{2z}r^2} \;d\mathbf{r},
     \end{equation}
-    where $\mathbf{r}$ is the vector position in the object plane, $\mathbf{q}$ is the vector position in the diffraction plane, and $k=\frac{2\pi}{\lambda}$ is the wavenumber. If a converging lens is introduced one focal length before the diffraction plane, it can be shown that \cref{eq:ph-fresnel} takes the form of a Fourier transform,\autocite{ware_physics_2015, goodman_introduction_2005}
+    where $\mathbf{r}$ is the vector position in the object plane, $\mathbf{q}$ is the vector position in the diffraction plane, and $k=\frac{2\pi}{\lambda}$ is the wavenumber. If a converging lens is introduced one focal length before the diffraction plane, it can be shown that \cref{eq:ph-fresnel} takes the form of a Fourier transform,\cite{ware_physics_2015, goodman_introduction_2005}
     \begin{equation}\label{eq:ph-lensed}
         \Psi(\mathbf{q}) = -\frac{i k e^{ikf} e^{i\frac{k}{2f}(1-\frac{d}{f})q^2}}{\sqrt{2\pi} f} \mathcal{F}\bqty{\psi(\mathbf{r})}_{\mathbf{r}\to\frac{k}{f}\mathbf{q}},
     \end{equation}
@@ -721,7 +787,7 @@
         \left|\Psi(\mathbf{q})\right|^2 \propto \left|\mathcal{F}\bqty{\psi(\mathbf{r})}_{\mathbf{r}\to\frac{k}{f}\mathbf{q}}\right|^2.
     \end{equation}
     
-    Recognizing the connection between diffraction and Fourier transforms can help students gain valuable insight into both topics. For example, it is a natural way to introduce the concept of spatial frequencies. On the other hand, if students lack the required background in Fourier analysis, it may be appropriate to say simply that there is a reversible mathematical operator (the Fourier transform) relating the light profile of the aperture to that of the diffraction pattern. Additional resources on diffraction and Fourier optics can be found in both undergraduate and graduate textbooks.\autocite{ware_physics_2015, goodman_introduction_2005}
+    Recognizing the connection between diffraction and Fourier transforms can help students gain valuable insight into both topics. For example, it is a natural way to introduce the concept of spatial frequencies. On the other hand, if students lack the required background in Fourier analysis, it may be appropriate to say simply that there is a reversible mathematical operator (the Fourier transform) relating the light profile of the aperture to that of the diffraction pattern. Additional resources on diffraction and Fourier optics can be found in both undergraduate and graduate textbooks.\cite{ware_physics_2015, goodman_introduction_2005}
     
     Before moving on, it should be noted that \cref{eq:ph-fresnel} can take a Fourier-like form \textit{without} a lens by using the Fraunhofer/far-field approximation. While this model is both simpler and more aligned with the assertion of CDI as ``lensless,'' we recommend the lensed version shown here for two practical reasons. First, it can be quickly and easily converted into a traditional imaging apparatus, allowing students to verify their reconstructions. Second, the Fraunhofer approximation is valid only when the propagation distance is large compared to object area divided by wavelength. For the present experiment (area~$\sim1~\mathrm{mm^2}$, wavelength~$\sim500~\mathrm{nm}$), this condition would require $z$ to be on the order of several meters. At that distance, the diffraction pattern becomes both too large and too dim to be adequately measured by most image sensors.
     
@@ -740,7 +806,7 @@
         \label{fig:ph-flowchart}
     \end{figure}
     
-    \Cref{eq:ph-intensity} describes a pathologically lossy measurement, since $\Psi$ is a complex-valued field with amplitude and phase, while $|\Psi|$ represents only the amplitude. As shown in \cref{fig:ph-phase-problem}, back-propagating a diffraction amplitude numerically with a Fourier transform without the correct phase fails to produce an image of the aperture. This effect is generally known as the \emph{phase problem}.\autocite{burge_phase_1976} Fortunately, many methods have been developed to recover the phase profile. We focus here on three: error reduction (ER),\autocite{gerchberg_practical_1972, fienup_reconstruction_1978} hybrid input-output (HIO),\autocite{fienup_iterative_1980, fienup_phase_1982} and shrinkwrap.\autocite{marchesini_x-ray_2003}
+    \Cref{eq:ph-intensity} describes a pathologically lossy measurement, since $\Psi$ is a complex-valued field with amplitude and phase, while $|\Psi|$ represents only the amplitude. As shown in \cref{fig:ph-phase-problem}, back-propagating a diffraction amplitude numerically with a Fourier transform without the correct phase fails to produce an image of the aperture. This effect is generally known as the \emph{phase problem}.\cite{burge_phase_1976} Fortunately, many methods have been developed to recover the phase profile. We focus here on three: error reduction (ER),\cite{gerchberg_practical_1972, fienup_reconstruction_1978} hybrid input-output (HIO),\cite{fienup_iterative_1980, fienup_phase_1982} and shrinkwrap.\cite{marchesini_x-ray_2003}
     
     Iterative phase retrieval algorithms alternately project between the exit wave and diffraction pattern, applying certain constraints to the complex image in each space, as depicted in \cref{fig:ph-flowchart}. These constraints are based on assumptions about the system and how it behaves. First, we assume that $\psi(\mathbf{r})$ and $\Psi(\mathbf{q})$ are related by \cref{eq:ph-lensed}, and so we can project our current ``best guess'' for the exit wave into the diffraction plane,
     \begin{equation}
@@ -758,7 +824,7 @@
         \psi_n'(\mathbf{r}) = \mathcal{F}^{-1}\bqty{\Psi_n'(\mathbf{q})}.
     \end{equation}
     
-    The final assumption is that $\psi(\mathbf{r})$ is nonzero only within some finite region $\mathbf{r}\in S$ (often called the ``support region'' or ``support mask''), which is no larger than half of the overall reconstruction space in any direction.\autocite{shannon_communication_1949,sayre_implications_1952} The ER and HIO algorithms differ only in how they apply this constraint. In ER, it is applied quite directly,
+    The final assumption is that $\psi(\mathbf{r})$ is nonzero only within some finite region $\mathbf{r}\in S$ (often called the ``support region'' or ``support mask''), which is no larger than half of the overall reconstruction space in any direction.\cite{shannon_communication_1949,sayre_implications_1952} The ER and HIO algorithms differ only in how they apply this constraint. In ER, it is applied quite directly,
     \begin{equation}
         \label{eq:ph-er}
         \psi_{n+1}(\mathbf{r}) = \begin{cases}
@@ -776,18 +842,18 @@
     \end{equation}
     where $\beta$ is an adjustable parameter on the range $0\leq\beta\leq1$, typically 0.9. This modification allows a controlled amount of feedback to remain outside $S$, leading to a significantly more relaxed constraint that actually increases the squared-error, but still tends to improve $\psi_n(\mathbf{r})$ within $S$.
     
-    Shrinkwrap\autocite{marchesini_x-ray_2003} is not a phase retrieval algorithm in itself, but rather a method of updating $S$ to provide a stronger constraint for ER and HIO. The initial $S$ generally allows many pixels to vary that should be set to zero, which leads to either stagnation or (at best) very slow convergence. However, as the rough shape of the aperture begins to appear, some of these incorrectly unmasked pixels can be easily identified as regions of very low amplitude. A common method of shrinkwrap is therefore to take a copy of the current direct space amplitudes, apply a Gaussian blur filter $(\sigma\sim 2\mathrm{~pixels})$, then define the new $S$ as all the pixels below a certain threshold relative to the maximum, thus ``shrinkwrapping'' the mask to the object.
+    Shrinkwrap\cite{marchesini_x-ray_2003} is not a phase retrieval algorithm in itself, but rather a method of updating $S$ to provide a stronger constraint for ER and HIO. The initial $S$ generally allows many pixels to vary that should be set to zero, which leads to either stagnation or (at best) very slow convergence. However, as the rough shape of the aperture begins to appear, some of these incorrectly unmasked pixels can be easily identified as regions of very low amplitude. A common method of shrinkwrap is therefore to take a copy of the current direct space amplitudes, apply a Gaussian blur filter $(\sigma\sim 2\mathrm{~pixels})$, then define the new $S$ as all the pixels below a certain threshold relative to the maximum, thus ``shrinkwrapping'' the mask to the object.
     
-    There are some ambiguities that these methods cannot remove. The reconstructed aperture may appear anywhere in the direct space plane, including wrapped around the edges, since translation does not affect the magnitude of the Fourier transform. Similarly, the reconstructed image may appear upside down, though shrinkwrap (thankfully) breaks the symmetries that would otherwise allow for a superposition of the two flipped twin images.\autocite{marchesini_x-ray_2003}
+    There are some ambiguities that these methods cannot remove. The reconstructed aperture may appear anywhere in the direct space plane, including wrapped around the edges, since translation does not affect the magnitude of the Fourier transform. Similarly, the reconstructed image may appear upside down, though shrinkwrap (thankfully) breaks the symmetries that would otherwise allow for a superposition of the two flipped twin images.\cite{marchesini_x-ray_2003}
     
-    Still, these algorithms have proven to be highly robust when applied together and, despite their age, are still a staple of CDI experiments today. This is, in part, because of how they complement each other. In optimization terms, ER rapidly converges to a local minimum and stays there (much like a steepest descent method), HIO unstably seeks out a global minimum, and shrinkwrap reduces the search space, while also working as a stochastic element that can kick the reconstruction out of local minima and toward a global minimum.\autocite{marchesini_unified_2007} One common phase retrieval ``recipe'' involves alternating $\sim100$ iterations of HIO with $\sim10$ iterations of ER, applying shrinkwrap after every iteration. In \cref{ph:software}, we present a simple software package that allows students to play with this recipe to see how different number of iterations and parameters affect the reconstruction process.
+    Still, these algorithms have proven to be highly robust when applied together and, despite their age, are still a staple of CDI experiments today. This is, in part, because of how they complement each other. In optimization terms, ER rapidly converges to a local minimum and stays there (much like a steepest descent method), HIO unstably seeks out a global minimum, and shrinkwrap reduces the search space, while also working as a stochastic element that can kick the reconstruction out of local minima and toward a global minimum.\cite{marchesini_unified_2007} One common phase retrieval ``recipe'' involves alternating $\sim100$ iterations of HIO with $\sim10$ iterations of ER, applying shrinkwrap after every iteration. In \cref{ph:software}, we present a simple software package that allows students to play with this recipe to see how different number of iterations and parameters affect the reconstruction process.
     
     \subsection{Digital image processing} \label{ph:dip}
     Up to this point, we have discussed diffraction mostly in idealized terms. Conducting an actual experiment introduces additional factors for which ideal models do not account. In a CDI experiment, many of these are related to digital imaging. Similar considerations appear in other forms of digital signal processing (DSP). Here, we will discuss three such principles---noise reduction, dynamic range, and sampling---which, if not handled correctly, can make successful phase retrieval almost impossible.
     
     Diffraction measurements typically exhibit two distinct types of noise, each requiring its own method of removal. The first type, sometimes called background, occurs when an unrelated/undesired signal is superimposed over the intended measurement. For example, light from a nearby window may fall on the detector while measuring a diffraction pattern. When such noise cannot be entirely eliminated at its source, it can instead be characterized and removed through background subtraction.
     
-    The second type of noise, Poisson noise, is a grainy quality that originates from the probabilistic nature of discrete photons and electrons. Background subtraction is not a viable option here, since the noise is randomized in each measurement based on a Poisson distribution.\autocite{williams_effectiveness_2007} The width of that distribution is proportional to the square root of the expected (i.e., noiseless) measurement. This also implies that the signal-to-noise ratio increases as the square root of signal. Since signal is proportional to integration period, the impact of Poisson noise can be reduced by increasing exposure time.
+    The second type of noise, Poisson noise, is a grainy quality that originates from the probabilistic nature of discrete photons and electrons. Background subtraction is not a viable option here, since the noise is randomized in each measurement based on a Poisson distribution.\cite{williams_effectiveness_2007} The width of that distribution is proportional to the square root of the expected (i.e., noiseless) measurement. This also implies that the signal-to-noise ratio increases as the square root of signal. Since signal is proportional to integration period, the impact of Poisson noise can be reduced by increasing exposure time.
     
     Dynamic range refers to the ratio between the largest and smallest values that can be measured in a single readout event or exposure of the image sensor. On a digital detector, this is equivalent to the total number of discrete values that can be output, and is typically represented in bits $(b\mathrm{~bits} = 2^b\mathrm{~values})$. This can cause problems for CDI, because diffraction intensity often spans several orders of magnitude on a detector. If the detector does not have sufficient dynamic range, it will not be able to simultaneously measure the brightest and dimmest regions of a diffraction pattern; either the bright regions will saturate, or the dim regions will be dominated by noise. A detector's dynamic range can be artificially expanded by summing (or averaging) multiple measurements. The sum of $N$ images taken on a $b$-bit detector with exposure time $t$ is effectively the same as a single image taken with a $(b\log_2N)$-bit detector with exposure time $Nt$.
     
@@ -797,7 +863,7 @@
     \end{equation}
     along the same dimension. Noting that $Np$ represents the total extent of an image, it becomes apparent that the extent of the detector determines the resolution of the reconstruction, and vice versa.
     
-    This is not an exhaustive list of possible issues that may affect a CDI experiment. Other factors may include Bayer filtering on an RGB detector,\autocite{jones_laser_2015, grove_designer_2024} etalon-like interference from a monochromatic beam passing through flat optics,\autocite{porter_laser_2020} or nonlinear response from a detector near its saturation point.\autocite{riza_optimizing_2020} Moreover, these specific principles are not universal to all possible experiments. However, identifying the unique limitations of an experiment is perhaps the most universally applicable learning outcome of any physics instructional laboratory.
+    This is not an exhaustive list of possible issues that may affect a CDI experiment. Other factors may include Bayer filtering on an RGB detector,\cite{jones_laser_2015, grove_designer_2024} etalon-like interference from a monochromatic beam passing through flat optics,\cite{porter_laser_2020} or nonlinear response from a detector near its saturation point.\cite{riza_optimizing_2020} Moreover, these specific principles are not universal to all possible experiments. However, identifying the unique limitations of an experiment is perhaps the most universally applicable learning outcome of any physics instructional laboratory.
     
     \section{Materials} \label{ph:materials}
     
@@ -829,7 +895,7 @@
     \subsection{Software} \label{ph:software}
     The best image acquisition software for this experiment will vary depending on the image detectors being used. Many scientific detectors come with their own software, which provides straightforward access to many low-level imaging parameters. For nonscientific detectors (such as a webcam), this level of control may be more difficult to find. In general, however, any software that can lock the camera to a particular exposure time and analog gain level should be sufficient. Preferably, images should be saved in a lossless, uncompressed format such as TIFF.
     
-    For general image viewing and basic processing, we recommend the free and open-source software ImageJ.\autocite{schneider_nih_2012, schindelin_fiji_2012, rueden_imagej2_2017} For phase retrieval, we have developed an Interactive CDI application,\autocite{porter_jacioneinteractive-cdi_2023} shown in \cref{fig:ph-reconstruction}. There are other phase retrieval applications that are more robust, optimized, and feature-rich than ours, though these are primarily focused on more advanced techniques such as Bragg CDI\autocite{newton_bonsu_2012, favre-nicolin_pynx_2020, maddali_siddharth-maddaliphaser_2020, maddali_siddharth-maddalimrbcdi_2022, frosik_advancedphotonsourcecohere_2024} or ptychography.\autocite{enders_computational_2016, mandula_pynxptycho_2016, guan_ptychonet_2019, gursoy_advancedphotonsourcetike_2022} By contrast, our software was specifically designed as a first exposure to CDI. Both the compiled application and the Python source code are freely available online.\autocite{porter_jacioneinteractive-cdi_2023}
+    For general image viewing and basic processing, we recommend the free and open-source software ImageJ.\cite{schneider_nih_2012, schindelin_fiji_2012, rueden_imagej2_2017} For phase retrieval, we have developed an Interactive CDI application,\cite{porter_jacioneinteractive-cdi_2023} shown in \cref{fig:ph-reconstruction}. There are other phase retrieval applications that are more robust, optimized, and feature-rich than ours, though these are primarily focused on more advanced techniques such as Bragg CDI\cite{newton_bonsu_2012, favre-nicolin_pynx_2020, maddali_siddharth-maddaliphaser_2020, maddali_siddharth-maddalimrbcdi_2022, frosik_advancedphotonsourcecohere_2024} or ptychography.\cite{enders_computational_2016, mandula_pynxptycho_2016, guan_ptychonet_2019, gursoy_advancedphotonsourcetike_2022} By contrast, our software was specifically designed as a first exposure to CDI. Both the compiled application and the Python source code are freely available online.\cite{porter_jacioneinteractive-cdi_2023}
     
     \begin{figure}
     \centering
@@ -877,7 +943,7 @@
             Detector & Philips (SPC900)$^\ddagger$ & Thorlabs (CS165MU) \\
             \bottomrule
         \end{tabular}
-        \caption{
+        \caption[Components shown in \cref{fig:ph-setup,fig:fixed}]{
             Components used in \cref{fig:ph-setup,fig:fixed}.\\
             $^*$ The topmost section of the Fourier lens mount and the entire detector mount were custom-designed and 3D printed. The 3D object files are available online as additional supplemental material for this article.\\
             $^{**}$ An IR filter is necessary when using a generic 532~nm laser. Such lasers operate by passing 1064~nm light through a frequency-doubling crystal. While reputable manufacturers tune these crystals to convert nearly all of the IR to visible, some generic products are less carefully constructed. The resulting product can emit enough invisible IR light to be classified with a higher safety risk than the visible brightness would suggest.\\
@@ -887,117 +953,123 @@
         \label{tab:components}
     \end{table}
 	
-\chapter{Contributions to Other Projects} \label{ch:other}
-% 1. Write one sentence in which your contribution across these four projects is the grammatical subject of a main clause. If you can't, section drafting won't supply the argument.
-Outside of my work in multipeak BCDI, my contributions to other projects have enabled additional science through collaboration. The sum total result of these contributions is that I became better at doing my main projects and my main projects were able to enable measurable scientific progress across the range of other projects. 
-% 2. Which job is this chapter doing — evidentiary breadth (Ch. 2–4's methods held up across facilities, samples, modalities), bridge to Ch. 6 (these experiments generated the open questions), or independent voice? If more than one, in what order?
-First bridge then breadth
-% 3. In what order do the four sections make an argument? Chronology and facility are not orders.
-I want to go in order from ``impacted me the most'' to ``I impacted the most.''
-The project that built me the most was ptychography project. In fact, I did most of the groundwork before the HHG setup was even made (I was originally on a different project). By the time my software was needed, the data collection and analysis pipelines already existed, and were modular enough to easily adapt to a new experiment. I just had to write a few new controllers for Taylor's apparatus. That project would have gotten done (albeit more slowly) without me, but working on that project built critical skills in me, which I carried over to the BCDI work. I learned how to develop a very widely functional software package. I learned how to think about coherent imaging in real scientific parameters down to the nitty gritty of writing interfaces with apparatus devices. 
-Gold second 
-Stephan \& Mauricio's work at id01 and 20id third 
-The project I built the most is the multi-scale multi-material. That is because its an experiment that hasn't been done yet but couldn't have even been proposed without the earlier three chapters of this thesis. 
-% 4. Which section, if written today, changes what the other three have to say? Write that one first.
-Laue+BCDI. It's the experimental island that my whole graduate career has been building a bridge to, and now the bridge is there.
-% 5. Ch. 1 promises "brief accounts of contributions I have made to other projects." Does that describe the chapter you just defined in (1)? One of the two is wrong.
-Yep the intro is wrong. These should be the contributions themselves, not accounts of my making them.
-% 6. Direct answer to the thinness worry: does each section contain at least one thing a reader cannot get from the cited paper? If yes, the chapter isn't thin at any length. If no, that section is a bibliography entry wearing a heading.
-Yes.
+\chapter{Collaborations and their impact} \label{ch:other}
+This section is about (1) the ways that my contributions to others' research benefited my own, and (2) the ways that my research benefited (and in some cases enabled) that of collaborators.
 
-\section{Au on STO} \label{other:sto}
-    Because light carries momentum, reflection imparts a force on the reflecting object. While this force is negligible in nearly all humanly-accessible situations, it can have a significant effect on objects with very little mass reflecting a large amount of light. This is the principle behind the theoretical ``solar sail'' method of space propulsion. It also underlies the frustrating habit of fourth-generation synchrotrons to push nanocrystals out of the Bragg condition. This has motivated the development of techniques to stabilize such crystals for BCDI.
-%    What's the claim? The paragraph stops at "This has motivated the development of techniques." Motivated whom, to do what, and what did you do?
+Universal limit: I'm not the principal investigator for these projects. I supported them all in many ways, but the primary discoveries that have come out of these research projects will have someone else's name attached to them. Perhaps it would be best to start the chapter with a brief acknowledgment of each project's PI(s).
 
-%    What was measured, and what number separates stabilized from unstabilized — dwell time in the Bragg condition, drift rate, usable rocking curves?
+\section{Extreme ultraviolet ptychography from a tabletop source} \label{other:ptycho}
+Section purpose: conceptual geneology of the ptychography inspired multipeak algorithm, skill transfer for cohere development
 
-%    Which was yours: fabrication, beamtime, analysis, code? Name the one you'd defend under questioning.
+\subsection{Claim 1}
+The algorithm that I developed for chapter 2 was directly inspired by the ePIE algorithm used in ptychography. 
 
-%    What did the epitaxial STO substrate buy that an arbitrary substrate wouldn't — lattice mismatch, adhesion, thermal path? A reader who works on substrates looks here first.
+Warrant: Each dataset (Bragg peak) contains partially overlapping information with every other dataset. Since this is the fundamental principle that makes ptychography work, I formulated \cref{eq:rho,eq:u} to mirror the form of equation 6 from \cite{maiden_improved_2009}.
 
-%    Result, enabling technique used in Ch. 2, or null result? Each earns different space, and only one earns a figure.
+\subsection{Claim 2}
+Multipeak was developed \textit{within} cohere and not retrofitted because of ptychodactyl.
 
-%    Where does the reader first meet beam-induced motion in this dissertation? If Ch. 1 or 2 established fourth-gen brightness, does the solar-sail opening start at a point they've passed?
+Warrant: The ptychodactyl codebase was sufficiently generalized that adaptation to an entirely new apparatus required only the implementation of new derived controller classes. When I decided to move my theoretical multipeak algorithm idea from a chalkboard into real code, the first thing I did was to open up the cohere code and derive the CoupledRec class from the existing Rec class. Coincidence? I think NOT!
 
-\section{Tabletop HHG ptychography} \label{other:hhg}
-%    Ptychography is a different modality — transmission, scanning, no crystal. What licenses it in a Bragg-CDI dissertation? The answer must be a claim, not "I was also an author."
+\subsection{Limitations}
+I don't present any new reconstruction data or deepdive into ptycho
 
-%    What did you build or write? Name the deliverable, not the collaboration.
+\section{Stability of Au nanocrystals on a STO substrate} \label{other:austo}
+Section purpose: prerequisite for collecting multipeak data used in ch 2
 
-%    Your bullet says "maybe tie into how this helped me with other projects." That hesitation is hiding the section's argument. Which capability transferred, and where in Ch. 2–4 can a reader see its consequence? Point at a section number.
+Physics note: the beam is Gaussian, brightest in the center and fading toward the tails, so unless its perfectly centered on a perfectly symmetrical sample, the radiation pressure will impart a net torque.\cite{liang_radiation-driven_2018}
 
-%    What does a tabletop HHG source do that a synchrotron doesn't, and vice versa? Does that comparison do work for the coherence/oversampling argument in §intro:cdi, or is it decoration?
+\subsection{Claim 1}
+Crystal motion under radiation ruins multipeak BCDI.
 
-%    Where exactly does "cite paper only" fall? What must appear here because it's yours and is not in the paper?
+Warrant: All peaks rotate together, saved positions become useless
 
-%    If a committee member asks "what did this teach you that changed how you approached multipeak BCDI?" — that answer probably is the section. Is it in the outline?
+\subsection{Claim 2}
+Au/STO samples were sufficiently stable to produce the data used in ch 2.
 
-\section{ESRF ID01 + APS 20-ID} \label{other:20id}
-%    Why two facilities in one section? What single claim do they jointly support? If none, this is two sections or half of one.
+Warrant: Ch 2 exists.
 
-%    State each experiment's scientific question without naming a beamline. If you can't, it's being described by its logistics.
+\subsection{Limitations}
+I don't know definitively why it sticks better.
 
-%    What worked, what didn't, and what did you learn about the method rather than the sample? Method lessons are what belong in a methods dissertation.
+I don't have much hard quantitative comparison data between STO and other substrates.
 
-%    "Describe hopefully publication" — what's the status today, in writing? A dissertation can't cite a hope. What's the fallback structure if it doesn't exist at deposit?
+\section{High-energy Bragg coherent diffraction imaging} \label{other:hebcdi}
+Section purpose: Stress test for alien removal, dry run prep for multimodal XRD
 
-%    Which parts of Ch. 2's adaptive coupling did this data exercise, and did they hold? Was any of the algorithm developed because of what happened here? If yes, that causal link belongs near the front of the chapter, not buried in §5.3.
+\subsection{Claim 1}
+20ID is uniquely able to oversample the tiny fringes in high-energy, large grain diffraction patterns.
 
-%    What does a reader need to judge the measurement — energy, detector, rocking range, sample environment, peak count? Is that a table?
+Warrant: The experiment hutch features a roughly 5x5 meter detector plane 11 meters away from the sample ($2\theta$ up to 13 degrees)
 
-%    Does this set up Ch. 6's multigrain/polycrystalline work? Then name the forward link here, rather than letting Ch. 6 assert a debt the reader never saw incurred.
+\subsection{Claim 2}
+Validation of alien removal algorithm against real contamination
 
-\section{Multiscale, multi-material, 3D Microscopy via Combined Bragg/Laue Diffraction} \label{other:laue-bcdi}
-%    Your title claims 3D structural microscopy via coherent x-ray scattering; multiscale multi-material microscopy is the widest version of that claim. Is this section the culmination of the argument or a report on an unfinished experiment? That answer decides whether it belongs in Ch. 5 or Ch. 6 — right now it's convincingly in neither.
-Decide after I flesh out the section a bit more.
-%    What does combining Bragg and Laue buy that either alone doesn't? State it as a scope-versus-resolution tradeoff with numbers, not as the word "multiscale."
-Laue by itself can image internal strain with slightly submicron resolution and over a field of view that can extend for hundreds of microns. BCDI can improve that resolution by nearly two orders of magnitude. However, it does so at the cost of only being able to image something that can be contained within the coherence's volume which is typically on the order of a few cubic microns. Combining the two affords Laue the context of phenomena that affect the large view image but are too small to resolve and provides BCDI context that affects the small scale image but are too large to capture. It would allow, for example, a ten nanometer crystal (smaller than a single pixel in Laue) 
-%    Laue geometry isn't in Ch. 1 anymore. Where does the reader learn it, what's the minimum they need, and does that belong in the intro or here?
-The reader needs to know about thick Ewald shell. They need to know about pink beam vs. monobeam. In the context of the gold on STO paper they need to understand just how much power is being dumped into these tiny crystals when you illuminate them with a pink beam. The pink beam is so bright that before the APS upgrade we were getting motion from crystals that were ten times the size of anything we are hoping to image here. They also need to know about energy scans (imaging a bragg peak by incrementing in beam energy rather than crystal angle) and there needs to be a figure. 
-%    State the intended experiment as a falsifiable expectation: we expected to observe X in sample Y at scale Z.
-We expect to see identifiable strain features associated precipitated nanocrystals within the sapphire matrix.  Based on the current state of the samples that we have so far, I anticipate that it will be very hard to get any meaningful image out of the sapphire with laue analysis. There are some samples that were made at lower temperatures which may have allowed the sapphire to completely amorphize which then would have healed better during annealing. The other problem is that crystals get less crystalline near their surfaces and the smaller the crystal is the more of it is close to a surface. when workign with half micron crystals we saw some limited edge effects smaller crystals tend to be even more diffuse and then there's the added strain that comes from being implanted in a structure that wants to hold a certain shape. The implanted nanocyrstals are going to be difficult to image. 
-%    What did you fabricate, what did you fail to fabricate, and why — specifically enough that the next student doesn't repeat it? Sort failures into fundamental (physics forbids it) and contingent (equipment, time, beamtime). Readers weight those differently. This is the section that most rewards nitty-gritty and the one you'll be most tempted to summarize.
-In the process of attempting to recreate the samples described in Richard's paper, we found that nickel may not have been a suitable implantation material. The binding energy to form pure nickel oxide is significantly less than the binding energy of the oxygen ions in sapphire and so we had assumed that no oxides would form. However, we failed to consider oxygen transport through the sapphire during annealing as well as the formation of nickel aluminate which is an alloy. In both of these cases the nickel proved less than ideal. While XRD analysis did show the existence of nickel crystals approximately 20 nanometers long, cross sections taken by fibbing out wedges and looking at the cross section in an SEM were unable to show any evidence of crystals. There are a number of possible reasons for this. First, the insulating sapphire makes any kind of scanning electron microscopy difficult due to charging. Second, the density of particles may not have been high enough to capture any in the handful of cross sections we did. That second problem is made worse by the fact that our nickel was deposited at higher energies (in order to limit oxygen diffusion) however, this also means the initially deposited population of nickel was more diffuse than the platinum populations would have been in Richard's sample. While it is tempting to assume that more time and better recipes could have produced the desired nickel-based samples, I suspect that the effort would not be justified by the potential reward particularly since viable platinum samples have now been sourced from the same research group at Oregon State that provided Richard's sample. There's a few reasons why platinum, in hindsight, was the better basis for a sample of this type. First, platinum is higher mass which means its implantation depth is less broadened. This is related to Bragg's law (not the XRD one, the ). Second, platinum is a noble metal which entirely removes the problems with oxidation and alloying. look up whether diffusion rates of implanted atoms could be related to residual matrix strain. We chose nickel because we didn't have access to furnaces that could go up to the temperatures that we wanted. We went with a lower mass ion which would diffuse more quickly through the matrix and therefore hypothesized that we would be able to agglomerate particles in a reasonable time at lower temperatures. 
-%    Can you state the sample spec a combined Bragg/Laue experiment requires — grain size range, material contrast, mosaicity, thickness? A spec is the most defensible artifact an incomplete experiment can produce.
-Much like every other experimental constraint, there is an ideal set of parameters for a combined BCDI/Laue experiment which are entirely unattainable but which can hopefully be nearly attained. First is a uniform monocrystallinity of the sapphire matrix. Ideally the matrix would be completely single crystal which would make strain modeling much simpler. In practice, ion implantation is a relatively violent process and often involves a nearly complete restructuring of the upper layers of sapphire. In our fabrication processes we hoped that this damage would be healed through annealing, however discussions with dr something from Oregon revealed a step that we hadn't considered which is low temperature implantation. Because this prevents partial healing during the implantation it can sometimes lead to fewer nucleation sites and by extension fewer individual grains and more epitaxial healing. Another ideal set of parameters deals with the size and size homogeneity of the formed nanoparticles. This is because smaller grains are more difficult to image with BCDI but also may have higher potential for interesting physics due to an insufficient amount of material to form strong epitaxial interfaces with the matrix through large facets. A third constraint which affects both of the previously noted problems, is the ``success rate'' for implanted atoms forming particles unless every implanted atom ends up as part of a nanoparticle - every atom that doesn't end up as a nanoparticle ends up as a point defect floating somewhere in the matrix causing strain and acting as a potential nucleation site for polycrystalline regrowth during annealing. 
-%    Does the failed-fabrication material live here or in an appendix "for the students who will carry this project forward" (your Ch. 1 promise)? What stays is what the argument needs; what moves is what the successor needs. Check whether those are the same paragraphs — they usually aren't.
-This is a good question, but I'm not sure I should try to answer it until I have a better idea of what the section contains.
-%    If the honest status is "attempted, incomplete," do the first two sentences say so? A section that states its limit early reads as a scientist reporting; one that withholds it reads as a plan that failed to notice.
-lead with: This section deals with an ongoing effort to produce multi-scale multi-material imaging etc. While this has not yet come to fruition, its very proposal would not have been possible without particularly the work presented in chapters 2-3 because depending on the density of nanoparticles there is very likely to be a high density of aliens. This is made worse by the fact that small crystals produce large diffraction patterns and so each measurement represents a large parcel of reciprocal space which could be populated by any stray reflection. The multipeak algorithim presented in chapter two as well as the reconstruction pipeline presented in chapter three make this a much more tractible issue.
+Warrant: Tons of aliens in the datasets (double check exact number), and the peaks still reconstruct. Show a figure of a reconstruction (still in progress, should be ready in a few days)
 
-\chapter{Conclusion} \label{ch:next}
-\section{Multigrain BCDI}
+Weaker claim: If the figure never gets made, I can still show images of the pre-analysis diffraction data and compare them to the cleaned images. It's not reconstructing the crystal, but it's better than nothing.
+
+\subsection{Claim 3}
+HE-BCDI + HEDM provides a useful test case for other multimodal techniques.
+
+Warrant: shared challenges (alien density, switching modalities)
+
+\subsection{Limitations}
+Publication is currently still in drafts.
+
+Sample size is too small to definitively put a bound on the alien removal--all I can say is that it passed the stress test.
+
+\chapter{The future of x-ray strain microscopy} \label{ch:future}
+\section{Combined Laue/Bragg diffraction for multi-scale, multi-material strain microscopy} \label{ftr:lauebragg}
+Section purpose: An experiment that hasn't been done yet but couldn't have even been proposed without the earlier three chapters of this thesis. 
+
+\subsection{Claim 1}
+Laue can't image tiny embedded precipitates, BCDI can't image the bulk matrix. Since the post-upgrade 34-ID-E is the first beamline able to do both in sequence without moving the sample, it could enable first-of-its-kind observations of intermaterial dynamics.
+
+Warrant: BCDI fov is upper-bounded by coherence volume, on the order of a micron. Laue resolution is lower-bounded by point focus size and motor resolution, on the order of 300 nm.\cite{liu_xray_2011}. Take a 100 nm precipitate in a 30 um chunk of matrix. The precipitate is about 1/3 of a pixel for the laue, and the matrix is 10-20x bigger than the bcdi fov.
+
+\subsection{Claim 2}
+I am part of the reason this yet unrealized 3D strain microscopy technique can even be considered. (emphasize: necessary but not sufficient.)
+
+Warrant: Alien removal, cohere pipeline, sample stability, HE-BCDI/HEDM, even the Laue grain mapping from my MS thesis -- all paved the way for this experiment.
+
+\subsection{Limitations}
+Difficulties with sample prep have prevented the experiment from being carried out during my time. (see Appx. \ref{apx:embedded})
+
+\section{Other directions} \label{ftr:other}
     \begin{itemize}
-        \item Matt's Thesis
-        \item reiterate importance of inter-granular dynamics
+        \item Multigrain/polycrystalline samples (cite Matt Wilkin)
+        \item Mutlipeak in situ (and near-situ) strain dynamics (nanoindenter, AFM, catalysis)
     \end{itemize}
-\section{Dislocation dynamics in polycrystalline samples}
-    \begin{itemize}
-        \item Reiterate possibilities/challenges of polycrystalline samples
-        \item Al micropillars + nanoindenter
-    \end{itemize}
+
+\chapter{Conclusion}\label{ftr:conclusion}
 
 % Start labeling chapters with letters and calling them appendices
 \begin{appendices}
-\chapter{Properties of the Fourier transform} \label{apx:fourier}
-    The Fourier transform is one of the most important mathematical operations invented in the past millennium. Originally designed to model heat diffusion, it is now used in fields as widely separated as signal processing, differential equation analysis, music production, data compression, spectroscopy, and (most pertinent to this work) optical propagation. In this appendix, we briefly review a selection of useful, if sometimes unintuitive, properties of the Fourier transform, specifically the discrete Fourier transform. Most (if not all) of the items given here are essentially restatements or special cases of more formally defined properties such as linearity or the convolution theorem. However, it is instructive to show how these properties manifest in real applications. We shall refer to the direct and reciprocal domains as $D$ and $D'$. Unless otherwise specified, any property that applies in one direction also applies in the other.
     
-    \begin{table}
-    \centering
-    \begin{tabular}{cc}
-        \toprule
-        Operation or property & Reciprocal version \\
-        \midrule
-        Distance & Frequency \\
-        Points closer together & Points further apart \\
-        Too small to resolve & Too large to contain \\
-        Multiplication & Convolution \\
-        Binning & Cropping \\
-        Translation & Phase ramp \\
-        \bottomrule
-    \end{tabular}
-    \caption[Operations and their reciprocal versions]{Operations and their reciprocal versions.}
-    \end{table}
+\chapter{Embedded nanocrystals in sapphire}\label{apx:embedded}
+A how-to-not guide
+    
+% This is me wanting to sound smart to successors who, by the time they read this dissertation, will already know all this. For now, I'm striking it as indulgent.
+%\chapter{Properties of the Fourier transform} \label{apx:fourier}
+%    The Fourier transform is one of the most important mathematical operations invented in the past millennium. Originally designed to model heat diffusion, it is now used in fields as widely separated as signal processing, differential equation analysis, music production, data compression, spectroscopy, and (most pertinent to this work) optical propagation. In this appendix, we briefly review a selection of useful, if sometimes unintuitive, properties of the Fourier transform, specifically the discrete Fourier transform. Most (if not all) of the items given here are essentially restatements or special cases of more formally defined properties such as linearity or the convolution theorem. However, it is instructive to show how these properties manifest in real applications. We shall refer to the direct and reciprocal domains as $D$ and $D'$. Unless otherwise specified, any property that applies in one direction also applies in the other.
+%    
+%    \begin{table}
+%    \centering
+%    \begin{tabular}{cc}
+%        \toprule
+%        Operation or property & Reciprocal version \\
+%        \midrule
+%        Distance & Frequency \\
+%        Points closer together & Points further apart \\
+%        Too small to resolve & Too large to contain \\
+%        Multiplication & Convolution \\
+%        Binning & Cropping \\
+%        Translation & Phase ramp \\
+%        \bottomrule
+%    \end{tabular}
+%    \caption[Operations and their reciprocal versions]{Operations and their reciprocal versions.}
+%    \end{table}
         
 \end{appendices}
 

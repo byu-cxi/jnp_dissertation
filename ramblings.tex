@@ -1,0 +1,193 @@
+\chapter{Contributions to Other Projects} \label{ch:other}
+% 1. Write one sentence in which your contribution across these four projects is the grammatical subject of a main clause. If you can't, section drafting won't supply the argument.
+Outside of my work in multipeak BCDI, my contributions to other projects have enabled additional science through collaboration. The sum total result of these contributions is that I became better at doing my main projects and my main projects were able to enable measurable scientific progress across the range of other projects.
+% -> ch:other
+
+
+% 2. Which job is this chapter doing — evidentiary breadth (Ch. 2–4's methods held up across facilities, samples, modalities), bridge to Ch. 6 (these experiments generated the open questions), or independent voice? If more than one, in what order?
+First bridge then breadth
+% -> CUT (structural question, not content)
+
+
+% 3. In what order do the four sections make an argument? Chronology and facility are not orders.
+I want to go in order from ``impacted me the most'' to ``I impacted the most.''
+The project that built me the most was ptychography project. In fact, I did most of the groundwork before the HHG setup was even made (I was originally on a different project). By the time my software was needed, the data collection and analysis pipelines already existed, and were modular enough to easily adapt to a new experiment. I just had to write a few new controllers for Taylor's apparatus. That project would have gotten done (albeit more slowly) without me, but working on that project built critical skills in me, which I carried over to the BCDI work. I learned how to develop a very widely functional software package. I learned how to think about coherent imaging in real scientific parameters down to the nitty gritty of writing interfaces with apparatus devices.
+Gold second 
+Stephan \& Mauricio's work at id01 and 20id third 
+The project I built the most is the multi-scale multi-material. That is because its an experiment that hasn't been done yet but couldn't have even been proposed without the earlier three chapters of this thesis.
+% -> CUT (content repeated elsewhere)
+
+
+% 4. Which section, if written today, changes what the other three have to say? Write that one first.
+Laue+BCDI. It's the experimental island that my whole graduate career has been building a bridge to, and now the bridge is there.
+% -> KEEP (ftr:lauebragg, claim 2)
+
+
+% 5. Ch. 1 promises "brief accounts of contributions I have made to other projects." Does that describe the chapter you just defined in (1)? One of the two is wrong.
+Yep the intro is wrong. These should be the contributions themselves, not accounts of my making them.
+% -> CUT (not content and no longer true)
+
+
+% 6. Direct answer to the thinness worry: does each section contain at least one thing a reader cannot get from the cited paper? If yes, the chapter isn't thin at any length. If no, that section is a bibliography entry wearing a heading.
+Yes.
+% -> CUT (not content)
+
+
+\section{Tabletop HHG ptychography} \label{other:hhg}
+%    Ptychography is a different modality — transmission, scanning, no crystal. What licenses it in a Bragg-CDI dissertation? The answer must be a claim, not "I was also an author."
+The algorithm that I developed for chapter 2 was directly inspired by the ePIE algorithm used in ptychography. To extend the analogy the shared object update function (cite equation) can be seen as an analogue of the ePIE update function treating parallel displaced components as the object and perpendicular as the probe. Vector division- caused me to be clever.
+% -> KEEP (claim 1)
+
+
+%    What did you build or write? Name the deliverable, not the collaboration.
+I wrote a software package titled ptychodactyl which managed an entire experimental pipeline from data production to analysis visualization. The code architecture was highly modular with controllers for each part of the apparatus derived from abstract based classes in Python. This allowed the code to be used by an entirely separate project in the same lab with only a few additions in the form of new derived controller classes.
+% -> KEEP (claim 2)
+
+
+%    Your bullet says "maybe tie into how this helped me with other projects." That hesitation is hiding the section's argument. Which capability transferred, and where in Ch. 2–4 can a reader see its consequence? Point at a section number.
+See above reference to ptychography inspiration for my adaptive algorithm. For chapter 3 part of the reason why I was able to implement chapter 2's aglorithm in Cohere from Square 1 rather than trying to retrofit a disorganized code base into professional software was because I already had experience building a modular software base.
+% -> KEEP (claims 1+2)
+
+
+%    What does a tabletop HHG source do that a synchrotron doesn't, and vice versa? Does that comparison do work for the coherence/oversampling argument in §intro:cdi, or is it decoration?
+Its mostly decoration. The HHG setup without going too far into the weeds produces extreme ultraviolet light which can be produced by a synchrotron, however it does so only using materials that can fit on a single optical table 2 by 5 meters as opposed to a synchotron which requires acres. One semi-unique feature of this specific HHG setup is its production of circularly polarized photons which can be used for magnetic domain imaging, which has been historically difficult to achieve in tabletop sources. % I misspoke here, it's a notable feature for an HHG setup, not an inherent advantage over synchrotrons.
+% -> KEEP (pre-claim context)
+
+
+%    Where exactly does "cite paper only" fall? What must appear here because it's yours and is not in the paper?
+The reason for the cite paper only is because its not my paper and my contributions were somewhat orthogonal to the claims of the original paper. I wrote the software that made it possible to run an actual experiment, but I didn't run the experiment or analyze the data itself.
+% -> CUT (undersell + not related to claims)
+
+
+%    If a committee member asks "what did this teach you that changed how you approached multipeak BCDI?" — that answer probably is the section. Is it in the outline?
+See above ePIE inspiration and preparation to work on computer.
+% -> CUT (no content)
+
+
+\section{Au on STO} \label{other:sto}
+Because light carries momentum, reflection imparts a force on the reflecting object. While this force is negligible in nearly all humanly-accessible situations, it can have a significant effect on objects with very little mass reflecting a large amount of light. This is the principle behind the theoretical ``solar sail'' method of space propulsion. It also underlies the frustrating habit of fourth-generation synchrotrons to push nanocrystals out of the Bragg condition. This has motivated the development of techniques to stabilize such crystals for BCDI.
+% -> KEEP (context, may edit later)
+
+
+%    What's the claim? The paragraph stops at "This has motivated the development of techniques." Motivated whom, to do what, and what did you do?
+As part of the ongoing efforts to develop multipeak BCDI methods, our group tried a number of different sample types and one that we found that worked fairly well that held up under more radiation pressure than others was the gold on STO. The vast majority of the legwork on this project was done by Landon Schnebly, and my contribution was focused on the actual testing during beamtimes of different samples. The claim that gold on STO holds up better than gold on other subtraits largely is justified by my work imaging gold on STO at 34 IDC.
+% -> KEEP -> (claim 2)
+
+
+%    What was measured, and what number separates stabilized from unstabilized — dwell time in the Bragg condition, drift rate, usable rocking curves?
+One of the difficulties of this project (and a primary reason it has been so hard to publish) is the lack of quantitative evidence. At the time we were doing these beamtimes we weren't directly focused on pushing the limits of stability because we were trying to get multipeak BCDI to work at all. Really, our in situ focus was along the lines of noting that one type of sample seemed to get pushed around more often than another. Any motion is a problem because it undermines our faith in the recorded increments of a rocking curve. Any motion of one Bragg peak results in corresponding motion of every other Bragg peak which makes a single crystal difficult to find five times in a row. Any rotation of the crystal that isn't controlled directly by our motors undermines our faith in the rocking curve incrementation as well as obsolesces any previously saved positions of other Bragg peaks from the same crystal.
+% -> KEEP (claim 1 + limit 2)
+
+
+%    Which was yours: fabrication, beamtime, analysis, code? Name the one you'd defend under questioning.
+beamtime. The fabrication was done under upper division undergraduate, but as the graduate student on site during the beamtime I was in charge of making sure measurements got made- a large part of which was noting when samples moved.
+% -> KEEP (univ. limit)
+
+
+%    What did the epitaxial STO substrate buy that an arbitrary substrate wouldn't — lattice mismatch, adhesion, thermal path? A reader who works on substrates looks here first.
+Our currently best held hypothesis is that the low lattice mismatch between gold and STO led to a more stable adhesion between particle and substrate. Evidence for this is the fact that nearly all of the gold particles were oriented one one one out of plane which hints at a strong energy minimum which is typically associated with well matched lattices.
+% KEEP (limit 1)
+
+
+%    Result, enabling technique used in Ch. 2, or null result? Each earns different space, and only one earns a figure.
+The result is that we were able to get really high quality multibragg peak measurements from the gold crystal which was reconstructed in chapter 2. Had the samples been unstable it would have been much more difficult to push that algorithm from hypothetical to experimental.
+% KEEP (claim 2)
+
+
+%    Where does the reader first meet beam-induced motion in this dissertation? If Ch. 1 or 2 established fourth-gen brightness, does the solar-sail opening start at a point they've passed?
+there is no mention of crystal stability until chapter 5. The high level opening before diving into the weeds is appropriate.
+% CUT (no content)
+
+
+\section{ESRF ID01 + APS 20-ID} \label{other:20id}
+%What single claim do the two beamtimes jointly support?
+The work done at both of these beamtimes has shown the viability of extending BCDI into new regimes due to the increase in available photon flux at 4th generation sources. Make the ESRF a footnote but the APS beamtimes certainly support the ability of high energy BCDI to image larger crystals than could have been done before due to a) larger coherence volume b) higher signal from a spectral regime where photon matter interaction is all but negligible.
+% KEEP (claim 1)
+
+
+%Verify (a). Does >30 keV relax coherence via small Bragg angles, or buy bulk penetration because HEDM is a bulk technique? If the latter, the two beamtimes aren't attacking the two prerequisites and the frame collapses. Say which.
+Its not about the prerequistes, its about the photon count. with HEDM you have the benefit of shining the pink beam which gives you several orders of magnitude in flux so HEDM was already possible and now it is faster. HE-BCDI was considered unfeasible because of the time it would take to measure a diffraction pattern formed from a high energy beam. Also, the upgraded beamline at 20-ID features an 11 meter detector distance which makes it one of the first if not the first facility where high energy diffraction patterns from large crystals can be oversampled. 
+% KEEP (claim 1)
+
+
+%Two numbers: where oversampling fails at your energy and distance, and where longitudinal coherence fails. That converts "large crystals are hard" into a bound.
+Look this up  % DONE
+% CUT (no content)
+
+
+%What did you actually do? "Supported these collaborators by bringing my multipeak expertise" is a job description. Did you run reconstructions, adapt the coupling to a >30 keV geometry, diagnose a non-converging dataset, advise against an approach? Name the artifact or the call.
+I developed the geometry transformations necessary to perform reconstructions at 20-ID and performed those multipeak reconstructions during and after the beamtime.
+% KEEP (claims 2+3)
+
+
+%Was Ch. 2's adaptive coupling exercised here, and did it hold? A >2 µm crystal is a stress case your gold crystal wasn't. If it broke, that's more valuable than if it worked — and it's yours to report.
+The samples imaged at 20-ID were polycrystaline STO and as such the data was absolutely littered with aliens. My multipeak algorithm actually held up surprisingly well under these circumstances. This was a stress test and it seems to have been given a soft pass. We were able to reconstruct data sets that had real aliens and not just artificially added aliens that were used in the demonstration in chapter 2. 
+% KEEP (claim 2)
+
+
+%Did computational cost become binding? Large voxel counts × many peaks links straight to Ch. 3's performance claims, which currently have no hard case to point at.
+no, computational resources were not a problem at all. Even at 11 meters the combination of high energy and large crystals produce quite small diffraction patterns so the array sizes were never large enough to push the performance boundaries of cohere.
+% KEEP (claim 1)
+
+
+%High-energy multipeak should be easier in one specific way: small Bragg angles put more reflections within reach. Did you get more peaks than usual, and did the algorithm's advantage grow with peak count? That would be independent confirmation of Ch. 2's central mechanism, obtained on someone else's beamtime.
+The problem is at higher order peaks the intensity drops off and you end up back where you started before the upgrade where exposure time becomes the bottle neck. Additionally, the 11 meter detector distance does put a fairly narrow constraint on the range of two theta which can be measured and so even with 
+The detector is position on a motorized tower with a range of about 4 meters vertically and about 5-6 meters horizontally. At 11 meters distance, that only provides access to 2 theta of around 20 degrees. (I'll double check these numbers and do the actual calculation) The important thing is it is limited by the sheer size of apparatus that would be needed to measure high angle peaks. 
+% KEEP (claim 1)
+
+
+%How much HEDM does the reader need? You now have three modalities plus §5.4's Laue. Does the minimum HEDM description double as setup for Laue?
+I think it can double as a setup for Laue. It's a similar modality in terms of purpose and intention and also in the mechanism of its operation. 
+% KEEP (expound for claim 3)
+
+
+%Sub-pixel upsampling — whose algorithm? If not yours, that half is context for a contribution, not the contribution.
+It is Maricio's algorithm and possibly Marcel's before that. It's an algorithm that came out of Stephan's group. That can probably get moved to the same footnote as the ESRF stuff. I may not end up including it at all because it's related in terms of the people who did it and in its broad end goal of enabling high energy BCDI, but it's significantly less relevant to every other claim I make in the dissertation. 
+% CUT (not relevant)
+
+
+%Because the science is Stephan's and Mauricio's, your contribution can be stated without reference to their publication status. Write that sentence and the deposit-date risk disappears.
+This support was given and a manuscript is in progress. I will have a figure to include of a multipeak reconstruction at high energies. 
+% KEEP (limit 1)
+
+
+%Does §5.3 predict §5.4? If HEDM+BCDI hit integration problems — registering the two length scales, matching a grain in the wide-field map to a peak in the BCDI measurement, strain-reference mismatch — those are exactly what Laue+BCDI will hit. Naming them here makes §5.4's proposal credible rather than optimistic.
+The combination of HEDM+BCDI provides a useful test case for other multiscale imaging techniques. Many of the challenges that were faced there such as high alien density, and logistics of switching between modalities will be common to any technique that attempts to bridge a wide view, low resolution technique with a narrow view high resolution one.
+% KEEP (claim 3)
+
+
+%Energy, distance, detector, scan range, peak count, crystal size — §mp:results gives all of this for the gold crystal in one paragraph. Two comparable paragraphs, or one table?
+I'll make a table. It will go along with the figure that I have in preparation. 
+% KEEP (claim 2)
+
+
+\section{Multiscale, multi-material, 3D Microscopy via Combined Bragg/Laue Diffraction} \label{other:laue-bcdi}
+%    What does combining Bragg and Laue buy that either alone doesn't? State it as a scope-versus-resolution tradeoff with numbers, not as the word "multiscale."
+Laue by itself can image internal strain with slightly submicron resolution and over a field of view that can extend for hundreds of microns. BCDI can improve that resolution by nearly two orders of magnitude. However, it does so at the cost of only being able to image something that can be contained within the coherence's volume which is typically on the order of a few cubic microns. Combining the two affords Laue the context of phenomena that affect the large view image but are too small to resolve and provides BCDI context that affects the small scale image but are too large to capture. For example, a 100 nanometer crystal is smaller than a single pixel in Laue.
+% KEEP (claim 1)
+
+
+%    Laue geometry isn't in Ch. 1 anymore. Where does the reader learn it, what's the minimum they need, and does that belong in the intro or here?
+The reader needs to know about thick Ewald shell. They need to know about pink beam vs. monobeam. In the context of the gold on STO paper they need to understand just how much power is being dumped into these tiny crystals when you illuminate them with a pink beam. The pink beam is so bright that before the APS upgrade we were getting motion from crystals that were ten times the size of anything we are hoping to image here. They also need to know about energy scans (imaging a bragg peak by incrementing in beam energy rather than crystal angle) and there needs to be a figure. 
+% KEEP (claim 1) - I've changed my mind; a quick description of the Ewald shell would do a lot of legwork, and I don't need to re-derive everything since I already discussed Ewald in the introduction.
+
+
+%    State the intended experiment as a falsifiable expectation: we expected to observe X in sample Y at scale Z.
+We expect to see identifiable strain features associated precipitated nanocrystals within the sapphire matrix.  Based on the current state of the samples that we have so far, I anticipate that it will be very hard to get any meaningful image out of the sapphire with laue analysis. There are some samples that were made at lower temperatures which may have allowed the sapphire to completely amorphize which then would have healed better during annealing. The other problem is that crystals get less crystalline near their surfaces and the smaller the crystal is the more of it is close to a surface. when working with half micron crystals we saw some limited edge effects smaller crystals tend to be even more diffuse and then there's the added strain that comes from being implanted in a structure that wants to hold a certain shape. The implanted nanocyrstals are going to be difficult to image. 
+% KEEP (claim 2)
+
+
+%    What did you fabricate, what did you fail to fabricate, and why — specifically enough that the next student doesn't repeat it? Sort failures into fundamental (physics forbids it) and contingent (equipment, time, beamtime). Readers weight those differently. This is the section that most rewards nitty-gritty and the one you'll be most tempted to summarize.
+In the process of attempting to recreate the samples described in Dr Marie-Ingrid Richard's paper, we found that nickel may not have been a suitable implantation material. The binding energy to form pure nickel oxide is significantly less than the binding energy of the oxygen ions in sapphire and so we had assumed that no oxides would form. However, we failed to consider oxygen transport through the sapphire during annealing as well as the formation of nickel aluminate which is an alloy. In both of these cases the nickel proved less than ideal. While XRD analysis did show the existence of nickel crystals approximately 20 nanometers long, cross sections taken by fibbing out wedges and looking at the cross section in an SEM were unable to show any evidence of crystals. There are a number of possible reasons for this. First, the insulating sapphire makes any kind of scanning electron microscopy difficult due to charging. Second, the density of particles may not have been high enough to capture any in the handful of cross sections we did. That second problem is made worse by the fact that our nickel was deposited at higher energies (in order to limit oxygen diffusion) however, this also means the initially deposited population of nickel was more diffuse than the platinum populations would have been in Richard's sample. While it is tempting to assume that more time and better recipes could have produced the desired nickel-based samples, I suspect that the effort would not be justified by the potential reward particularly since viable platinum samples have now been sourced from the same research group at Oregon State that provided Richard's sample. There's a few reasons why platinum, in hindsight, was the better basis for a sample of this type. First, platinum is higher mass which means its implantation depth is less broadened. This is related to the Bragg-Kleeman effect (double check this claim, because I'm just basing it entirely on intuition.). Second, platinum is a noble metal which entirely removes the problems with oxidation and alloying. look up whether diffusion rates of implanted atoms could be related to residual matrix strain. We chose nickel because we didn't have access to furnaces that could go up to the temperatures that we wanted. We went with a lower mass ion which would diffuse more quickly through the matrix and therefore hypothesized that we would be able to agglomerate particles in a reasonable time at lower temperatures. 
+% KEEP (appendix)
+
+
+%    Can you state the sample spec a combined Bragg/Laue experiment requires — grain size range, material contrast, mosaicity, thickness? A spec is the most defensible artifact an incomplete experiment can produce.
+Much like every other experimental constraint, there is an ideal set of parameters for a combined BCDI/Laue experiment which are entirely unattainable but which can hopefully be nearly attained. First is a uniform monocrystallinity of the sapphire matrix. Ideally the matrix would be completely single crystal which would make strain modeling much simpler. In practice, ion implantation is a relatively violent process and often involves a nearly complete restructuring of the upper layers of sapphire. In our fabrication processes we hoped that this damage would be healed through annealing, however discussions with dr Melissa Santala from Oregon State revealed a step that we hadn't considered which is low temperature implantation. Because this prevents partial healing during the implantation it can sometimes lead to fewer nucleation sites and by extension fewer individual grains and more epitaxial healing. Another ideal set of parameters deals with the size and size homogeneity of the formed nanoparticles. This is because smaller grains are more difficult to image with BCDI but also may have higher potential for interesting physics due to an insufficient amount of material to form strong epitaxial interfaces with the matrix through large facets. A third constraint which affects both of the previously noted problems, is the ``success rate'' for implanted atoms forming particles unless every implanted atom ends up as part of a nanoparticle - every atom that doesn't end up as a nanoparticle ends up as a point defect floating somewhere in the matrix causing strain and acting as a potential nucleation site for polycrystalline regrowth during annealing. 
+% KEEP (not sure which claim... It's describing the experiment itself)
+
+
+%    If the honest status is "attempted, incomplete," do the first two sentences say so? A section that states its limit early reads as a scientist reporting; one that withholds it reads as a plan that failed to notice.
+lead with: This section deals with an ongoing effort to produce multi-scale multi-material imaging etc. While this has not yet come to fruition, its very proposal would not have been possible without particularly the work presented in chapters 2-3 because depending on the density of nanoparticles there is very likely to be a high density of aliens. This is made worse by the fact that small crystals produce large diffraction patterns and so each measurement represents a large parcel of reciprocal space which could be populated by any stray reflection. The multipeak algorithim presented in chapter two as well as the reconstruction pipeline presented in chapter three make this a much more tractable issue.
+% KEEP (claim 2)
+
