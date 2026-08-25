@@ -954,87 +954,122 @@
     \end{table}
 	
 \chapter{Collaborations and their impact} \label{ch:other}
-This section is about (1) the ways that my contributions to others' research benefited my own, and (2) the ways that my research benefited (and in some cases enabled) that of collaborators.
+% Chapter claim: Significant accomplishments in my main research portfolio were made possible by work I did as a collaborator on others' projects.
 
-Universal limit: I'm not the principal investigator for these projects. I supported them all in many ways, but the primary discoveries that have come out of these research projects will have someone else's name attached to them. Perhaps it would be best to start the chapter with a brief acknowledgment of each project's PI(s).
+% Universal limit: I'm not the principal investigator for these projects. I supported them all in many ways, but the primary discoveries that have come out of these research projects will have someone else's name attached to them. Perhaps it would be best to start the chapter with a brief acknowledgment of each project's PI(s).
 
 \section{Extreme ultraviolet ptychography from a tabletop source} \label{other:ptycho}
-Section purpose: conceptual geneology of the ptychography inspired multipeak algorithm, skill transfer for cohere development
+% Section purpose: conceptual geneology of the ptychography inspired multipeak algorithm, skill transfer for cohere development
 
-\subsection{Claim 1}
-The algorithm that I developed for chapter 2 was directly inspired by the ePIE algorithm used in ptychography. 
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\textwidth]{diagrams/placeholder.png}
+    \caption[Module structure of Ptychodactyl software]{full}
+    \label{fig:ptychodactyl}
+\end{figure}
 
-Warrant: Each dataset (Bragg peak) contains partially overlapping information with every other dataset. Since this is the fundamental principle that makes ptychography work, I formulated \cref{eq:rho,eq:u} to mirror the form of equation 6 from \cite{maiden_improved_2009}.
+% Limitations
+% I don't present any new reconstruction data or deepdive into ptycho
 
-\subsection{Claim 2}
-Multipeak was developed \textit{within} cohere and not retrofitted because of ptychodactyl.
+% Claim 1: The algorithm that I developed for chapter 2 was directly inspired by the ePIE algorithm used in ptychography. 
+% Warrant: Each dataset (Bragg peak) contains partially overlapping information with every other dataset. Since this is the fundamental principle that makes ptychography work, I formulated \cref{eq:rho,eq:u} to mirror the form of equation 6 from \cite{maiden_improved_2009}.
 
-Warrant: The ptychodactyl codebase was sufficiently generalized that adaptation to an entirely new apparatus required only the implementation of new derived controller classes. When I decided to move my theoretical multipeak algorithm idea from a chalkboard into real code, the first thing I did was to open up the cohere code and derive the CoupledRec class from the existing Rec class. Coincidence? I think NOT!
-
-\subsection{Limitations}
-I don't present any new reconstruction data or deepdive into ptycho
+% Claim 2: Multipeak was developed \textit{within} cohere and not retrofitted because of ptychodactyl.
+% Warrant: The ptychodactyl codebase was sufficiently generalized that adaptation to an entirely new apparatus required only the implementation of new derived controller classes. When I decided to move my theoretical multipeak algorithm idea from a chalkboard into real code, the first thing I did was to open up the cohere code and derive the CoupledRec class from the existing Rec class. Coincidence? I think NOT!
 
 \section{Stability of Au nanocrystals on a STO substrate} \label{other:austo}
-Section purpose: prerequisite for collecting multipeak data used in ch 2
+% Section purpose: prerequisite for collecting multipeak data used in ch 2
 
-Physics note: the beam is Gaussian, brightest in the center and fading toward the tails, so unless its perfectly centered on a perfectly symmetrical sample, the radiation pressure will impart a net torque.\cite{liang_radiation-driven_2018}
+% Physics note: the beam is Gaussian, brightest in the center and fading toward the tails, so unless its perfectly centered on a perfectly symmetrical sample, the radiation pressure will impart a net torque.\cite{liang_radiation-driven_2018}
 
-\subsection{Claim 1}
-Crystal motion under radiation ruins multipeak BCDI.
+% Limitations
+% I don't have hard quantitative data on the actual adhesion strength (apparently my hands are too shaky for nanonewtons).
 
-Warrant: All peaks rotate together, saved positions become useless
+% Claim 1: Crystal motion under radiation ruins multipeak BCDI.
+% Warrant: All peaks rotate together, saved positions become useless
 
-\subsection{Claim 2}
-Au/STO samples were sufficiently stable to produce the data used in ch 2.
+% Claim 2: Au/STO samples were sufficiently stable to produce the data used in ch 2.
+% Warrant: Ch 2 exists. Parallel TEM images show STO strain that seems to emanate from the Au, not present in other substrates.
 
-Warrant: Ch 2 exists.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\textwidth]{diagrams/placeholder.png}
+    \caption[Dewetted Au interface with various substrates (TEM)]{full}
+    \label{fig:austo-various}
+\end{figure}
 
-\subsection{Limitations}
-I don't know definitively why it sticks better.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\textwidth]{diagrams/placeholder.png}
+    \caption[Strain patterns in Au/STO interface]{full}
+    \label{fig:austo-strain}
+\end{figure}
 
-I don't have much hard quantitative comparison data between STO and other substrates.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\textwidth]{diagrams/placeholder.png}
+    \caption[Dimple in Au nanocrystal at STO interface]{full}
+    \label{fig:austo-dimple}
+\end{figure}
 
 \section{High-energy Bragg coherent diffraction imaging} \label{other:hebcdi}
-Section purpose: Stress test for alien removal, dry run prep for multimodal XRD
+% Section purpose: Stress test for alien removal, dry run prep for multimodal XRD
 
-\subsection{Claim 1}
-20ID is uniquely able to oversample the tiny fringes in high-energy, large grain diffraction patterns.
+% Limitations
+% Publication is currently still in drafts. 
+% Sample size is too small to definitively put a bound on the alien removal--all I can say is that it passed the stress test.
 
-Warrant: The experiment hutch features a roughly 5x5 meter detector plane 11 meters away from the sample ($2\theta$ up to 13 degrees)
+% Claim 1: 20ID is uniquely able to oversample the tiny fringes in high-energy, large grain diffraction patterns.
+% Warrant: The experiment hutch features a roughly 5x5 meter detector plane 11 meters away from the sample ($2\theta$ up to 13 degrees)
 
-\subsection{Claim 2}
-Validation of alien removal algorithm against real contamination
+% Claim 2: I validated my alien removal algorithm against real contaminated data
+% Warrant: Tons of aliens in the datasets, and the peaks still reconstruct. Show a figure of a reconstruction (still in progress, should be ready in a few days)
+% Weaker claim: If the figure never gets made, I can still show images of the pre-analysis diffraction data and compare them to the cleaned images. It's not reconstructing the crystal, but it's better than nothing.
 
-Warrant: Tons of aliens in the datasets (double check exact number), and the peaks still reconstruct. Show a figure of a reconstruction (still in progress, should be ready in a few days)
+\begin{figure}
+    \centering
+    \includegraphics[width=0.99\textwidth]{hebcdi_figs/17399_sum.png}
+    \caption[Composite image of densely populated polycrystalline diffraction]{Densely populated diffraction data from polycrystalline anomalous-grain-growth $\mathrm{SrTiO_3}$, measured at APS 20-ID-E. The composite image is a sum of 200 measurements taken while rotating the sample through $\Delta\theta=0.2^\circ$. At 11.3~m, the detector subtends approximately $0.07^\circ\times0.43^\circ$, with its long axis aligned to the $(110)$ diffraction ring.}
+    \label{fig:agg-dense}
+\end{figure}
+\begin{itemize}
+    \item spot 17399: 2 aliens + edges
+    \item spot 24817: 1 alien (manually removed because it was brighter than the real one) + edges
+    \item spot 39693: 1 alien (faint)
+    \item spot 7097: 2 aliens
+\end{itemize}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\textwidth]{diagrams/placeholder.png}
+    \caption[Multipeak reconstruction of large SrTiO$_3$ grain at APS 20-ID-E]{full}
+    \label{fig:agg-rec}
+\end{figure}
 
-Weaker claim: If the figure never gets made, I can still show images of the pre-analysis diffraction data and compare them to the cleaned images. It's not reconstructing the crystal, but it's better than nothing.
-
-\subsection{Claim 3}
-HE-BCDI + HEDM provides a useful test case for other multimodal techniques.
-
-Warrant: shared challenges (alien density, switching modalities)
-
-\subsection{Limitations}
-Publication is currently still in drafts.
-
-Sample size is too small to definitively put a bound on the alien removal--all I can say is that it passed the stress test.
+% Claim 3: HE-BCDI + HEDM provides a useful test case for other multimodal techniques.
+% Warrant: shared challenges (alien density, switching modalities)
 
 \chapter{The future of x-ray strain microscopy} \label{ch:future}
 \section{Combined Laue/Bragg diffraction for multi-scale, multi-material strain microscopy} \label{ftr:lauebragg}
 Section purpose: An experiment that hasn't been done yet but couldn't have even been proposed without the earlier three chapters of this thesis. 
 
-\subsection{Claim 1}
-Laue can't image tiny embedded precipitates, BCDI can't image the bulk matrix. Since the post-upgrade 34-ID-E is the first beamline able to do both in sequence without moving the sample, it could enable first-of-its-kind observations of intermaterial dynamics.
+\subsection{Laue Background}
+% Limitations
+% Difficulties with sample prep have prevented the experiment from being carried out during my time. (see Appx. \ref{apx:embedded})
 
-Warrant: BCDI fov is upper-bounded by coherence volume, on the order of a micron. Laue resolution is lower-bounded by point focus size and motor resolution, on the order of 300 nm.\cite{liu_xray_2011}. Take a 100 nm precipitate in a 30 um chunk of matrix. The precipitate is about 1/3 of a pixel for the laue, and the matrix is 10-20x bigger than the bcdi fov.
+BCDI requires an extremely narrow-band source so that the Ewald sphere slices properly sample reciprocal space. Laue takes the exact opposite approach. A polychromatic (``pink'') beam that turns the thin slice from \cref{fig:smalltomo} into a thick spherical shell. Many peaks get excited at once. Mapping their \textit{positions} to get information about average lattice spacing across the whole probe. Rastering that over a sample creates a strain map.
 
-\subsection{Claim 2}
-I am part of the reason this yet unrealized 3D strain microscopy technique can even be considered. (emphasize: necessary but not sufficient.)
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\textwidth]{lauebcdi_figs/LaueBCDI_figure.png}
+    \caption[Diagram of a combined Laue/BCDI experiment]{\todo{caption} Image produced by Dina Sheyfer}
+    \label{fig:lauebragg}
+\end{figure}
 
-Warrant: Alien removal, cohere pipeline, sample stability, HE-BCDI/HEDM, even the Laue grain mapping from my MS thesis -- all paved the way for this experiment.
+% Claim 1: Laue can't image tiny embedded precipitates, BCDI can't image the bulk matrix. Since the post-upgrade 34-ID-E is the first beamline able to do both in sequence without moving the sample, it could enable first-of-its-kind observations of intermaterial dynamics.
+% Warrant: BCDI fov is upper-bounded by coherence volume, on the order of a micron. Laue resolution is lower-bounded by point focus size and motor resolution, on the order of 300 nm.\cite{liu_xray_2011}. Take a 100 nm precipitate in a 30 um chunk of matrix. The precipitate is about 1/3 of a pixel for the laue, and the matrix is 10-20x bigger than the bcdi fov.
 
-\subsection{Limitations}
-Difficulties with sample prep have prevented the experiment from being carried out during my time. (see Appx. \ref{apx:embedded})
+% Claim 2: I am part of the reason this yet unrealized 3D strain microscopy technique can even be considered. (emphasize: necessary but not sufficient.)
+% Warrant: Alien removal takes care of the number one problem with polycrystalline samples; the cohere pipeline lets us bring multipeak BCDI to a new beamline without writing an entirely new software; Au/STO taught us that embedding is better than surface dewetting for interfacial strain; HE-BCDI/HEDM let us practice a multimodal experiment on a polycrystalline sample, even the Laue grain mapping from my MS thesis taught us how to use the removable monochromator at sector 34. It all paved the way for this experiment.
 
 \section{Other directions} \label{ftr:other}
     \begin{itemize}
@@ -1048,6 +1083,12 @@ Difficulties with sample prep have prevented the experiment from being carried o
 \begin{appendices}
     
 \chapter{Embedded nanocrystals in sapphire}\label{apx:embedded}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\textwidth]{lauebcdi_figs/EmbeddedPt.png}
+    \caption[Pt nanocrystals embedded in sapphire]{Dark-field TEM image of Pt nanocrystals embedded in a sapphire ($\mathrm{Al_2O_3}$) matrix. Image taken from \cite{richard_bragg_2022}.}
+    \label{fig:pt_sapph}
+\end{figure}
 A how-to-not guide
     
 % This is me wanting to sound smart to successors who, by the time they read this dissertation, will already know all this. For now, I'm striking it as indulgent.
