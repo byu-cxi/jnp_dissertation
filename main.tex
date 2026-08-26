@@ -954,28 +954,38 @@
     \end{table}
 	
 \chapter{Collaborations and their impact} \label{ch:other}
-% Chapter claim: Significant accomplishments in my main research portfolio were made possible by work I did as a collaborator on others' projects.
+In this chapter, I briefly describe research I have performed as a collaborator on others' projects, with an emphasis on how these collaborations support my primary research portfolio.
 
 % Universal limit: I'm not the principal investigator for these projects. I supported them all in many ways, but the primary discoveries that have come out of these research projects will have someone else's name attached to them. Perhaps it would be best to start the chapter with a brief acknowledgment of each project's PI(s).
 
-\section{Extreme ultraviolet ptychography from a tabletop source} \label{other:ptycho}
+\section{Ptychography-inspired coupled phase retrieval} \label{other:ptycho}
 % Section purpose: conceptual geneology of the ptychography inspired multipeak algorithm, skill transfer for cohere development
-
-\begin{figure}
-    \centering
-    \includegraphics[width=0.8\textwidth]{diagrams/placeholder.png}
-    \caption[Module structure of Ptychodactyl software]{full}
-    \label{fig:ptychodactyl}
-\end{figure}
 
 % Limitations
 % I don't present any new reconstruction data or deepdive into ptycho
 
 % Claim 1: The algorithm that I developed for chapter 2 was directly inspired by the ePIE algorithm used in ptychography. 
 % Warrant: Each dataset (Bragg peak) contains partially overlapping information with every other dataset. Since this is the fundamental principle that makes ptychography work, I formulated \cref{eq:rho,eq:u} to mirror the form of equation 6 from \cite{maiden_improved_2009}.
+The alien removal algorithm described in \cref{ch:multipeak} was implemented within a serial coupled phase retrieval (CPR) scheme (see \cref{intro:multipeak,fig:cpr-serial}), which phases peaks one at a time, using a shared object to pass information between them. The framework of my serial CPR implementation was inspired by collaborations at BYU and Los Alamos National Laboratory, working on ptychography. In this branch of CDI, a probe beam is rastered across an object, producing diffraction patterns from many overlapping regions. This removes the need for an isolated object; the ``extra'' information needed for phase retrieval at each position is provided by the partial redundancy with adjacent positions.
+
+There is a notable similarity between ptychography and multipeak BCDI. Both involve a set of diffraction measurements, each carrying a partially redundant projection of a shared object, with constraints (measured diffraction amplitudes) that apply directly to those projections and not to the shared object itself. In ptychography, I had found success using the extended ptychographic iterative engine (ePIE) \cite{maiden_improved_2009}, whose update function takes the form,
+\begin{equation}\label{eq:epie}
+    \mathbf{X}_{n+1} = \mathbf{X}_n + \beta P_n^{-1}\hspace{-3pt}\left[P_n(\mathbf{X})' - P_n(\mathbf{X})\right],
+\end{equation}
+where $\mathbf{X}$ is the object being recovered, $\beta\in[0,1]$ is a weighting parameter, $P$ and $P^{-1}$ are respectively a projection operator and its backprojection, both of which change from one iteration to the next. $P(\mathbf{X})$ and $P(\mathbf{X})'$ represent the $n$th projection before and after correction. \Cref{eq:epie} is a non-convex Kaczmarz method \cite{kaczmarz_approximate_1993, gordon_algebraic_1970, levi_image_1984}, in which overlapping subspaces of $\mathbf{X}$ are constrained in sequence.
+
+In ePIE, $\mathbf{X}$ is the entire rastered object, $P$ multiplies $\mathbf{X}$ with a probe function to produce the exit wave corresponding to a given probe position, and $P^{-1}$ divides that probe function back out so that it may be reintegrated with $\mathbf{X}$. The displacement field update function given in \cref{eq:u} takes that same form, with
+\begin{align}
+    \mathbf{X} &= \mathbf{u}, \\
+    P(\mathbf{X}) &= \mathbf{G}_p\cdot \mathbf{u}, \\
+    P^{-1} &= \frac{\mathbf{G}_p}{\mathbf{G}_p\cdot\mathbf{G}_p}.
+\end{align}
+\Cref{eq:rho} is a scalar version of the same form, which turns out to just be a weighted average. Without the insight from a relatively short stint in ptychography, the work described in \cref{ch:multipeak} may have been seriously hindered.
 
 % Claim 2: Multipeak was developed \textit{within} cohere and not retrofitted because of ptychodactyl.
 % Warrant: The ptychodactyl codebase was sufficiently generalized that adaptation to an entirely new apparatus required only the implementation of new derived controller classes. When I decided to move my theoretical multipeak algorithm idea from a chalkboard into real code, the first thing I did was to open up the cohere code and derive the CoupledRec class from the existing Rec class. Coincidence? I think NOT!
+% As I started to write, I couldn't help but notice that the actual link here was pretty thin. I write good code because I learned how to write good code isn't much of a winning claim. However, Ptychodactyl _did_ enable new science through Taylor's work.
+The software I developed to collect and analyze ptychographic data is called Ptychodactyl. Because I alternated between a number of different detectors and positioning systems during its development, I intentionally made the data collection routine apparatus-agnostic, with controllers derived from abstract classes. As a result, when my fellow graduate student Taylor Buckway began to conduct a ptychography experiment, I was able to adapt Ptychodactyl to his apparatus with minimal refactoring. The software remains in use at the time of writing and has contributed to the success of that project \cite{buckway_compact_2025}.
 
 \section{Stability of Au nanocrystals on a STO substrate} \label{other:austo}
 % Section purpose: prerequisite for collecting multipeak data used in ch 2
@@ -987,29 +997,37 @@
 
 % Claim 1: Crystal motion under radiation ruins multipeak BCDI.
 % Warrant: All peaks rotate together, saved positions become useless
+Because light carries momentum, reflection imparts a force on the reflecting object. While this force is negligible in nearly all humanly-accessible situations, it can have a significant effect on objects with very little mass reflecting a large amount of light. This principle underlies the frustrating habit of fourth-generation synchrotrons to rotate nanocrystals out of the Bragg condition.
 
 % Claim 2: Au/STO samples were sufficiently stable to produce the data used in ch 2.
-% Warrant: Ch 2 exists. Parallel TEM images show STO strain that seems to emanate from the Au, not present in other substrates.
+% Warrant: Ch 2 exists. Parallel TEM images show STO strain that seems to emanate from the Au, not present in other substrates - evidence that the two materials are somehow coupled. The Au often has dimples on its lower surface, possibly places where the interface ``wrinkles'' due to lattice mismatch.
 
 \begin{figure}
     \centering
-    \includegraphics[width=0.8\textwidth]{diagrams/placeholder.png}
-    \caption[Dewetted Au interface with various substrates (TEM)]{full}
-    \label{fig:austo-various}
-\end{figure}
-
-\begin{figure}
-    \centering
-    \includegraphics[width=0.8\textwidth]{diagrams/placeholder.png}
-    \caption[Strain patterns in Au/STO interface]{full}
+    \includegraphics[width=0.7\textwidth]{austo_figs/austo_strain.png}
+    \caption[Au/STO interface with a wrinkled TEM lamella]{TEM (bright field) image of a Au nanocrystal on a STO substrate. Lines in the STO likely indicate wrinkles in the TEM lamella. That the lines are focused just below the crystal indicates a strong adhesion between two surfaces with different elasticities.}
     \label{fig:austo-strain}
 \end{figure}
 
 \begin{figure}
     \centering
-    \includegraphics[width=0.8\textwidth]{diagrams/placeholder.png}
-    \caption[Dimple in Au nanocrystal at STO interface]{full}
+    \includegraphics[width=0.7\textwidth]{austo_figs/haadf_twin_grain_void_100nm.png}
+    \caption[TEM image of dimple in Au nanocrystal at STO interface]{TEM (dark field) image of a dewetted Au nanocrystal on an STO surface. The Au is slightly dimpled at the interface, which could be a strain-relief point from lattice mismatch. If so, it could indicate that the surfaces are epitaxially adhered for hundreds of nanometers at a stretch.}
     \label{fig:austo-dimple}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\textwidth]{austo_figs/result_crop.png}
+    \caption[BCDI reconstruction of dimples in Au nanocrystal at STO interface]{Multipeak BCDI reconstruction of a Au nanocrystal. This is the same crystal as \cref{fig:austo-heartb}.}
+    \label{fig:austo-isosurface}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.9\textwidth]{austo_figs/result_strain.png}
+    \caption[Strain in dimpled Au nanocrystal at interface with STO substrate]{Cross-section of strain tensor components reconstructed from a dimpled Au nanocrystal. The dimples appear to be sources of strain within the rest of the crystal. In particular, the $\sigma_zz$ component shows stretching at each dimple, with very slight compression between them, supporting the epitaxial adhesion hypothesis.}
+    \label{fig:austo-heartb}
 \end{figure}
 
 \section{High-energy Bragg coherent diffraction imaging} \label{other:hebcdi}
@@ -1028,8 +1046,8 @@
 
 \begin{figure}
     \centering
-    \includegraphics[width=0.99\textwidth]{hebcdi_figs/17399_sum.png}
-    \caption[Composite image of densely populated polycrystalline diffraction]{Densely populated diffraction data from polycrystalline anomalous-grain-growth $\mathrm{SrTiO_3}$, measured at APS 20-ID-E. The composite image is a sum of 200 measurements taken while rotating the sample through $\Delta\theta=0.2^\circ$. At 11.3~m, the detector subtends approximately $0.07^\circ\times0.43^\circ$, with its long axis aligned to the $(110)$ diffraction ring.}
+    \includegraphics[width=0.99\textwidth]{hebcdi_figs/17399_sum_annotated.png}
+    \caption[Composite image of densely populated polycrystalline diffraction]{Densely populated diffraction data from polycrystalline anomalous-grain-growth $\mathrm{SrTiO_3}$, measured at APS 20-ID-E. The composite image is a sum of 200 measurements taken while rotating the sample through $\Delta\theta=0.2^\circ$. At 14.7~m, the detector subtends approximately $0.05^\circ\times0.33^\circ$, with its long axis aligned to the $(110)$ diffraction ring. Despite sampling such a small region of reciprocal space, this measurement contained more than 20 Bragg peaks, two of which partially overlapped with the intended measurement (circled).}
     \label{fig:agg-dense}
 \end{figure}
 \begin{itemize}
@@ -1041,7 +1059,7 @@
 \begin{figure}
     \centering
     \includegraphics[width=0.8\textwidth]{diagrams/placeholder.png}
-    \caption[Multipeak reconstruction of large SrTiO$_3$ grain at APS 20-ID-E]{full}
+    \caption[Multipeak reconstruction of large $\mathrm{SrTiO}_3$ grain at APS 20-ID-E]{Multipeak reconstruction of a single grain in a polycrystalline anomalous-grain-growth $\mathrm{SrTiO}_3$ sample. The grain was reconstructed using three 110-type peaks (two of which are a friedel pair) and one 111-type peak. This analysis shows a non-trivial strain throughout the crystal but no dislocations or other defects. The isosurface shown here is X\%}
     \label{fig:agg-rec}
 \end{figure}
 
@@ -1049,10 +1067,12 @@
 % Warrant: shared challenges (alien density, switching modalities)
 
 \chapter{The future of x-ray strain microscopy} \label{ch:future}
-\section{Combined Laue/Bragg diffraction for multi-scale, multi-material strain microscopy} \label{ftr:lauebragg}
+\section{Combined Laue/Bragg diffraction for multi-scale, multi-material strain microscopy} \label{ftr:laue}
 Section purpose: An experiment that hasn't been done yet but couldn't have even been proposed without the earlier three chapters of this thesis. 
 
-\subsection{Laue Background}
+\subsection{Laue microdiffraction} \label{laue:laue}
+
+\subsection{Experimental specification} \label{laue:spec}
 % Limitations
 % Difficulties with sample prep have prevented the experiment from being carried out during my time. (see Appx. \ref{apx:embedded})
 
@@ -1061,8 +1081,8 @@ BCDI requires an extremely narrow-band source so that the Ewald sphere slices pr
 \begin{figure}
     \centering
     \includegraphics[width=0.8\textwidth]{lauebcdi_figs/LaueBCDI_figure.png}
-    \caption[Diagram of a combined Laue/BCDI experiment]{\todo{caption} Image produced by Dina Sheyfer}
-    \label{fig:lauebragg}
+    \caption[Diagram of a combined Laue/BCDI experiment]{Diagram of a combined Laue/BCDI experiment using Pt embedded in sapphire $(\mathrm{Al_2O_3})$. In Laue mode, a polychromatic beam excites a large number of Bragg peaks. The positions of these peaks are compared to the known reciprocal lattice sites of both crystals in order to calculate both the strain and orientation of the illuminated section. In Bragg mode, a monochromatic beam excites a single Bragg peak, providing a high-resolution strain map of a single crystal through BCDI. Image produced by Dina Sheyfer}
+    \label{fig:laue-combined}
 \end{figure}
 
 % Claim 1: Laue can't image tiny embedded precipitates, BCDI can't image the bulk matrix. Since the post-upgrade 34-ID-E is the first beamline able to do both in sequence without moving the sample, it could enable first-of-its-kind observations of intermaterial dynamics.
@@ -1089,7 +1109,7 @@ BCDI requires an extremely narrow-band source so that the Ewald sphere slices pr
     \caption[Pt nanocrystals embedded in sapphire]{Dark-field TEM image of Pt nanocrystals embedded in a sapphire ($\mathrm{Al_2O_3}$) matrix. Image taken from \cite{richard_bragg_2022}.}
     \label{fig:pt_sapph}
 \end{figure}
-A how-to-not guide
+This appendix describes attempts to produce an embedded nanocrystal sample.
     
 % This is me wanting to sound smart to successors who, by the time they read this dissertation, will already know all this. For now, I'm striking it as indulgent.
 %\chapter{Properties of the Fourier transform} \label{apx:fourier}
