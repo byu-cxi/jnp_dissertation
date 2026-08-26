@@ -330,16 +330,16 @@
     
     In recent years, several coupled phase retrieval (CPR) techniques have been demonstrated in which, rather than combining the results of individually phased Bragg peaks, the phase retrieval problems associated with each peak are synthesized into a single optimization problem \cite{newton_concurrent_2020, gao_bragg_2021, wilkin_experimental_2021, maddali_concurrent_2023, meziere_atomic_2024}. This larger problem requires a reconstructed object to simultaneously agree with all Bragg peaks. Due to the limitations of measurement, a low error solution to the phase problem that satisfies all collected data is pathologically rare. However, for small amounts of evenly distributed noise, an equal compromise between all measurements is likely to be closer to the truth than a perfect fit to any one.
     
-    Unfortunately, the equal-compromise approach---which we will refer to as static coupling---fails in the case of a large, localized discrepancy, such as a second Bragg peak caused by another (unwanted) crystal, as shown in \cref{fig:bcdi}a. These accidental reflections are colloquially referred to as ``aliens,'' a term comparing their unexpected appearance and unknown origin to visitors from outer space. The generally preferred approach to the alien problem has been to manually remove the problematic data, either by erasing sections of a measured Bragg peak or by discarding the measurement entirely. However, while increasingly brilliant x-ray facilities worldwide allow for more sensitive measurements, that very sensitivity will also reduce the amount of data that can be collected without aliens. This, combined with an ever-accelerating rate of data production, necessitates a more efficient, precise, and objective method for alien removal.
+    Unfortunately, the equal-compromise approach---which we will refer to as static coupling---fails in the case of a large, localized discrepancy, such as a second Bragg peak caused by another (unwanted) crystal, as shown in \cref{fig:mp-geometry}a. These accidental reflections are colloquially referred to as ``aliens,'' a term comparing their unexpected appearance and unknown origin to visitors from outer space. The generally preferred approach to the alien problem has been to manually remove the problematic data, either by erasing sections of a measured Bragg peak or by discarding the measurement entirely. However, while increasingly brilliant x-ray facilities worldwide allow for more sensitive measurements, that very sensitivity will also reduce the amount of data that can be collected without aliens. This, combined with an ever-accelerating rate of data production, necessitates a more efficient, precise, and objective method for alien removal.
     
     \begin{figure}
         \centering
         \includegraphics[width=0.9\linewidth]{multipeak_figs/geometry_figure.pdf}
         \caption[Stray reflections and coordinate transformations in multipeak BCDI]{Illustrations of two significant challenges to multi-peak BCDI. (a) An alien is produced when a single experimental geometry satisfies the Bragg condition for multiple crystals along the beam path, preventing either peak from being faithfully measured. (b) Each peak is measured with a unique crystal orientation and detector position, giving each its own unique reciprocal basis.}
-        \label{fig:bcdi}
+        \label{fig:mp-geometry}
     \end{figure}
     
-    A second challenge associated with multi-peak BCDI, illustrated in \cref{fig:bcdi}b, is that the coordinate system used for measurement is different for each peak \cite{maddali_general_2020}. One solution is to resample the data into a common reference frame before performing phase retrieval. However, transforming the unique geometry of each peak measurement to a common frame skews the initially rectangular 3D images into parallelepipeds which only partially fill the array onto which they are resampled. As a result, diffraction bars which extended to the edges of the original measurement may be truncated in the resampled array, producing Gibbs-phenomenon artifacts in the reconstruction. The alternative, transforming the reconstructing object into each measurement geometry when phasing the corresponding peak, is not without its own drawbacks. While often preferred for being more faithful to the measurement, this method can require thousands of interpolations throughout a reconstruction, which introduces a risk of compounding errors and increases reconstruction time by orders of magnitude.
+    A second challenge associated with multi-peak BCDI, illustrated in \cref{fig:mp-geometry}b, is that the coordinate system used for measurement is different for each peak \cite{maddali_general_2020}. One solution is to resample the data into a common reference frame before performing phase retrieval. However, transforming the unique geometry of each peak measurement to a common frame skews the initially rectangular 3D images into parallelepipeds which only partially fill the array onto which they are resampled. As a result, diffraction bars which extended to the edges of the original measurement may be truncated in the resampled array, producing Gibbs-phenomenon artifacts in the reconstruction. The alternative, transforming the reconstructing object into each measurement geometry when phasing the corresponding peak, is not without its own drawbacks. While often preferred for being more faithful to the measurement, this method can require thousands of interpolations throughout a reconstruction, which introduces a risk of compounding errors and increases reconstruction time by orders of magnitude.
     
     In this article, we present two adaptive coupling methods for multi-peak BCDI that leverage redundant information to mitigate the effects of spurious or incomplete measurements. These methods vastly increase the robustness of CPR, producing high-quality reconstructions despite aliens and resampled data, all while adding a negligible computational cost. By reducing the need for manual data processing and enabling faster reconstructions, adaptive coupling can dramatically accelerate the analysis of multi-peak BCDI data. \Cref{mp:adaptive} describes both techniques in detail, including how they fit into a particular CPR framework. In \cref{mp:results}, we demonstrate these methods by reconstructing the density and atomic displacement field of a Au crystal from five Bragg peaks, one of which contains an alien. Finally, \cref{mp:conclusion} concludes the article with a discussion of the potential implications of such a technique.
     
@@ -463,18 +463,18 @@
     \begin{figure}
         \centering
         \includegraphics[width=0.9\linewidth]{multipeak_figs/diffraction_slices.pdf}
-        \caption[Central slices of measured Bragg peaks]{Central slices of each measured Bragg peak, in the original rocking curve coordinate system (top) and resampled into the crystal coordinate system for phase retrieval (bottom). Images are colored on a log-scale. An additional diffraction pattern was added to the $1\bar11$ peak image to simulate the presence of an alien. Due to the placement of this alien, it does not appear in the central frame of the rocking curve, though some fringes are visible left of the main peak in the resampled image. The alien can be more easily seen in \cref{fig:alien-removal}b.}
-        \label{fig:central-slices}
+        \caption[Central slices of measured Bragg peaks]{Central slices of each measured Bragg peak, in the original rocking curve coordinate system (top) and resampled into the crystal coordinate system for phase retrieval (bottom). Images are colored on a log-scale. An additional diffraction pattern was added to the $1\bar11$ peak image to simulate the presence of an alien. Due to the placement of this alien, it does not appear in the central frame of the rocking curve, though some fringes are visible left of the main peak in the resampled image. The alien can be more easily seen in \cref{fig:mp-alien}b.}
+        \label{fig:mp-slices}
     \end{figure}
     
     \begin{figure}
         \centering
         \includegraphics[width=0.9\linewidth]{multipeak_figs/views.pdf}
-        \caption[Reconstructed Au crystal morphology]{A 60\% density isosurface of a Au crystal as reconstructed using adaptive coupling. The dimensions given in (a) represent the height and width of the crystal at its largest. The cross section used in \cref{fig:rec-table} is shown as a partially transparent plane in (b) and (c). The dark gray plane in all three images represents the substrate on which this crystal sat. The large vertical facet visible in (a) and (b) is a grain boundary with a twinned crystal of similar size and shape.}
-        \label{fig:isosurface}
+        \caption[Reconstructed Au crystal morphology]{A 60\% density isosurface of a Au crystal as reconstructed using adaptive coupling. The dimensions given in (a) represent the height and width of the crystal at its largest. The cross section used in \cref{fig:mp-reconstruction} is shown as a partially transparent plane in (b) and (c). The dark gray plane in all three images represents the substrate on which this crystal sat. The large vertical facet visible in (a) and (b) is a grain boundary with a twinned crystal of similar size and shape.}
+        \label{fig:mp-iso}
     \end{figure}
     
-    The effectiveness of adaptive coupling is demonstrated by reconstructing a Au crystal (see \cref{fig:isosurface}) from its $(\bar200)$, $(\bar1\bar11)$, $(0\bar20)$, $(1\bar11)$, and $(002)$ Bragg peaks. This data was collected at the Advanced Photon Source (APS) beamline 34-ID-C in 2022, prior to the APS-Upgrade. Diffraction patterns were produced with a 9~keV beam and measured at a distance of 1~meter on one 256x256 pixel quadrant of an ASI Quad Timepix detector at 200 points along a rocking curve $(\pm0.5^\circ)$. The images were resampled in the crystal's reference frame immediately prior to reconstruction, but after all other pre-processing. The resampled arrays used for phasing were 240x240x240 voxels. Central slices of both the original and resampled diffraction images appear in \cref{fig:central-slices}, and the morphology of the reconstructed crystal is given in \cref{fig:isosurface}.
+    The effectiveness of adaptive coupling is demonstrated by reconstructing a Au crystal (see \cref{fig:mp-iso}) from its $(\bar200)$, $(\bar1\bar11)$, $(0\bar20)$, $(1\bar11)$, and $(002)$ Bragg peaks. This data was collected at the Advanced Photon Source (APS) beamline 34-ID-C in 2022, prior to the APS-Upgrade. Diffraction patterns were produced with a 9~keV beam and measured at a distance of 1~meter on one 256x256 pixel quadrant of an ASI Quad Timepix detector at 200 points along a rocking curve $(\pm0.5^\circ)$. The images were resampled in the crystal's reference frame immediately prior to reconstruction, but after all other pre-processing. The resampled arrays used for phasing were 240x240x240 voxels. Central slices of both the original and resampled diffraction images appear in \cref{fig:mp-slices}, and the morphology of the reconstructed crystal is given in \cref{fig:mp-iso}.
     
     Before resampling, a second diffraction pattern was superimposed onto the $(1\bar11)$ peak. This artificial alien, originally measured from a separate Au crystal, was scaled to have a peak intensity 10\% that of the primary diffraction pattern, with Poisson noise regenerated to match the dynamic range. The alien was intentionally placed along one of the primary's diffraction bars, such that erasing the alien would also erase some of the intended measurement.
     
@@ -486,37 +486,37 @@
         \centering
         \includegraphics[width=0.9\linewidth]{multipeak_figs/interquartile_weights_alien_adaptive.pdf}
         \caption[Adaptive coupling weights plotted over 1000 iterations]{Adaptive coupling weights assigned to each peak over the course of 25 reconstructions. Solid lines indicate median values, while lighter filled regions show the 25th through 75th percentile range. While early weights differ greatly from one reconstruction to the next, the values converge strongly by the end. As expected, the $(1\bar11)$ peak (which contained the alien) was given the least weight..}
-        \label{fig:weights}
+        \label{fig:mp-weights}
     \end{figure}
     
-    In the adaptive reconstructions, peak weights were initialized at unity and updated every 100 iterations, as shown in \cref{fig:weights}. Despite significant variability in the first few updates, the final weight assigned to each peak was highly consistent across the 25 reconstructions. As expected, the lowest weight was assigned to the alien-containing $(1\bar11)$ peak. The $(\bar1\bar11)$ peak was also given a relatively low weight, which could be due to its reduced measurement volume compared to the others. The minimum weight required to allow shrinkwrap while phasing was initially set to $w_0=0.5$ and increased by 0.1 every 200 iterations to a final value of $w_0=0.9$. The threshold for alien detection and removal was fixed at $X_0=5$. 
+    In the adaptive reconstructions, peak weights were initialized at unity and updated every 100 iterations, as shown in \cref{fig:mp-weights}. Despite significant variability in the first few updates, the final weight assigned to each peak was highly consistent across the 25 reconstructions. As expected, the lowest weight was assigned to the alien-containing $(1\bar11)$ peak. The $(\bar1\bar11)$ peak was also given a relatively low weight, which could be due to its reduced measurement volume compared to the others. The minimum weight required to allow shrinkwrap while phasing was initially set to $w_0=0.5$ and increased by 0.1 every 200 iterations to a final value of $w_0=0.9$. The threshold for alien detection and removal was fixed at $X_0=5$. 
     
     \begin{figure}
         \centering
         \includegraphics[width=0.9\linewidth]{multipeak_figs/alien_removal_wide.pdf}
         \caption[Alien removal comparison: diffraction patterns]{A 2D slice of the Au crystal's $1\bar11$ Bragg peak amplitude profile resampled in the crystal reference frame and colored on a log-scale, (a) as measured without an alien, (b) with an artificially added alien, (c) with the alien removed by manual editing, and (d) with the alien removed by adaptive coupling. The irregular shape of the alien does not fit cleanly into the (originally) rectangular region cut out of (c), which erases some desired signal and leaves some alien signal. By contrast, adaptive coupling is able to mask a more tightly fitted region around the alien, and replaces the erased intensity with projected values. The 3D image arrays were sliced through the center of the alien rather than the main peak.}
-        \label{fig:alien-removal}
+        \label{fig:mp-alien}
     \end{figure}
     
     \begin{figure}
         \centering
         \includegraphics[width=0.9\linewidth]{multipeak_figs/rec_2_annotated.pdf}
-        \caption[Alien removal comparison: Reconstructed density/lattice displacement]{Table of cross-sectional images showing the crystal density and displacement as reconstructed from five Bragg peaks using (a) static coupling with no alien present, (b) static coupling with an alien manually removed from one peak, and (c) adaptive coupling with an alien present in one peak. Each displacement component is labeled along with an arrow indicating the positive direction, and the size of the cross-section is overlaid on the density of (a). Both (a) and (b) both show strong oscillations normal to crystal facets---a common Fourier artifact, which is significantly less pronounced in (c). To see where the cross-section is located in the 3D object, see \cref{fig:isosurface}.}
-        \label{fig:rec-table}
+        \caption[Alien removal comparison: Reconstructed density/lattice displacement]{Table of cross-sectional images showing the crystal density and displacement as reconstructed from five Bragg peaks using (a) static coupling with no alien present, (b) static coupling with an alien manually removed from one peak, and (c) adaptive coupling with an alien present in one peak. Each displacement component is labeled along with an arrow indicating the positive direction, and the size of the cross-section is overlaid on the density of (a). Both (a) and (b) both show strong oscillations normal to crystal facets---a common Fourier artifact, which is significantly less pronounced in (c). To see where the cross-section is located in the 3D object, see \cref{fig:mp-iso}.}
+        \label{fig:mp-reconstruction}
     \end{figure}
     
-    \Cref{fig:alien-removal} illustrates how adaptive coupling not only removes the alien, but also fills in the space it had occupied. By contrast, manual data editing introduces a large region of zero intensity which, while probably better than the alien, still constrains the reconstruction with information known to be false. Additionally, \cref{fig:rec-table} shows that static coupling also produces oscillations that radiate inward from each facet (Gibbs phenomena) in the reconstructed density and displacement fields. These artifacts are much less pronounced in reconstructions using adaptive coupling.
+    \Cref{fig:mp-alien} illustrates how adaptive coupling not only removes the alien, but also fills in the space it had occupied. By contrast, manual data editing introduces a large region of zero intensity which, while probably better than the alien, still constrains the reconstruction with information known to be false. Additionally, \cref{fig:mp-reconstruction} shows that static coupling also produces oscillations that radiate inward from each facet (Gibbs phenomena) in the reconstructed density and displacement fields. These artifacts are much less pronounced in reconstructions using adaptive coupling.
     
-    The 25 reconstructions from each group were used to calculate a phase retrieval transfer function (PRTF), which describes the consistency of retrieved phases as a function of spatial frequency \cite{chapman_high-resolution_2006}. The resolution of repeated, independent reconstructions can be estimated by finding the frequency and corresponding half-period at which the PRTF falls below $0.5$. The curve shown in \cref{fig:prtf} is an average of PRTFs calculated for all but the alien-containing $(1\bar11)$ peak. It shows that adaptive coupling (green line) in the presence of an alien was not only more consistent than static coupling with manual alien removal (orange line)---it was also more consistent than static coupling with no alien at all (blue line).
+    The 25 reconstructions from each group were used to calculate a phase retrieval transfer function (PRTF), which describes the consistency of retrieved phases as a function of spatial frequency \cite{chapman_high-resolution_2006}. The resolution of repeated, independent reconstructions can be estimated by finding the frequency and corresponding half-period at which the PRTF falls below $0.5$. The curve shown in \cref{fig:mp-prtf} is an average of PRTFs calculated for all but the alien-containing $(1\bar11)$ peak. It shows that adaptive coupling (green line) in the presence of an alien was not only more consistent than static coupling with manual alien removal (orange line)---it was also more consistent than static coupling with no alien at all (blue line).
     
     \begin{figure}
         \centering
         \includegraphics[width=0.9\linewidth]{multipeak_figs/PRTF_pointfive.pdf}
         \caption[Alien removal comparison: transfer function]{Phase retrieval transfer function calculated for each of the three cases examined, showing the consistency of retrieved phases as a function of spatial frequency. A horizontal black line indicates a resolution threshold of $0.5$, with vertical lines indicating its intersection with each function. An additional dashed vertical line has been added to indicate the edge length of voxels in the reconstructed images. Based on this metric, adaptive coupling with an alien produced more consistent reconstructions even than static coupling without an alien.}
-        \label{fig:prtf}
+        \label{fig:mp-prtf}
     \end{figure}
     
-    We may gain a second estimate of resolution by examining the sharpness of reconstructed surfaces, similar to the ``knife-edge test" commonly done in 2D imaging with binary resolution test patterns. In the present case, the density of the actual Au crystal is effectively binary---uniform within and dropping sharply to zero at the surface. The sharpness of the reconstructed density is therefore an accuracy metric (albeit an incomplete one), unlike the PRTF which only describes consistency. The knife-edge resolution was calculated by taking the median distance between each point in the 25\% (outer) density isosurface and the nearest point in the 75\% (inner) density isosurface. The median knife-edge widths are given in \cref{tab:knife-edge}, along with the narrowest and widest (i.e. sharpest and blurriest) values in each group.
+    We may gain a second estimate of resolution by examining the sharpness of reconstructed surfaces, similar to the ``knife-edge test" commonly done in 2D imaging with binary resolution test patterns. In the present case, the density of the actual Au crystal is effectively binary---uniform within and dropping sharply to zero at the surface. The sharpness of the reconstructed density is therefore an accuracy metric (albeit an incomplete one), unlike the PRTF which only describes consistency. The knife-edge resolution was calculated by taking the median distance between each point in the 25\% (outer) density isosurface and the nearest point in the 75\% (inner) density isosurface. The median knife-edge widths are given in \cref{tab:mp-resolution}, along with the narrowest and widest (i.e. sharpest and blurriest) values in each group.
     
     \begin{table}
         \centering
@@ -530,7 +530,7 @@
             \bottomrule
         \end{tabular}
         \caption[Comparison of alien removal methods: knife-edge resolution]{Half-pitch resolution for the sharpest, median, and blurriest density reconstructions in each set, estimated by the median distance between the 25\% and 75\% density isosurfaces. Because the transition from diffracting crystal to non-diffracting air is abrupt, this metric partially indicates the accuracy of a reconstruction. Based on these tests, adaptive coupling produces sharper reconstructions than manual alien removal.}
-        \label{tab:knife-edge}
+        \label{tab:mp-resolution}
     \end{table}
     
     \section{Conclusion} \label{mp:conclusion}
@@ -997,17 +997,43 @@ The software I developed to collect and analyze ptychographic data is called Pty
 
 % Claim 1: Crystal motion under radiation ruins multipeak BCDI.
 % Warrant: All peaks rotate together, saved positions become useless
-Because light carries momentum, reflection imparts a force on the reflecting object. While this force is negligible in nearly all humanly-accessible situations, it can have a significant effect on objects with very little mass reflecting a large amount of light. This principle underlies the frustrating habit of fourth-generation synchrotrons to rotate nanocrystals out of the Bragg condition.
+Because light carries momentum, reflection imparts a force on the reflecting object. While this force is negligible in nearly all humanly-accessible situations, it can have a significant effect on objects with very little mass reflecting a large amount of high-energy light, such as in a BCDI scan. If the beam intensity is not distributed symmetrically across the crystal, the momentum transfer produces a net torque which can turn the crystal out of the Bragg condition \cite{liang_radiation-driven_2018}.
+
+For a single peak, this motion can be tracked and accounted for \cite{bjorling_three-dimensional_2020}. In multipeak BCDI, however, it is a more serious problem for two reasons. First, a beam-induced rotation during one rocking curve obsolesces the saved positions of every subsequent peak. The tracked rotation must be applied to the other peaks with very little margin for error. Furthermore, peaks that were originally near the edges of accessibility may be pushed out of the diffractometer's range. For a method that relies on long, automated scans, this adds an extra realignment loop with no guarantee of success.
+
+The second reason beam-induced rotation is particularly problematic for multipeak BCDI is that it undermines the assumption that all measured Bragg peaks come from an identical sample. Physically induced de-adhesion followed by dragging across a substrate can easily introduce new strain. Virtually every step of the algorithm presented in \cref{ch:multipeak}, as well as in every other extant multipeak algorithm, assumes a static sample \cite{newton_concurrent_2020, gao_bragg_2021, wilkin_experimental_2021, maddali_concurrent_2023, meziere_atomic_2024}. A coupled reconstruction of conflicting datasets provides little scientific utility.
+
+For these reasons, the production of nanocrystal samples with improved stability has long been a key intermediate goal of my research group. This has been supported by many undergraduates, including, but not limited to Landon Schnebly, Nash Karrington, Josh Miller, Emett Peterson, and Spencer Kirby. Together, we have examined Pt-filled trenches in Si, dewetted Au on various substrates, and Ni embedded in sapphire (more about that later).
 
 % Claim 2: Au/STO samples were sufficiently stable to produce the data used in ch 2.
 % Warrant: Ch 2 exists. Parallel TEM images show STO strain that seems to emanate from the Au, not present in other substrates - evidence that the two materials are somehow coupled. The Au often has dimples on its lower surface, possibly places where the interface ``wrinkles'' due to lattice mismatch.
+One of our most successful candidates was dewetted Au on a Nb-doped $\mathrm{SrTiO_3}$ substrate, hereafter referred to as Au/STO. The dopant was added to improve conductivity, allowing the sample to be more easily examined with a scanning electron microscope (SEM) before being brought to a beamline. The construction of these samples is as follows:
+\begin{enumerate}
+    \item A photolithography mask is applied to the STO substrate to allow for the production of isolated patches.
+    \item A 30~nm layer of Au is thermally deposited in vacuum.
+    \item The photolithography mask is removed.
+    \item The sample is heated to $900^\circ~C$ (1173~K) and annealed in atmosphere for a period of 24 hours.
+    \item The sample is cooled to room temperature over another 6-10 hours.
+\end{enumerate}
+Each patch in the finished sample contains tens to hundreds of randomly distributed nanoparticles. Most of these are between 100~nm and 1~$\mathrm{\mu m}$ across, less than 500~nm tall, with typical nearest-neighbors roughly 1~$\mathrm{\mu m}$ apart.
+
+Before performing the multipeak BCDI described in \cref{mp:results}, the sample was scanned using a polychromatic beam to determine the orientations of surface crystals \cite{zhang_mapping_2023}. This ``pink'' beam is orders of magnitude brighter than the monochromatic beam, and imparts enough radiation pressure to destabilize dewetted Au nanocrystals on Si and $\mathrm{Al_2O_3}$ substrates. By contrast, the Au/STO was sufficiently stable to produce the diffraction data used in \cref{ch:multipeak}.
 
 \begin{figure}
     \centering
-    \includegraphics[width=0.7\textwidth]{austo_figs/austo_strain.png}
-    \caption[Au/STO interface with a wrinkled TEM lamella]{TEM (bright field) image of a Au nanocrystal on a STO substrate. Lines in the STO likely indicate wrinkles in the TEM lamella. That the lines are focused just below the crystal indicates a strong adhesion between two surfaces with different elasticities.}
-    \label{fig:austo-strain}
+    \includegraphics[width=0.8\textwidth]{austo_figs/austo_isosurface.png}
+    \caption[BCDI reconstruction of dimples in Au nanocrystal at STO interface]{A reconstructed Au nanocrystal (50\% density isosurface). This crystal is a coherent twin with the one shown in \cref{fig:mp-iso,fig:mp-reconstruction}. (a) Side view of the twin boundary face with scale markers. The size indicated here is slightly larger than \cref{fig:mp-iso}a due to the lower density contour. (b) the same crystal rolled $90^\circ$ backward to show the underside with two dimples.}
+    \label{fig:austo-isosurface}
 \end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.9\textwidth]{austo_figs/result_strain.png}
+    \caption[Strain in dimpled Au nanocrystal at interface with STO substrate]{Cross-section of strain tensor components reconstructed from a Au nanocrystal. The two indentations along the underside appear to be sources of strain within the rest of the crystal. In particular, the $\sigma_zz$ component shows stretching at each dimple, with very slight compression between them. \cref{fig:austo-isosurface} shows the reconstructed surface of the same crystal.}
+    \label{fig:austo-heartb}
+\end{figure}
+
+While it is difficult to say exactly why Au/STO was more stable than similar samples, there are a few observations worth noting. Many of the Au crystals have small dimples at the substrate interface, which are fairly regular in diameter (50--100~nm) and depth (10--20~nm). \Cref{fig:austo-isosurface} shows an example of a reconstructed crystal with two dimples on its otherwise flat underside. This crystal is the other half of the twin crystal reconstructed in \cref{ch:multipeak}, almost identical in shape. The bulk and shear strain components are shown on a cross-section across both dimples in \cref{fig:austo-heartb}.
 
 \begin{figure}
     \centering
@@ -1016,19 +1042,15 @@ Because light carries momentum, reflection imparts a force on the reflecting obj
     \label{fig:austo-dimple}
 \end{figure}
 
-\begin{figure}
-    \centering
-    \includegraphics[width=0.7\textwidth]{austo_figs/result_crop.png}
-    \caption[BCDI reconstruction of dimples in Au nanocrystal at STO interface]{Multipeak BCDI reconstruction of a Au nanocrystal. This is the same crystal as \cref{fig:austo-heartb}.}
-    \label{fig:austo-isosurface}
-\end{figure}
+When preparing lamellas of the Au/STO for transmission electron microscopy (TEM), several crystals were fortuitously cross-sectioned along a dimple. Images such as \cref{fig:austo-dimple} indicate no extra material filling the void between crystal and substrate. This suggests that the dimples are not simply the crystals forming over a contaminant, but rather an artifact of the interface itself. Further evidence of a strong adhesion between the two materials is presented in \cref{fig:austo-strain}, where their interface is associated with deep wrinkle-like structures in the STO.
 
 \begin{figure}
     \centering
-    \includegraphics[width=0.9\textwidth]{austo_figs/result_strain.png}
-    \caption[Strain in dimpled Au nanocrystal at interface with STO substrate]{Cross-section of strain tensor components reconstructed from a dimpled Au nanocrystal. The dimples appear to be sources of strain within the rest of the crystal. In particular, the $\sigma_zz$ component shows stretching at each dimple, with very slight compression between them, supporting the epitaxial adhesion hypothesis.}
-    \label{fig:austo-heartb}
+    \includegraphics[width=0.7\textwidth]{austo_figs/austo_strain.png}
+    \caption[STO structures emanating from interface with dewetted Au]{TEM (bright field) image of a Au nanocrystal on a STO substrate, with lines descending from the Au into the STO, and coming together about 200~nm below the surface. These lines could be related to a difference in elasticity between a two bonded materials under a slight deformation of the lamella.}
+    \label{fig:austo-strain}
 \end{figure}
+
 
 \section{High-energy Bragg coherent diffraction imaging} \label{other:hebcdi}
 % Section purpose: Stress test for alien removal, dry run prep for multimodal XRD
@@ -1050,12 +1072,12 @@ Because light carries momentum, reflection imparts a force on the reflecting obj
     \caption[Composite image of densely populated polycrystalline diffraction]{Densely populated diffraction data from polycrystalline anomalous-grain-growth $\mathrm{SrTiO_3}$, measured at APS 20-ID-E. The composite image is a sum of 200 measurements taken while rotating the sample through $\Delta\theta=0.2^\circ$. At 14.7~m, the detector subtends approximately $0.05^\circ\times0.33^\circ$, with its long axis aligned to the $(110)$ diffraction ring. Despite sampling such a small region of reciprocal space, this measurement contained more than 20 Bragg peaks, two of which partially overlapped with the intended measurement (circled).}
     \label{fig:agg-dense}
 \end{figure}
-\begin{itemize}
-    \item spot 17399: 2 aliens + edges
-    \item spot 24817: 1 alien (manually removed because it was brighter than the real one) + edges
-    \item spot 39693: 1 alien (faint)
-    \item spot 7097: 2 aliens
-\end{itemize}
+
+% spot 17399: 2 aliens + edges
+% spot 24817: 1 alien (manually removed because it was brighter than the real one) + edges
+% spot 39693: 1 alien (faint)
+% spot 7097: 2 aliens
+
 \begin{figure}
     \centering
     \includegraphics[width=0.8\textwidth]{diagrams/placeholder.png}
@@ -1068,7 +1090,7 @@ Because light carries momentum, reflection imparts a force on the reflecting obj
 
 \chapter{The future of x-ray strain microscopy} \label{ch:future}
 \section{Combined Laue/Bragg diffraction for multi-scale, multi-material strain microscopy} \label{ftr:laue}
-Section purpose: An experiment that hasn't been done yet but couldn't have even been proposed without the earlier three chapters of this thesis. 
+\todo{Section purpose: An experiment that hasn't been done yet but couldn't have even been proposed without the earlier three chapters of this thesis.}
 
 \subsection{Laue microdiffraction} \label{laue:laue}
 
