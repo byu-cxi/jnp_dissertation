@@ -1060,23 +1060,30 @@ When preparing lamellas of the Au/STO for transmission electron microscopy (TEM)
 % Sample size is too small to definitively put a bound on the alien removal--all I can say is that it passed the stress test.
 
 % Claim 1: 20ID is uniquely able to oversample the tiny fringes in high-energy, large grain diffraction patterns.
-% Warrant: The experiment hutch features a roughly 5x5 meter detector plane 11 meters away from the sample ($2\theta$ up to 13 degrees)
+% Warrant: The experiment hutch features a roughly 5x6 meter detector plane 14.7 meters away from the sample ($2\theta$ up to 13 degrees)
+With an illumination energy upward of 40~keV (compared to the typical 7--15~keV for most BCDI), high-energy BCDI (HE-BCDI) offers several advantages. First, by increasing the available range of $\Delta\mathbf{k}$, it gives access to more and higher-order Bragg peaks (see \cref{eq:braggk}). Second, because photons at higher energies interact less with matter, it can probe deeply buried polycrystalline grains. Third, it crosses over into the same energy ranges used for high-energy diffraction microscopy (HEDM), which provides low-resolution crystallographic information about large polycrystalline samples. This suggests an entirely new type of experiment, with HE-BCDI and HEDM working in tandem for multimodal imaging \cite{maddali_high-energy_2020}. Granted, there are caveats.
+
+For example, the same reciprocal geometry that gives access to higher-order peaks allots less of the Ewald sphere to each one. The required detector distance for oversampling is directly proportional to the beam energy.\footnote{Or rather, required detector distance is inversely proportional to the angular size of the diffraction pattern, which is itself inversely proportional to the beam energy.} In other words, at 5$\times$ the beam energy, BCDI requires roughly 25$\times$ the floor space---a demand that very few beamlines can meet. Reduced photon interaction is a similarly double-edged sword; it improves penetration depth at the cost of usable signal. Finally, while the energy range may be the same as HEDM, HE-BCDI also requires a coherent source. Per \cref{eq:cohlong,eq:cohtrans}, achieving a given coherence volume at higher energies means a proportionally narrower bandwidth and divergence angle, and so HE-BCDI requires an unusually high-resolution monochromator and long source-to-sample distance.
+
+The High-Energy X-ray Microscope (HEXM) beamline at APS 20-ID-E was specifically designed around these constraints. Thus, in collaboration with Stephan Hruszkewycz, Mauricio Angelone, Jun-Sang Park, and many others, I participated in the first successful demonstration of multipeak HE-BCDI (publication in development) alongside far-field HEDM. In addition to its inherent scientific merit as a first-of-its-kind demonstration, the experiment was able to provide (1) an validation of my alien removal algorithm (\cref{ch:multipeak}) against real contaminated data and (2) an opportunity to observe a multimodal experiment in situ.
 
 % Claim 2: I validated my alien removal algorithm against real contaminated data
 % Warrant: Tons of aliens in the datasets, and the peaks still reconstruct. Show a figure of a reconstruction (still in progress, should be ready in a few days)
 % Weaker claim: If the figure never gets made, I can still show images of the pre-analysis diffraction data and compare them to the cleaned images. It's not reconstructing the crystal, but it's better than nothing.
-
-\begin{figure}
-    \centering
-    \includegraphics[width=0.99\textwidth]{hebcdi_figs/17399_sum_annotated.png}
-    \caption[Composite image of densely populated polycrystalline diffraction]{Densely populated diffraction data from polycrystalline anomalous-grain-growth $\mathrm{SrTiO_3}$, measured at APS 20-ID-E. The composite image is a sum of 200 measurements taken while rotating the sample through $\Delta\theta=0.2^\circ$. At 14.7~m, the detector subtends approximately $0.05^\circ\times0.33^\circ$, with its long axis aligned to the $(110)$ diffraction ring. Despite sampling such a small region of reciprocal space, this measurement contained more than 20 Bragg peaks, two of which partially overlapped with the intended measurement (circled).}
-    \label{fig:agg-dense}
-\end{figure}
-
 % spot 17399: 2 aliens + edges
 % spot 24817: 1 alien (manually removed because it was brighter than the real one) + edges
 % spot 39693: 1 alien (faint)
 % spot 7097: 2 aliens
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.99\textwidth]{hebcdi_figs/17399_sum_annotated.png}
+    \caption[Composite image of densely populated polycrystalline diffraction]{Densely populated diffraction data from polycrystalline anomalous-grain-growth $\mathrm{SrTiO_3}$, measured at APS 20-ID-E. The composite image is a sum of 200 measurements taken while rotating the sample through $\Delta\theta=0.2^\circ$. At 14.7~m, the entire detector covers less than 1\% of the $(110)$ diffraction ring and subtends approximately $0.05^\circ\times0.33^\circ$ relative to the sample. Despite such a small sampling region, this measurement contained more than 20 Bragg peaks, two of which partially overlapped with the intended measurement (circled).}
+    \label{fig:agg-dense}
+\end{figure}
+
+The sample used for the demonstration was polycrystalline $\mathrm{SrTiO_3}$. Due to its size and grain density, it was nearly impossible to find a single Bragg peak with no aliens, let alone a multipeak set. The composite image presented in \cref{fig:agg-dense} shows at least 20 Bragg peaks captured in a $0.2^\circ$ rocking curve. As such, the experiment presented a valuable stress test for adaptive alien removal. In one dataset, all four peaks contained at least one significant alien. In one measurement, the alien was brighter than the intended peak, which proved too much for the adaptive algorithm to compensate for. However, with that alien manually removed, the data produced a successful multipeak reconstruction.
+
 
 \begin{figure}
     \centering
