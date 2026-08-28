@@ -78,7 +78,7 @@
     
     However, even these tools can not overcome constraints imposed by the wavelike physics of light. The maximum resolution of a lens-based imaging system is determined by the angle subtended by the objective lens relative to the object of interest---a tighter focus can resolve smaller objects. In addition, the minimum feature size that can theoretically be resolved in any imaging system is proportional to the illuminating wavelength. Unfortunately, these two constraints work against each other. Light at very short (e.g. x-ray) wavelengths generally interacts very little with matter, which makes tight-focusing lenses nearly impossible to manufacture. In only a few lifetimes, the limiting factor in micro-observation has shifted from biological to technological, and finally to physical. 
     
-    While traditional imaging may be forced to compromise between the wavelength and diffraction limits, some methods are able to optimize for both simultaneously. This thesis describes recent advances in several such techniques, allowing three-dimensional imaging of crystal lattice distortions within individual nanoparticles. \Cref{ch:intro} introduces key concepts that underlie much of the work described in later chapters. \Cref{ch:multipeak,ch:cohere,ch:245} inclusive are reproductions of journal articles that describe my primary scientific accomplishments as a Ph.D. candidate. \Cref{ch:other} describes significant contributions to and from projects for which I was not a principal investigator. \Cref{ch:future} concludes the main body of this thesis with lines of future inquiry, including a promising experiment planned for the months after my departure. This document also includes several appendices which may prove useful for the students who will carry this project forward after me.
+    While traditional imaging may be forced to compromise between the wavelength and diffraction limits, some methods are able to optimize for both simultaneously. This thesis describes recent advances in several such techniques, allowing three-dimensional imaging of crystal lattice distortions within individual nanoparticles. \Cref{ch:intro} introduces the key concepts underlying the work described in later chapters. \Cref{ch:multipeak,ch:cohere,ch:245} inclusive are reproductions of journal articles that describe my primary scientific accomplishments as a Ph.D. candidate. \Cref{ch:other} describes significant contributions to and from projects for which I was not a principal investigator. \Cref{ch:laue} concludes the main body of this thesis by describing a promising experiment planned for the months after my departure. % This document also includes several appendices which may prove useful for the students who will carry this project forward after me.
     
 \section{Materials}\label{intro:materials}
     Human history is often categorized by our mastery of certain materials: the stone age, copper age, bronze age, and iron age. The tools made from each of these materials had a lasting and qualitative impact on the societies of their respective periods. For the same reason some have referred to the late 20th and early 21st century as ``the silicon age.'' \cite{chabal_fundamental_2001} Much of this history has hinged on a macroscopic understanding of properties such as malleability, oxidation, and conductivity. We now know that these and many other materials properties are the accumulated effects of an incredibly large number of incredibly small interactions. Modern materials science is an inherently multiscale field of study.
@@ -127,28 +127,24 @@
         \label{fig:scattering}
         \centering
         \includegraphics[width=0.8\textwidth]{diagrams/scattering.pdf}
-        \caption[Direct and reciprocal scattering geometry]{Diagram showing the Bragg condition geometry. (a) In direct space, incident photons are initially in phase. Those that reflect from deeper in the crystal must travel a longer path which depends on the incident angle $\theta$ and interplanar distance $d$. At the Bragg condition, the extra path gained per extra plane is an integer multiple of the wavelength $\lambda$, resulting in constructive interference. (b) In reciprocal space, the incident and scattered wavevectors ($\mathbf{k}_i$ and $\mathbf{k}_s$, respectively) both originate from the origin. In this space, the Bragg condition may be interpreted as a coincidence of their difference $\Delta\mathbf{k}$ with a reciprocal lattice point of the crystal.}
+        \caption[Direct and reciprocal scattering geometry]{Diagram showing the Bragg condition geometry. (a) In direct space, incident photons are initially in phase. Those that reflect from deeper in the crystal must travel a longer path which depends on the incident angle $\theta$ and interplanar distance $d$. At the Bragg condition, the extra path gained per extra plane is an integer multiple of the wavelength $\lambda$, resulting in constructive interference. (b) In reciprocal space, the incident and scattered wavevectors ($\mathbf{k}_i$ and $\mathbf{k}_s$, respectively) both originate from the origin, and their difference $\Delta\mathbf{k}$ always falls on the Ewald sphere. The Bragg condition may therefore be interpreted as any configuration in which the Ewald sphere passes through a reciprocal lattice point.}
         \phantomsubcaption{\label{fig:scat_dir}}
         \phantomsubcaption{\label{fig:scat_rcp}}
     \end{figure}
     
-    Consider the same scenario in reciprocal space (\cref{fig:scat_rcp}), letting $\mathbf{k}_i$ be the incident wavevector and $\mathbf{k}_s$ be the scattered wavevector, and assuming kinematic elastic scattering, such that
-    \begin{equation}\label{eq:2pilambda}
-        k_i = k_s = \frac{2\pi}{\lambda}.
-    \end{equation}
-    Then the locus of all possible scattering vectors
+    Consider the same scenario in reciprocal space (\cref{fig:scat_rcp}), letting $\mathbf{k}_i$ be the incident wavevector and $\mathbf{k}_s$ be the scattered wavevector. Just as the atoms in direct space indicate the strongest scattering \textit{locations}, points on the reciprocal lattice represent the strongest scattering \textit{vectors},
     \begin{equation}\label{eq:deltak}
-        \Delta\mathbf{k} = \mathbf{k}_s - \mathbf{k}_i,
+        \Delta\mathbf{k} = \mathbf{k}_s - \mathbf{k}_i.
     \end{equation}
-    is a spherical shell of radius $k_s$ centered on $-\mathbf{k}_i$, known as the Ewald sphere. Using \cref{eq:2pilambda}, recognizing that $\mathbf{k}_i$, $\mathbf{k}_s$, and $\Delta\mathbf{k}$ create an isosceles triangle such that $\sin\theta=\Delta k/2$, we can rewrite \cref{eq:bragg} as
+    If we assume elastic scattering (i.e., $|\mathbf{k}_s| = |\mathbf{k}_i|$), then the locus of all possible scattering vectors is a spherical shell of radius $|\mathbf{k}_s|$ centered on $-\mathbf{k}_i$. This locus is known as the Ewald sphere. Recognizing that $\mathbf{k}_i$, $\mathbf{k}_s$, and $\Delta\mathbf{k}$ create an isosceles triangle such that $\sin\theta=\Delta k/2$, we can rewrite \cref{eq:bragg} as
     \begin{equation}
         \Delta\mathbf{k} = n\frac{2\pi}{d}\hat{\mathbf{d}},
     \end{equation}
-    where $\hat{\mathbf{d}}$ is the direction of $d$, i.e. perpendicular to the planes. Finally, because reflecting planes may be drawn diagonally using linear combinations of the principal basis vectors, we may generalize this to
+    where $\hat{\mathbf{d}}$ is the direction of $d$, i.e. perpendicular to the reflecting planes. Finally, because these planes are defined using linear combinations of the principal basis vectors, we may generalize this to
     \begin{equation}\label{eq:braggk}
         \Delta\mathbf{k} = h\mathbf{b}_1 + k\mathbf{b}_2 + l\mathbf{b}_3,
     \end{equation}
-    where the integers $h$, $k$, and $l$ are known as the Miller indices.
+    where $h$, $k$, and $l$ are integers known as Miller indices. In other words, the Bragg condition is met when the Ewald sphere passes through a reciprocal lattice point.
 
 \section{Coherent Diffraction Imaging}\label{intro:cdi}
     Because light propagation is unitary (invariant under time reversal) the same equations that govern propagation forward in time can also be used to reconstruct an earlier light field from a later one. Thus, we may obtain the image of an object (i.e. the light field immediately after interaction) by backpropagating its diffraction pattern (i.e. the light field some distance downstream):
@@ -1017,7 +1013,7 @@ One of our most successful candidates was dewetted Au on a Nb-doped $\mathrm{SrT
 \end{enumerate}
 Each patch in the finished sample contains tens to hundreds of randomly distributed nanoparticles. Most of these are between 100~nm and 1~$\mathrm{\mu m}$ across, less than 500~nm tall, with typical nearest-neighbors roughly 1~$\mathrm{\mu m}$ apart.
 
-Before performing the multipeak BCDI described in \cref{mp:results}, the sample was scanned using a polychromatic beam to determine the orientations of surface crystals \cite{zhang_mapping_2023}. This ``pink'' beam is orders of magnitude brighter than the monochromatic beam, and imparts enough radiation pressure to destabilize dewetted Au nanocrystals on Si and $\mathrm{Al_2O_3}$ substrates. By contrast, the Au/STO was sufficiently stable to produce the diffraction data used in \cref{ch:multipeak}.
+Before performing the multipeak BCDI described in \cref{mp:results}, the sample was scanned using a polychromatic beam to determine the orientations of surface crystals \cite{zhang_mapping_2023}. This beam contains 2--3 orders of magnitude more photons than the monochromatic beam, and imparts enough radiation pressure to destabilize dewetted Au nanocrystals on Si and $\mathrm{Al_2O_3}$ substrates. By contrast, the Au/STO was sufficiently stable to produce the diffraction data used in \cref{ch:multipeak}, though we note that small grains ($<300~nm$) were still moved by the polychromatic beam.
 
 \begin{figure}
     \centering
@@ -1065,7 +1061,7 @@ With an illumination energy upward of 40~keV (compared to the typical 7--15~keV 
 
 For example, the same reciprocal geometry that gives access to higher-order peaks allots less of the Ewald sphere to each one. The required detector distance for oversampling is directly proportional to the beam energy.\footnote{Or rather, required detector distance is inversely proportional to the angular size of the diffraction pattern, which is itself inversely proportional to the beam energy.} In other words, at 5$\times$ the beam energy, BCDI requires roughly 25$\times$ the floor space---a demand that very few beamlines can meet. Reduced photon interaction is a similarly double-edged sword; it improves penetration depth at the cost of usable signal. Finally, while the energy range may be the same as HEDM, HE-BCDI also requires a coherent source. Per \cref{eq:cohlong,eq:cohtrans}, achieving a given coherence volume at higher energies means a proportionally narrower bandwidth and divergence angle, and so HE-BCDI requires an unusually high-resolution monochromator and long source-to-sample distance.
 
-The High-Energy X-ray Microscope (HEXM) beamline at APS 20-ID-E was specifically designed around these constraints. Thus, in collaboration with Stephan Hruszkewycz, Mauricio Angelone, Jun-Sang Park, and many others, I participated in the first successful demonstration of multipeak HE-BCDI (publication in development) alongside far-field HEDM. In addition to its inherent scientific merit as a first-of-its-kind demonstration, the experiment was able to provide (1) an validation of my alien removal algorithm (\cref{ch:multipeak}) against real contaminated data and (2) an opportunity to observe a multimodal experiment in situ.
+The High-Energy X-ray Microscope (HEXM) beamline at APS 20-ID-E was specifically designed around these constraints. Thus, in collaboration with Stephan Hruszkewycz, Mauricio Angelone, Jun-Sang Park, and many others, I participated in the first successful demonstration of multipeak HE-BCDI (publication in development) alongside far-field HEDM. In addition to its inherent scientific merit as a first-of-its-kind demonstration, the experiment provided validation of my alien removal algorithm (\cref{ch:multipeak}) against real contaminated data.
 
 % Claim 2: I validated my alien removal algorithm against real contaminated data
 % Warrant: Tons of aliens in the datasets, and the peaks still reconstruct. Show a figure of a reconstruction (still in progress, should be ready in a few days)
@@ -1082,8 +1078,7 @@ The High-Energy X-ray Microscope (HEXM) beamline at APS 20-ID-E was specifically
     \label{fig:agg-dense}
 \end{figure}
 
-The sample used for the demonstration was polycrystalline $\mathrm{SrTiO_3}$. Due to its size and grain density, it was nearly impossible to find a single Bragg peak with no aliens, let alone a multipeak set. The composite image presented in \cref{fig:agg-dense} shows at least 20 Bragg peaks captured in a $0.2^\circ$ rocking curve. As such, the experiment presented a valuable stress test for adaptive alien removal. In one dataset, all four peaks contained at least one significant alien. In one measurement, the alien was brighter than the intended peak, which proved too much for the adaptive algorithm to compensate for. However, with that alien manually removed, the data produced a successful multipeak reconstruction.
-
+The sample used for the demonstration was polycrystalline $\mathrm{SrTiO_3}$. Due to its size and grain density, it was nearly impossible to find a single Bragg peak with no aliens, let alone a multipeak set. The composite image presented in \cref{fig:agg-dense} shows at least 20 Bragg peaks captured in a $0.2^\circ$ rocking curve. As such, the experiment presented a valuable stress test for adaptive alien removal. In one dataset, all four peaks contained at least one significant alien. In one measurement, the alien was brighter than the intended peak, which proved too much for the adaptive algorithm to compensate for. However, with that alien manually removed, the data produced a successful multipeak reconstruction\todo{shown in \cref{fig:agg-rec}}.
 
 \begin{figure}
     \centering
@@ -1094,39 +1089,52 @@ The sample used for the demonstration was polycrystalline $\mathrm{SrTiO_3}$. Du
 
 % Claim 3: HE-BCDI + HEDM provides a useful test case for other multimodal techniques.
 % Warrant: shared challenges (alien density, switching modalities)
+% I think I'm going to skip this claim. I don't know that it is necessarily as well supported, and I can't think of a way to slip it in cleanly.
 
-\chapter{The future of x-ray strain microscopy} \label{ch:future}
-\section{Combined Laue/Bragg diffraction for multi-scale, multi-material strain microscopy} \label{ftr:laue}
-\todo{Section purpose: An experiment that hasn't been done yet but couldn't have even been proposed without the earlier three chapters of this thesis.}
+\chapter{Combined Laue/Bragg diffraction for multi-scale, multi-material strain microscopy} \label{ch:laue}
+%\todo{Section purpose: An experiment that hasn't been done yet but couldn't have even been proposed without the earlier three chapters of this thesis.}
 
-\subsection{Laue microdiffraction} \label{laue:laue}
-
-\subsection{Experimental specification} \label{laue:spec}
 % Limitations
 % Difficulties with sample prep have prevented the experiment from being carried out during my time. (see Appx. \ref{apx:embedded})
 
-BCDI requires an extremely narrow-band source so that the Ewald sphere slices properly sample reciprocal space. Laue takes the exact opposite approach. A polychromatic (``pink'') beam that turns the thin slice from \cref{fig:smalltomo} into a thick spherical shell. Many peaks get excited at once. Mapping their \textit{positions} to get information about average lattice spacing across the whole probe. Rastering that over a sample creates a strain map.
+% Claim 1: Laue can't image tiny embedded precipitates, BCDI can't image the bulk matrix. Since the post-upgrade 34-ID-E is the first beamline able to do both in sequence without moving the sample, it could enable first-of-its-kind observations of intermaterial dynamics.
+% Warrant: BCDI fov is upper-bounded by coherence volume, on the order of a micron. Laue resolution is lower-bounded by point focus size and motor resolution, on the order of 300 nm.\cite{liu_xray_2011}. Take a 100 nm precipitate in a 30 um chunk of matrix. The precipitate is about 1/3 of a pixel for the laue, and the matrix is 10-20x bigger than the bcdi fov.
+\begin{figure}
+    \centering
+    \setlength{\fboxrule}{1pt}
+    \setlength{\fboxsep}{0pt}
+    \fbox{\includegraphics[width=0.7\textwidth]{lauebcdi_figs/laue_shell.png}}
+    \caption[Ewald shell for Laue microdiffraction]{Possible scattering vectors from polychromatic illumination. The locus of $\Delta\mathbf{k}$ in this case is the entire region between the Ewald spheres corresponding to the minimum and maximum $\mathbf{k}_i$. As a result, many peaks become simultaneously accessible, particularly at large scattering angles.}
+    \label{fig:laue-shell}
+\end{figure}
+Unlike BCDI, which uses monochromatic illumination to sample thin slices of reciprocal space, Laue microdiffraction uses a polychromatic or ``pink'' beam, turning the Ewald sphere from \cref{fig:smalltomo} into the shell depicted in \cref{fig:laue-shell}. In this configuration, each illuminated crystal may produce dozens of peaks. Rather than extracting information from the intensity distribution around individual peaks, this technique examines the reciprocal lattice as a whole. The positions of reciprocal lattice points are tracked as the pink beam is rastered across a sample. Using \cref{eq:reciplat}, the direct lattice parameters can be calculated at each point in the raster, providing a strain map \cite{larson_three-dimensional_2002, ice_three-dimensional_2004, liu_xray_2011}.
+
+The resulting image's point-spread function is a combination of the beam footprint and the rastering motor precision, giving a typical spatial resolution of approximately 300~nm \cite{liu_xray_2011}, just below the typical field-of-view limit for BCDI. However, Laue microdiffraction's field of view is limited only by the range of a diffractometer's positioning system. This makes the pair a remarkably apt candidate for multimodal imaging, in which Laue microdiffraction scans a large area, then BCDI targets a few interesting pixels.\footnote{Like \textit{CSI}'s ``zoom and enhance'' button, except much cooler and also real.} This is the subject of my recently accepted APS beamtime proposal. 
+
+The proposed experiment is built around the capabilities of the Three-Dimensional Micro and Nano Diffraction (3DMN) beamline at APS 34-ID-E, designed specifically for both Laue microdiffraction and BCDI \cite{fornek_advanced_2019}. The sample to be examined consists of metallic nanocrystals embedded in a sapphire $\left(\mathrm{Al_2O_3}\right)$ matrix. This was chosen to highlight the unique capabilities of a multimodal experiment. The nanocrystals act as a source of strain for the sapphire and vice versa, though each is within the resolution and field-of-view constraints of only one of the two imaging modes. Thus, a description of their interaction that doesn't rely on both methods would be incomplete. Once established, the multimodal technique can be used to examine other multiscale phenomena, such as precipitates formed at grain boundaries in steel and other alloys \cite{kong_review_2018, cui_multiscale_2024}.
+
+For this preliminary commissioning experiment, Bragg peak rocking curves will be measured with energy scanning and reconstructed with variable wavelength BCDI methods \cite{cha_three_2016}. If time, sample orientation, and detector motion allow, we will attempt to capture multiple Bragg peaks from a single embedded crystal to perform multipeak BCDI reconstructions \cite{wilkin_experimental_2021, maddali_concurrent_2023, porter_adaptively_2026}. Such multipeak BCDI will enable us to produce an image of the full strain tensor of the embedded particle, a direct parallel of the strain imaging accomplished with microdiffraction in the parent matrix. A precision rotation stage (available from previous experiments) could be installed below the sample at 3DMN to facilitate alignment of multiple Bragg peaks with the BCDI detector.
 
 \begin{figure}
     \centering
     \includegraphics[width=0.8\textwidth]{lauebcdi_figs/LaueBCDI_figure.png}
-    \caption[Diagram of a combined Laue/BCDI experiment]{Diagram of a combined Laue/BCDI experiment using Pt embedded in sapphire $(\mathrm{Al_2O_3})$. In Laue mode, a polychromatic beam excites a large number of Bragg peaks. The positions of these peaks are compared to the known reciprocal lattice sites of both crystals in order to calculate both the strain and orientation of the illuminated section. In Bragg mode, a monochromatic beam excites a single Bragg peak, providing a high-resolution strain map of a single crystal through BCDI. Image produced by Dina Sheyfer}
+    \caption[Diagram of a combined Laue/BCDI experiment]{Diagram of a combined Laue/BCDI experiment using Pt embedded in sapphire $(\mathrm{Al_2O_3})$. In Laue mode, a polychromatic beam excites a large number of Bragg peaks. The positions of these peaks are compared to the known reciprocal lattice sites of both crystals in order to calculate both the strain and orientation of the illuminated section. In Bragg mode, a monochromatic beam excites a single Bragg peak, providing a high-resolution strain map of a single crystal through BCDI. Image produced by Dina Sheyfer, used with permission.}
     \label{fig:laue-combined}
 \end{figure}
 
-% Claim 1: Laue can't image tiny embedded precipitates, BCDI can't image the bulk matrix. Since the post-upgrade 34-ID-E is the first beamline able to do both in sequence without moving the sample, it could enable first-of-its-kind observations of intermaterial dynamics.
-% Warrant: BCDI fov is upper-bounded by coherence volume, on the order of a micron. Laue resolution is lower-bounded by point focus size and motor resolution, on the order of 300 nm.\cite{liu_xray_2011}. Take a 100 nm precipitate in a 30 um chunk of matrix. The precipitate is about 1/3 of a pixel for the laue, and the matrix is 10-20x bigger than the bcdi fov.
+In Laue mode, we will illuminate the sample with broadband x-rays to produce Laue diffraction, which we will measure on a large area detector mounted in a fixed position directly above the sample as shown in \cref{fig:laue-combined}. This will allow us to image bulk strain within the parent matrix with Laue microdiffraction. It will also allow us to find nanocrystals (by noting beam positions where sets of non-sapphire peaks appear) and calculate their orientation (by analyzing the peaks’ positions in reciprocal space) \cite{pateras_combining_2020, zhang_mapping_2023}. We will likely need to repeat this step on various regions of the sample to find a sparsely populated region to minimize the complexity and strain of the imaged region.
 
+Inserting the monochromator, we will then focus the beam onto a single nanocrystal. A smaller, movable detector will be located above and outboard of the sample, also shown in \cref{fig:laue-combined}. While the detector’s range of motion will be considerably smaller than that of a typical BCDI diffractometer arm, we nevertheless anticipate being able to access several Bragg peaks within the beam's 5--30 keV energy range. We will use the monochromator to adjust beam energy and scan through the Bragg condition. This method of energy scanning allows the sample to remain fixed in place, making alignment more straightforward than the more typical rocking curve approach \cite{cha_three_2016}. We will repeat this process with three or more noncolinear peaks. This will allow us to obtain a high-resolution (~2 nm) reconstruction of the strain within the nanocrystal.
+
+\chapter{Conclusion}\label{ftr:conclusion}
 % Claim 2: I am part of the reason this yet unrealized 3D strain microscopy technique can even be considered. (emphasize: necessary but not sufficient.)
 % Warrant: Alien removal takes care of the number one problem with polycrystalline samples; the cohere pipeline lets us bring multipeak BCDI to a new beamline without writing an entirely new software; Au/STO taught us that embedding is better than surface dewetting for interfacial strain; HE-BCDI/HEDM let us practice a multimodal experiment on a polycrystalline sample, even the Laue grain mapping from my MS thesis taught us how to use the removable monochromator at sector 34. It all paved the way for this experiment.
 
-\section{Other directions} \label{ftr:other}
-    \begin{itemize}
-        \item Multigrain/polycrystalline samples (cite Matt Wilkin)
-        \item Mutlipeak in situ (and near-situ) strain dynamics (nanoindenter, AFM, catalysis)
-    \end{itemize}
+Though I will not conduct the experiment described in \cref{ch:laue}, I have played a nontrivial part in making it possible. A robust multipeak reconstruction algorithm with built-in alien removal (\cref{ch:multipeak}) greatly reduces the difficulty of imaging polycrystalline samples. The apparatus-agnostic Cohere pipeline (\cref{ch:cohere}) facilitates bringing the experiment to a beamline that has never been used for BCDI. The undergraduate lab and associated \texttt{interactive-cdi} package (\cref{ch:245}) provide training for those who will come into the field after me. My time given to other projects (\cref{ch:other}) benefited all of these efforts while also supporting a wide network of scientists. Even in my Master's thesis, I helped to develop the technique which will be used for Laue-based orientation mapping of small grains \cite{porter_tipping_2023, porter_jacionelauepy_2023, zhang_mapping_2023}.
 
-\chapter{Conclusion}\label{ftr:conclusion}
+% I'm not sure how to conclude...
+
+
 
 % Start labeling chapters with letters and calling them appendices
 \begin{appendices}
