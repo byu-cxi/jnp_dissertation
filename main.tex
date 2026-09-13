@@ -161,7 +161,9 @@
     \end{figure}
     Only a few years after Abbe and Rayleigh characterized the diffraction limits of optical systems, R\"ontgen published a shadow-image of the bones in his wife's hand (\cref{fig:roentgen}), the first and perhaps still the most famous x-ray radiograph \cite{rontgen_new_1896}. The wavelength of this ``new kind of rays'' was on the same scale as the interatomic spacing in many solids---shorter than anything that had been observed before. The discovery earned R\"ontgen the inaugural 1901 Nobel prize in physics. Unfortunately, while \cref{eq:abbe} would imply that these short-wavelength rays could be used to produce unprecedented resolution, their weak interaction with matter made high-fidelity refractive lenses practically impossible to fabricate. Even though true imaging would have to wait nearly a century, other applications of x-rays would prove useful in characterizing microscopic structures much sooner.
     
-    In February of 1912, while discussing ``the behavior of light waves in a space lattice'' with his fellow student Paul Ewald, Max von Laue hit upon the notion that crystals might create similar diffractive phenomena if illuminated with a short enough wavelength \cite{lemmerich_max_2022}. By June, he had conducted the experiment and submitted the first x-ray diffraction patterns, one of which is shown in \cref{fig:vonlaue}, for publication. The results spread quickly through the European scientific community. William Lawrence Bragg, out for a stroll in October of the same year \cite{hunter_light_2004}, had an equally remarkable epiphany: that the diffraction pattern's structure must be related to the atomic lattice by the simple relation,
+    The rapid-fire series of events that created the field of x-ray crystallography is remarkable. In February of 1912, while discussing ``the behavior of light waves in a space lattice'' with his fellow student Paul Ewald, Max von Laue hit upon the notion that crystals might create similar diffractive phenomena if illuminated with a short enough wavelength \cite{lemmerich_max_2022}. By June, he had conducted the experiment and by August, the first x-ray diffraction patterns, one of which is shown in \cref{fig:vonlaue}, were published \cite{friedrich_interferenzerscheinungen_1913}.
+    
+    The results spread quickly through the European scientific community. William Lawrence Bragg, out for a stroll in October of the same year \cite{hunter_light_2004}, had an equally singular epiphany: that the diffraction pattern's structure must be related to the atomic lattice by the simple relation,
     \begin{equation} \label{eq:bragg}
         n\lambda = 2d\sin\theta,
     \end{equation}
@@ -170,10 +172,10 @@
     \begin{figure}
         \centering
         \includegraphics[width=0.8\textwidth]{diagrams/vonlaue_diffraction.png}
-        \caption[Zincblende x-ray diffraction pattern, 1912]{X-ray diffraction pattern formed by zincblende (ZnS), taken by Max von Laue in 1912. This image and those published alongside it were the first examples of x-ray diffraction by crystals, for which von Laue would win the 1914 Nobel prize.}
+        \caption[Zincblende x-ray diffraction pattern, 1912]{X-ray diffraction pattern formed by zincblende (ZnS), taken by Max von Laue in 1912. This image and those published alongside it were the first examples of x-ray diffraction by crystals, for which von Laue would win the 1914 Nobel prize. Source: \cite{friedrich_interferenzerscheinungen_1913}}
         \label{fig:vonlaue}
     \end{figure}
-    The work of Laue and Bragg (and their collaborators) founded an entirely new field: X-ray crystallography. Their methods have since been used to determine the crystal lattice structures of countless materials. To avoid tedious searching for Bragg peaks, crystals are often ground into powder so that every possible crystal orientation may be illuminated at once. This results in a diffraction ring at every $\theta$ for which \cref{eq:bragg} is satisfied. Crystal structure can be calculated from the distribution of these rings.
+    X-ray crystallography methods have since been used to determine the crystal lattice structures of countless materials. To avoid tedious searching for Bragg peaks, crystals are often ground into powder so that every possible crystal orientation may be illuminated at once. This results in a diffraction ring at every $\theta$ for which \cref{eq:bragg} is satisfied. Crystal structure can be calculated from the distribution of these rings.
     
 \subsection{Reciprocal geometry}\label{intro:xray-recip}    
     \begin{figure}
@@ -199,22 +201,7 @@
     \end{equation}
     where $h$, $k$, and $l$ are integers known as Miller indices. In other words, the Bragg condition is met when the Ewald sphere passes through a reciprocal lattice point.
 
-\subsection{Strain analysis}\label{intro:xray-strain}
-%% ~3 pages. NEW SECTION, placed between crystallography and CDI.
-%%
-%% WHY HERE: \cref{intro:crystallography} ends on von Laue and Patterson --
-%% "this formulation would eventually become the basis of x-ray
-%% diffraction-based strain microscopy" -- and \cref{intro:cdi} currently
-%% picks up with propagation and the phase problem. That jump skips the
-%% ~70 years in which diffraction actually became a microscopy. Filling it
-%% here does three jobs at once: it honors the historical thread the chapter
-%% has been following, it introduces the Laue and grain-mapping vocabulary
-%% that \cref{intro:alignment} depends on, and it lets CDI enter as the
-%% answer to a gap the reader can already see.
-%%
-%% CONTROLLING QUESTION for every technique below: what does it measure,
-%% over what volume, at what resolution, and what does it destroy?
-
+\subsection{Laue microdiffraction}\label{intro:xray-strain}
     While determining crystal structures for specific materials is important, the present work is focused on imaging lattice strain in specific crystals. It is clear from Bragg's law that variations in lattice size must have an effect on diffraction. A lattice of size $a$ and 5\% tensile strain will produce an arrangement of diffraction spots indistinguishable from a lattice of size $1.05a$. A measure of that strain can therefore be obtained by analyzing the deviation of peaks from their nominal positions. The first demonstration of this came in 1925 with the work of Lester and Aborn \cite{lester_behavior_1925} the technique of Laue microdiffraction for strain analysis developed rapidly thereafter \cite{clark_x-ray_1929, berg_laue_1934, clark_x_1935}.
     
     \begin{figure}[p]
@@ -225,29 +212,17 @@
         \caption[Ewald shell for Laue microdiffraction]{Possible scattering vectors from polychromatic illumination. The locus of $\Delta\mathbf{k}$ in this case is the entire region between the Ewald spheres corresponding to the minimum and maximum $\mathbf{k}_i$. As a result, many peaks become simultaneously accessible, particularly at large scattering angles.}
         \label{fig:laue-shell}
     \end{figure}
-    The technique, now known as Laue microdiffraction, was refined in several significant ways. First was the use of polychromatic illumination to expose more peaks \cite{beckwith_x-ray_1936}. Recall that powder diffraction addresses the sparsity of reciprocal space by providing a wide range of crystal orientations for a fixed wavelength. Laue microdiffraction does the opposite, providing a wide range of wavelengths for a fixed crystal orientation. This has the effect of widening the Ewald sphere as shown in \cref{fig:laue-shell} (compare with \cref{fig:scat_rcp}), and allows the Bragg condition to be satisfied at many points \cite{ploc_simulation_1983}. The second improvement was localization \cite{barrett_stress_1936, cosslett_x-ray_1960}. Combined with a raster scan, this allowed single measurements to be mapped into an image \cite{wang_electromigration-induced_1998, di_fonzo_non-destructive_2000}. Finally, the introduction of a nanowire as a differential aperture added depth resolution, enabling true three-dimensional structural microscopy \cite{larson_three-dimensional_2002, ice_three-dimensional_2004, liu_three-dimensional_2004, liu_nondestructive_2005, liu_xray_2011}. More recent developments include lattice curvature analysis to determine the density of geometrically necessary dislocations (formed during plastic deformation) \cite{larson_dislocation_2008} and monochromatic energy scanning to recover absolute lattice parameters \cite{larson_submicrometre-resolution_2013}.
+    The technique, now known as Laue microdiffraction, was refined in several significant ways. First was the use of polychromatic illumination to expose more peaks \cite{beckwith_x-ray_1936}. Recall that powder diffraction addresses the sparsity of reciprocal space by providing a wide range of crystal orientations for a fixed wavelength. Laue microdiffraction does the opposite, providing a wide range of wavelengths for a fixed crystal orientation. This has the effect of widening the Ewald sphere as shown in \cref{fig:laue-shell} (compare with \cref{fig:scat_rcp}), and allows the Bragg condition to be satisfied at many points \cite{ploc_simulation_1983}. In addition to facilitating strain measurements, the ability to locate many peaks simultaneously also makes it possible to calculate the orientation of the crystal \cite{greilinger_back-reflection_1935, cosslett_x-ray_1960, rosenthal_optimal_2003}. 
+    
+    The second improvement was localized illumination. While early experiments used a series of pinholes as a partially collimating window \cite{barrett_stress_1936, cosslett_x-ray_1960}, the spot size can be made much smaller with a focused x-ray beam. Combined with a raster scan, this allowed single measurements to be tiled similar to pixels in an image \cite{wang_electromigration-induced_1998, di_fonzo_non-destructive_2000}.
+    
+    Finally, the introduction of a nanowire as a differential aperture added depth resolution, enabling true three-dimensional structural microscopy \cite{larson_three-dimensional_2002, ice_three-dimensional_2004, liu_three-dimensional_2004, liu_nondestructive_2005, liu_xray_2011}. More recent developments include lattice curvature analysis to determine the density of geometrically necessary dislocations (formed during plastic deformation) \cite{larson_dislocation_2008} and monochromatic energy scanning to recover absolute lattice parameters \cite{larson_submicrometre-resolution_2013}.
     
     The penetration depth and three-dimensionality of Laue microdiffraction provide a strong advantage over electron microscopy for the purpose of strain imaging. However, with a maximum resolution on the order of a few hundred nanometers, the technique has only slightly better resolving power than optical microscopy. Similar methods such as high-energy diffraction microscopy (HEDM) \cite{bernier_far-field_2011} and diffraction contrast tomography (DCT) \cite{ludwig_x-ray_2008, ludwig_three-dimensional_2009} face a similar limitation; they capture orientations, grain-averaged strain, and even grain shape, but all with beam-limited and not wavelength-limited resolution.
 
     \subsection{The mesoscale gap}\label{intro:gap}
-    Somewhere between the scales of nanometers and micrometers, many quantum phenomena give way to continuous mechanics in what is sometimes called the mesoscale transition. This range of 10--100~nm contains some of the least understood phenomena in physics, and has been identified as a key research area in science generally, and materials science in particular \cite{laughlin_middle_2000, billinge_problem_2007, crabtree_quanta_2012, hemminger_challenges_2015, giessen_roadmap_2020}. In the imaging methods discussed thus far, there is a notable absence of any that can observe mesoscale strain dynamics in three dimensions. Optical microscopy lacks the required resolution and strain sensitivity. Transmission electron microscopy provides both, but lacks penetration and requires destructive sample preparation. Laue microdiffraction provides strain-sensitive, deeply three-dimensional, non-destructive imaging, but is currently unable to resolve at the mesoscale. However, x-ray diffraction has more to offer.
-    %% ~0.75 page + one figure. Short, and the payoff of the whole section.
-    %%  - Assemble the requirement list the preceding pages have earned:
-    %%    10--100 nm resolution, all six components of \cref{eq:straintensor},
-    %%    non-destructive, inside the crystal rather than at a surface, and
-    %%    fast enough that something can be watched happening. Nothing above
-    %%    does all five. Electron methods fail on (3) and (4); Laue and HEDM
-    %%    fail on (1).
-    %%  - Name the gap as the scale at which the interesting physics lives:
-    %%    a dislocation meeting a grain boundary is a mesoscale event, and it
-    %%    is invisible to both neighbors on this list.
-    %%  - \cite{giessen_roadmap_2020, billinge_problem_2007,
-    %%     crabtree_quanta_2012, hemminger_challenges_2015} for the
-    %%    community-level framing of that gap as a grand challenge.
-    %%  - CLOSING SENTENCE -> \cref{intro:cdi}: closing the gap means giving
-    %%    up the lens entirely, and recovering resolution from the
-    %%    diffraction pattern itself. That is coherent diffraction imaging.
-    %%
+    Somewhere between the scales of nanometers and micrometers, many quantum phenomena give way to continuous mechanics in what is sometimes called the mesoscale transition. This range of 10--100~nm contains some of the least understood phenomena in physics, and has been identified as a key research area in science generally, and materials science in particular \cite{laughlin_middle_2000, billinge_problem_2007, crabtree_quanta_2012, hemminger_challenges_2015, giessen_roadmap_2020}. In the imaging methods discussed thus far, there is a notable absence of any that can observe mesoscale strain dynamics in three dimensions. Optical microscopy lacks the required resolution and strain sensitivity. Transmission electron microscopy provides both, but lacks penetration and requires destructive sample preparation. Laue microdiffraction provides strain-sensitive, three-dimensional, non-destructive imaging, but is currently unable to resolve at the mesoscale. However, x-ray diffraction has more to offer.
+
     %% FIGURE (worth making; a committee will use it):
     %%   log-log resolution vs. accessible volume, with labeled regions for
     %%   TEM/STEM, EBSD, DCT, ff-HEDM, micro-Laue/3DXSM, ptychography and
@@ -377,69 +352,12 @@
         \label{fig:smalltomo}
     \end{figure}
     
-    Because the diffraction pattern produced in \cref{eq:godardfinal} is three-dimensional, it cannot be captured by a single two-dimensional image. As in other forms of tomography, an incremental rotation of the sample creates a stack of sampled planes in reciprocal space. Unlike standard tomography, however, this ``rocking curve'' need only span (at most) a few degrees. This is because all the information about $\rho(\mathbf{r})$ is convolved into each Bragg peak. Since these peaks are removed from the center of rotation in reciprocal space, a small rotation is enough to sweep across $\Psi(\mathbf{q})$, as shown in \cref{fig:smalltomo}. In fact, for measurements where $\mathbf{q}$ is sufficiently small, the sampled region may even be approximated as a parallelepiped, allowing its geometry to be corrected through an affine transformation \cite{maddali_general_2020}. Because two of the sampling axes are fixed by the detector and the third is determined by the range and step size of the rocking curve, BCDI reconstructions frequently have anisotropic resolution \cite{cherukara_anisotropic_2018}.
+    The diffraction pattern produced in \cref{eq:godardfinal} is three-dimensional and so cannot be captured by a single two-dimensional image. As in other forms of tomography, an incremental rotation of the sample creates a stack of sampled planes in reciprocal space. Unlike standard tomography, however, this ``rocking curve'' need only span (at most) a few degrees. This is because all the information about $\rho(\mathbf{r})$ is convolved into each Bragg peak. Since these peaks are removed from the center of rotation in reciprocal space, a small rotation is enough to sweep across $\Psi(\mathbf{q})$, as shown in \cref{fig:smalltomo}. In fact, for measurements where $\mathbf{q}$ is sufficiently small, the sampled region may even be approximated as a parallelepiped, allowing its geometry to be corrected through an affine transformation \cite{maddali_general_2020}. Because two of the sampling axes are fixed by the detector and the third is determined by the range and step size of the rocking curve, BCDI reconstructions frequently have anisotropic resolution \cite{cherukara_anisotropic_2018}.
     
 \subsection{Demonstrations}\label{intro:bcdi-demos}
-%% ~1.5 pages. NEW. Sits between the BCDI formalism above and
-%% \cref{intro:multipeak} below.
-%%
-%% WHY HERE: the preceding pages derive \cref{eq:godardfinal} and stop. The
-%% reader knows what BCDI computes but not what it has shown, and therefore
-%% has no reason yet to care that a single peak is insufficient. This
-%% subsection supplies the motive; \cref{intro:multipeak} then supplies the
-%% method. Keep it capability-focused -- no new formalism.
-
-    %% (a) From proof of principle to routine measurement, ~0.5 page.
-    %%  - First inversion of a Bragg CXDP \cite{robinson_reconstruction_2001,
-    %%    robinson_use_2001}; first 3D strained-crystal images
-    %%    \cite{williams_three-dimensional_2003,
-    %%     pfeifer_three-dimensional_2006, pfeifer_structural_2005}
-    The first demonstrations of BCDI were from Robinson et al. \cite{robinson_reconstruction_2001, robinson_use_2001}, who reconstructed Au and $\mathrm{Cu_3Au}$ nanocrystals in 2001. These initial experiments did not include a rocking curve, and were thus only able to produce two-dimensional images. The rocking curve was introduced by Williams et al. and provided the first three-dimensional reconstructions \cite{williams_three-dimensional_2003, pfeifer_structural_2005, pfeifer_three-dimensional_2006}. 
-    %%  - Partial coherence folded into phase retrieval, which relaxed the
-    %%    coherence-length constraint stated in \cref{eq:cohlong,eq:cohtrans}
-    %%    \cite{clark_high-resolution_2012, leake_longitudinal_2009,
-    %%     tripathi_influence_2011}
-    As the technique became more established over the subsequent two decades, new methods were folded into the phase retrieval process. Highly notable among these was partial coherence correction, which relaxed the constraints imposed by \cref{eq:cohlong,eq:cohtrans} \cite{leake_longitudinal_2009, clark_high-resolution_2012, tripathi_influence_2011}.
-    %%  - Anisotropic resolution as intrinsic to the geometry
-    %%    \cite{cherukara_anisotropic_2018}. Flag it here: it is one of the
-    %%    reasons combining peaks helps, and it recurs in
-    %%    \cref{intro:multipeak}.
+    The first demonstrations of BCDI were from Robinson et al. \cite{robinson_reconstruction_2001, robinson_use_2001}, who reconstructed Au and $\mathrm{Cu_3Au}$ nanocrystals in 2001. These initial experiments did not include a rocking curve, and were thus only able to produce two-dimensional images. The rocking curve was introduced by Williams et al. and provided the first three-dimensional reconstructions \cite{williams_three-dimensional_2003, pfeifer_structural_2005, pfeifer_three-dimensional_2006}. As the technique became more established over the subsequent two decades, new methods were folded into the phase retrieval process. Highly notable among these was partial coherence correction, which relaxed the constraints imposed by \cref{eq:cohlong,eq:cohtrans} \cite{leake_longitudinal_2009, clark_high-resolution_2012, tripathi_influence_2011}.
     
     The unique aptitude of BCDI for strain microscopy has been demonstrated through images of orientation-dependent surface strain \cite{harder_orientation_2007}, stacking faults \cite{favre-nicolin_analysis_2010}, dislocations \cite{ulvestad_topological_2015, clark_three-dimensional_2015, dupraz_3d_2017}, strain annealing \cite{hruszkewycz_strain_2018}, and twin boundaries \cite{carnis_twin_2021}. Because it is non-destructive, high-penetration, it has also proven effective for \textit{in situ} and \textit{in operando} experiments to observe strain under dynamic conditions. \cite{ulvestad_situ_2016, ulvestad_three-dimensional_2017, singer_nucleation_2018, cherukara_three-dimensional_2018, kawaguchi_gas-induced_2019, estandarte_bragg_2018, bachmann_coherent_2025}.
-    %% (b) Defects and dynamics, ~0.75 page. The scientific payoff.
-    %%  - Dislocation cores as phase vortices
-    %%    \cite{ulvestad_topological_2015, clark_three-dimensional_2015,
-    %%     dupraz_3d_2017}; dislocations in polycrystals under load
-    %%    \cite{cherukara_three-dimensional_2018}; stacking faults in
-    %%    nanowires \cite{favre-nicolin_analysis_2010}; strain annealing
-    %%    \cite{hruszkewycz_strain_2018}; twin boundaries
-    %%    \cite{carnis_twin_2021}
-    %%  - Faceting and orientation-dependent surface strain
-    %%    \cite{harder_imaging_2010, harder_orientation_2007}
-    %%  - In situ and operando \cite{ulvestad_situ_2016,
-    %%    ulvestad_three-dimensional_2017, singer_nucleation_2018,
-    %%    kawaguchi_gas-induced_2019, estandarte_bragg_2018,
-    %%    bachmann_coherent_2025}
-    %%  - THE OBSERVATION TO PLANT, because \cref{intro:challenges} harvests
-    %%    it: all of this dynamics is single-peak. Multipeak dynamics does
-    %%    not appear in this list, and the reason is measurement time rather
-    %%    than any limitation of the reconstruction.
-    
-    %% (c) What a single peak cannot do, ~0.25 page. Deliberately blunt;
-    %% this is the hinge into \cref{intro:multipeak}, which already opens by
-    %% stating that a single peak gives only $\mathbf{G\cdot u}$. Do not
-    %% duplicate that sentence -- give the *consequences* instead:
-    %%  - Cannot separate screw from edge character; cannot compare against a
-    %%    simulation that predicts a tensor; cannot get stress without the
-    %%    full elastic strain.
-    %%  - Quantitative-accuracy caveats \cite{carnis_towards_2019,
-    %%    ulvestad_accurate_2018, godard_use_2021}
-    %%  - The sample restriction, which is the harder limit: crystals must be
-    %%    roughly 100 nm to 1 um and crystallographically isolated. Most
-    %%    technologically important materials do not form such crystals, so
-    %%    BCDI has largely been confined to model systems.
-    %%    \cite{hofmann_nanoscale_2020} puts this well and is worth quoting;
-    %%    \cref{intro:demonstrations} then shows the FIB-based escape from it.
 
 \section{Multipeak BCDI}\label{intro:multipeak}
     Performing phase retrieval on a single Bragg diffraction pattern results in a 3D image of $\psi$, whose point-wise amplitude is proportional to the crystal's electron density $\rho$ and whose phase is the point-wise dot product of the crystal's lattice displacement field $\mathbf{u}$ with the scattering vector $\mathbf{G}$. Thus, while a single peak is sufficient to reconstruct a crystal's density, the full vector displacement field (and by extension, the strain tensor given in \cref{eq:straintensor}) can only be recovered by combining information from a set of Bragg peaks whose collective $\mathbf{G}$ vectors span three dimensions. Multipeak reconstruction techniques fall broadly into three frameworks: parallel \cite{hofmann_3d_2017, newton_concurrent_2020, wilkin_experimental_2021}, serial \cite{gao_bragg_2021, porter_adaptively_2026}, and unified \cite{maddali_concurrent_2023, meziere_atomic_2024}.
@@ -480,302 +398,65 @@
     
     Unified multipeak methods (\cref{fig:cpr-unified}) are those that circumvent the traditional iterative phase retrieval loop entirely, instead using non-convex optimization techniques to directly fit $\rho$ and $\mathbf{u}$ to the entire corpus of collected data. These methods provide valuable interdisciplinary insights from fields such as data science \cite{maddali_concurrent_2023} and molecular dynamics \cite{meziere_atomic_2024}. Unfortunately, published examples are orders of magnitude more computationally expensive than any parallel or serial methods and have yet to be widely adopted.
     
+    It is worth noting that a major determinant of computational cost for any coupled reconstruction method is not related to the coupling framework at all. It instead lies in the decision of how and when to interpolate between each peak's unique sampling geometry and a shared set of reconstruction axes \cite{maddali_general_2020, maddali_detector_2020}. The first option is to resample the reconstructing object any time it needs to be projected onto a particular peak. This maintains the original data exactly as it was measured, but immensely raises the computational cost of reconstruction, and can be a source of compounding error if done too often. The other option is to resample the measurements onto a common grid at the beginning of the routine. This is far more efficient, but raises questions about fidelity to the original data. As for the interpolation itself, $n$-dimensional affine image transformation is by far the most efficient method and should be used whenever the geometry permits that approximation (see \cref{intro:bcdi-theory}). 
+    
 \subsection{Demonstrations of full-tensor strain imaging}\label{intro:mp-demos}
-%% ~3 pages. NEW. Follows \cref{intro:multipeak}, which has already given
-%% the parallel/serial/unified taxonomy and \cref{fig:cpr-compare}.
-%%
-%% DO NOT RESTATE THE TAXONOMY. That work is done. This subsection asks a
-%% different question: given that these algorithms exist, what has actually
-%% been measured with them, by whom, and what stopped each attempt? Organize
-%% by research program rather than by algorithm class -- that is what keeps
-%% it from reading as a second pass over the same material.
+    Some of the most sustained work in multipeak BCDI to date has come from Felix Hofmann and his collaborators. Hofmann et al. showed reconstructions of the complete lattice strain tensor in focused ion beam (FIB) milled Au nanocrystals from six non-coplanar reflections \cite{hofmann_3d_2017}. A reconstruction of an undamaged crystal was verified against a finite-element model, and found to be remarkably accurate. In addition, every use of FIB was found to distort the lattice, including doses typical of FIB \textit{imaging} rather than milling, previously assumed to be negligible. The same experiment also yielded a solution to one of multipeak BCDI's most vexing challenges. Locating three or more non-coplanar reflections from one particular crystal had been a time-consuming search which placed a practical ceiling on how much multipeak data anyone could collect. Hofmann et al. inverted the order of operations \cite{hofmann_micro-beam_2017}: rather than hunting for reflections directly, they first determined the crystal's lattice orientation using micro-beam Laue diffraction (\cref{intro:xray-strain}), then computed the diffractometer settings for each desired reflection.
 
-    %% --- Hofmann and co-workers, ~1.25 pages -----------------------------
-    %% A three-paper arc; present it as one program with a direction.
-    prose here
-    %% (i) \cite{hofmann_3d_2017}: full lattice strain tensor resolved in
-    %%     FIB-milled Au nanocrystals from multiple {111}-type reflections.
-    %%     The result worth stating in numbers: every use of FIB distorts the
-    %%     lattice, and even doses typical of FIB *imaging* (~4e4 ions/um^2),
-    %%     previously assumed negligible, leave a measurable strain field. At
-    %%     milling fluences an extended dislocation network forms, with
-    %%     stresses beyond the bulk tensile strength of gold. Damage read as
-    %%     vacancy-dominated, with free surfaces controlling what is retained.
-    %%     Two things this buys the chapter at once: multipeak BCDI yields
-    %%     physically meaningful tensors, AND sample preparation writes strain
-    %%     into the sample -- which is why \cref{intro:microscopy} flagged
-    %%     thinning damage, and why \cref{other:austo} cares about substrate
-    %%     interaction.
-    prose here
-    %% (ii) \cite{hofmann_micro-beam_2017}: measure the crystal's orientation
-    %%     once with a polychromatic microbeam (the method built up in
-    %%     \cref{intro:laue}), then compute and drive straight to every
-    %%     wanted reflection. Six reflections measured; because more than the
-    %%     minimum three were available, the redundancy was used to assess the
-    %%     reliability of the retrieved phases. Say explicitly that this is
-    %%     the ancestor of the redundancy argument in \cref{ch:multipeak} --
-    %%     the idea is old, the use it is put to is not.
+    In another work, Hofmann et al. contributed an important computational technique for calculating the strain around dislocations. The obvious route from a set of measured phases to \cref{eq:straintensor} is to combine them into a displacement field, unwrap it, and differentiate. This works only where $\mathbf{u(r)}$ is continuous. A dislocation, however, displaces the lattice on one side of its slip plane by an entire lattice spacing relative to the other. Differentiating across the resulting branch cut manufactures enormous strains where none exist. The proposed method avoids the problem by differentiating the displacement field several times with different constant offsets. Each offset places the branch cut (and its resulting strain artifact) in a different location. A composite image can then be made which removes the spurious strain entirely.
+
+    The first experimental demonstration of coupled phase retrieval for multipeak BCDI was published by Wilkin et al. \cite{wilkin_experimental_2021}. Coupled algorithms had been proposed by this point \cite{newton_concurrent_2020, gao_bragg_2021}, but had been applied only to synthetic data, where the ground truth is known and signal quality is often unrealistically high. The algorithm used by Wilkin et al. is parallel in the sense of \cref{fig:cpr-parallel}: a genetic algorithm maintains a population of candidate reconstructions, and the peaks are coupled when candidates are combined to produce the next generation. Measured against independent, uncoupled reconstruction of the same de-wetted gold nanocrystals, coupling improved accuracy by 5\% and consistency by 53\%.
+
+    \begin{table}[htbp]
+        \centering
+        \begin{tabularx}{\linewidth}{lllX}
+            \toprule
+            First author & Framework & Sample & Notes \\
+            \midrule
+            Newton \cite{newton_three-dimensional_2010} & Uncoupled & ZnO & First experimental demonstration of multipeak BCDI \\
+            Hofmann \cite{hofmann_3d_2017} & Uncoupled & Au & Peak locations computed from polychromatic Laue diffraction \\
+            Newton \cite{newton_concurrent_2020} & Parallel & Ag* & First coupled phase retrieval algorithm \\
+            Hofmann \cite{hofmann_nanoscale_2020} & Uncoupled & W & Calculated continuous strain field around dislocations \\
+            Gao \cite{gao_bragg_2021} & Serial & Ag* & Coupled reconstruction included one dataset that could not be phased individually \\
+            Wilkin \cite{wilkin_experimental_2021} & Parallel & Au & Applied genetic algorithm to \cite{newton_concurrent_2020} \\
+            Maddali \cite{maddali_concurrent_2023} & Unified & SiC & Implemented principles from generalized nonconvex optimization \\
+            Meziere \cite{meziere_atomic_2024} & Unified & Au* & Alternated between phase retrieval (similar to \cite{maddali_concurrent_2023}) and molecular dynamics modeling to determine individual atomic positions \\
+            Porter \cite{porter_adaptively_2026} & Serial & Au & Leveraged multipeak redundancy to remove spurious artifacts \\
+            \bottomrule
+        \end{tabularx}
+        \caption[Comparison of multipeak BCDI reconstruction methods]{A survey of published multipeak BCDI reconstruction methods. Samples marked with * are simulation-only.}
+        \label{tab:mp-compare}
+    \end{table}
     
-    prose here
-    %% (iii) \cite{hofmann_nanoscale_2020}: two separable contributions.
-    %%     EXPERIMENTAL -- FIB-machine a micron-sized BCDI sample containing a
-    %%     *preselected* defect out of a macroscopic crystal, with a
-    %%     damage-mitigation protocol; demonstrated in tungsten. This directly
-    %%     answers the sample restriction raised in \cref{intro:revealed}: it
-    %%     replaces "materials that happen to form microcrystals, with luck
-    %%     placing a defect inside" with targeted extraction.
-    %%     COMPUTATIONAL -- a displacement-gradient formulation. Motivate it
-    %%     properly, since it is subtle and genuinely useful: a dislocation
-    %%     makes $\mathbf{u(r)}$ discontinuous by one lattice spacing, so
-    %%     unwrapping and then differentiating (the obvious route to
-    %%     \cref{eq:straintensor}) manufactures enormous false strains across
-    %%     the cut. Working in gradients respects lattice periodicity
-    %%     implicitly and never unwraps at all.
-
-    %% --- Wilkin and co-workers, ~1 page ----------------------------------
-    %% The closest methodological relative of \cref{ch:multipeak}, so be
-    %% precise and be fair.
-    prose here
-    %% (i) \cite{wilkin_experimental_2021}: coupled formulations existed
-    %%     \cite{newton_concurrent_2020, maddali_phase_2019} but had been run
-    %%     only on synthetic data. This is the first coupled multi-peak
-    %%     algorithm applied to experimental data -- give the claim its due.
-    %%     Mechanism: a genetic algorithm over a population of candidate
-    %%     reconstructions, coupled across peaks in the breeding step;
-    %%     parallel in the sense of \cref{fig:cpr-parallel}.
-    %%     Numbers: +5% accuracy, +53% consistency against uncoupled
-    %%     independent reconstruction. Note the asymmetry -- coupling buys far
-    %%     more self-consistency than raw accuracy -- and offer a reading of
-    %%     what that means.
+    These and other notable demonstrations are listed in \cref{tab:mp-compare}.
     
-    prose here
-    %% (ii) \cite{wilkin_computational_2022}: the next constraint after
-    %%     multiple peaks is multiple grains, since neighbors share a boundary
-    %%     and their displacement fields are therefore not independent.
-    %%     Machinery: correct the displacement ramp, reorient into a shared
-    %%     frame, locate the twin boundary by correlating object gradients
-    %%     normal to the interface, then enforce support exclusion and
-    %%     displacement continuity across it. ~13.5% accuracy improvement;
-    %%     ~90% success rate on displacement fields around dislocations.
-    %%     THE HONEST LIMIT: twins are tractable because the boundary is
-    %%     planar and the misorientation is known in advance. Arbitrary grain
-    %%     boundaries are not solved. This assessment is yours from
-    %%     \cite{porter_tipping_2023}; restate it and stand behind it.
-    %%     Also note the cost -- a population-based search is expensive, and
-    %%     that expense is exactly the pressure that motivates the serial
-    %%     approach described in \cref{intro:multipeak}.
-
-    generate table
-    %% --- Reading the comparison, ~0.75 page ------------------------------
-    %% TABLE: method \& reference | taxonomy | coupling frequency |
-    %%   synthetic or experimental | material | # peaks | reported figure of
-    %%   merit | relative cost.
-    %% Rows: \cite{newton_three-dimensional_2010, hofmann_3d_2017,
-    %%   hofmann_nanoscale_2020, newton_concurrent_2020,
-    %%   wilkin_experimental_2021, wilkin_computational_2022, gao_bragg_2021,
-    %%   maddali_concurrent_2023, meziere_atomic_2024, porter_adaptively_2026}
-    prose here
-    %% CAVEAT PARAGRAPH -- do not skip, it is the most useful thing here:
-    %% these figures of merit are not mutually comparable. Different samples,
-    %% different peak counts, different baselines, no shared benchmark
-    %% dataset, and in most cases no released data. Naming that absence is a
-    %% real observation about the state of the field, and it sets up the
-    %% error-metric discussion in \cref{intro:challenges}.
-    
-    prose here
-    %% ALSO WORTH A PARAGRAPH -- geometry and resampling, which is underrated
-    %% and not always reported: every coupled method needs some way of accounting for the unique sampling axes along which each peak is measured.
-    %% the shear-correcting and interpolation choices
-    %% involved are a genuine error source
-    %% \cite{maddali_phase_2019, maddali_general_2020, li_general_2020,
-    %%  maddali_detector_2020, maddali_high-energy_2020}.
-
 \subsection{Finding and orienting the crystal}\label{intro:alignment}
-%% ~2 pages. NEW. The last piece before the reader meets the obstacles.
-%%
-%% CONTROLLING CLAIM, and the reason this deserves its own subsection: the
-%% binding constraint on multipeak BCDI has never been phase retrieval. It is
-%% knowing which crystal you are looking at and where its reflections are.
-%% Every algorithm in \cref{intro:multipeak} assumes a dataset that is
-%% remarkably hard to collect.
-    prose here
-    %% (a) Why alignment is the bottleneck, ~0.75 page.
-    %%  - Do the arithmetic explicitly. For a crystal of unknown orientation,
-    %%    locating one reflection is a search over two detector angles and
-    %%    three sample angles; \cref{intro:multipeak} needs three or more
-    %%    non-coplanar reflections, each requiring a reorientation, and each
-    %%    reorientation risks losing the crystal entirely.
-    %%  - Consequences that propagate everywhere: hours of beamtime per
-    %%    dataset, which is why the dynamics in \cref{intro:revealed} are all
-    %%    single-peak; drift between peaks, which enters the strain tensor as
-    %%    registration error; and a hard practical cap on how many crystals
-    %%    can be measured per sample.
-    %%  - Partial fixes: automated tracking and realignment
-    %%    \cite{beitra_confocal_2010}
-    %%  - The failure mode that motivates everything below: these work for one
-    %%    isolated crystal of known material.
+    For a crystal whose orientation is not known in advance, locating even a single reflection means searching a four-dimensional space: one angle to position the detector,\footnote{While the diffractometer itself is positioned with two angles, prior knowledge of the deflection angle from \cref{eq:bragg} removes one degree of freedom from the actual search space. The remaining degree of freedom is the azimuthal angle about the beam axis.} and three to orient the sample \cite{lohmeier_angle_1993}. The Bragg peak itself occupies a vanishingly small fraction of that space. Multipeak BCDI requires at least three non-coplanar reflections, and each one demands alignment between the beam and the crystal, both of which span a few micrometers at the very most. Every reorientation is therefore an opportunity to lose the sample. The consequences reach well beyond inconvenience. A multipeak dataset takes hours to collect, which is why every dynamic study listed in \cref{intro:bcdi-demos} used a single peak; the obstacle was measurement time rather than reconstruction. Automated tracking and realignment reduce the burden \cite{beitra_confocal_2010}, but do not remove it entirely.
 
-    prose here
-    %% (b) Laue-guided alignment, ~1 page. \cite{zhang_mapping_2023}
-    %%  - Lineage in one sentence: \cite{hofmann_micro-beam_2017} established
-    %%    orientation-first alignment (\cref{intro:demonstrations}); this work
-    %%    makes it work on samples that are neither isolated nor homogeneous.
-    %%  - NOTE ON VOICE: you are second author. Write from inside -- "in work
-    %%    to which I contributed" -- rather than describing it at arm's
-    %%    length, and let \cref{intro:challenges} and \cref{ch:multipeak}
-    %%    carry what was specifically yours. \cite{porter_jacionelauepy_2023}
-    %%    and \cite{schnebly_development_2023} for the software.
-    %%  - Enabling hardware: the movable monochromator commissioned at
-    %%    34-ID-C, which lets one endstation switch between polychromatic
-    %%    (Laue, for orientation) and monochromatic (BCDI, for imaging)
-    %%    without moving the sample. Say why that matters -- it collapses the
-    %%    two-instrument workflow of \cite{hofmann_micro-beam_2017} into one.
-    %%  - The hard part, and the actual contribution: heterogeneity. When the
-    %%    substrate is a different material from the crystals, and when
-    %%    several grains of the same lattice are illuminated at once, the Laue
-    %%    pattern is a superposition and naive indexing fails. The workflow
-    %%    separates substrate from sample reflections and indexes densely
-    %%    distributed grains.
-    %%  - Validation: Laue-derived texture maps compared against EBSD on the
-    %%    same patch of Au nanocrystals -- which closes the loop with the
-    %%    electron methods introduced in \cref{intro:microscopy}.
-    %%  - WHAT IT ENABLES, and this is the sentence the whole subsection is
-    %%    for: densely populated samples become measurable. Carry that
-    %%    directly into \cref{intro:challenges}.
+    Hofmann et al. had already established that predetermining the crystal's orientation with Laue diffraction greatly accelerated the locating of peaks \cite{hofmann_micro-beam_2017}. I contributed to work which extended that idea with a raster scan to produce an orientation map \cite{pateras_combining_2020, zhang_mapping_2023, porter_jacionelauepy_2023}. The method requires a movable monochromator, which allows a single endstation to switch between polychromatic illumination for Laue orientation mapping and monochromatic illumination for BCDI without moving the sample. This collapses what would otherwise be a two-instrument workflow into one, and eliminates the transfer step at which alignment is most easily lost. The workflow developed in that work separates substrate reflections from sample reflections and indexes grains even when they are densely distributed, using a combination of background suppression, peak detection, and constrained indexing. It was validated by comparing Laue-derived orientation maps against electron backscatter diffraction measurements of the same patch of gold nanocrystals.
     
-    prose here
-    %% (c) Complementary locators, ~0.25 page. Keep very short.
-    %%  - HEDM and DCT recast as locating tools rather than competing imagers
-    %%    \cite{bernier_far-field_2011, ludwig_x-ray_2008,
-    %%     pateras_combining_2020, pateras_taxonomic_2023}, which is the role
-    %%    promised back in \cref{intro:hedm}.
-    %%  - High-energy BCDI as the route into thicker and embedded samples
-    %%    \cite{maddali_high-energy_2020} -> \cref{other:hebcdi}.
+    Laue microdiffraction is not the only way to find a crystal. Other techniques such as HEDM \cite{bernier_far-field_2011} and DCT \cite{ludwig_x-ray_2008} produce similar maps at a resolution far too coarse for mesoscale imaging but entirely adequate for deciding where to point a coherent beam, and combining the two modalities has been explored directly \cite{pateras_combining_2020, pateras_taxonomic_2023}. For crystals embedded within thicker material, high-energy BCDI offers a route that neither Laue alignment nor conventional BCDI can provide \cite{maddali_high-energy_2020}; a collaboration on that approach is described in \cref{other:hebcdi}.
+
 \section{Open challenges}\label{intro:open}
-%% ~3 pages. NEW SECTION, immediately before \cref{intro:outline}.
-%%
-%% ROLE: this is the load-bearing section of the whole chapter. Everything
-%% before it is capability; this is what still does not work, and every
-%% subsection must end pointing at a later chapter (or at
-%% \cref{ch:conclusion} if the problem is genuinely still open). Written
-%% well, \cref{intro:outline} becomes a formality rather than an argument.
-prose here
-%% OPENING PARAGRAPH -- the bridge from the MS thesis, compact:
-%%  An earlier assessment of these obstacles \cite{porter_tipping_2023}
-%%  named five: the instability of any scheme for inducing and holding a
-%%  dislocation long enough to image it repeatedly; the absence of a
-%%  multi-grain reconstruction method valid for arbitrary grain boundaries;
-%%  the lack of any stopping criterion for iterative phase retrieval; the
-%%  unexamined cost of resampling peaks onto a common grid; and the absence
-%%  of an entry path into the field for new students. Three are addressed in
-%%  this dissertation, one remains open, and one -- the problem that turned
-%%  out to matter most -- was not on the list at all.
-%%  DO NOT re-describe the CCO algorithm itself here. It is the serial method
-%%  already presented in \cref{intro:multipeak}; cite
-%%  \cite{porter_tipping_2023} there alongside \cite{porter_adaptively_2026}
-%%  and let this section be about what was left undone.
 
     \subsection{Parasitic scattering in crowded samples}\label{intro:open-aliens}
-    prose here
-    %% ~0.75 page. -> \cref{ch:multipeak}
-    %%  - Mechanism: the experimenter controls where the beam points, not what
-    %%    it passes through on the way. Any crystal upstream or downstream
-    %%    that happens to satisfy \cref{eq:braggk} at a nearby orientation
-    %%    casts its own reflection onto the detector.
-    %%  - WHY IT IS NEWLY URGENT, and this is the argument worth making
-    %%    carefully because it is the one that was not on the 2023 list:
-    %%    isolated crystals were the norm precisely because alignment was
-    %%    hard. Once orientation mapping (\cref{intro:alignment}) made dense
-    %%    samples tractable, parasitic reflections became the limiting factor.
-    %%    The problem is a consequence of the previous solution, not a
-    %%    coincidence -- and that is a far better motivation for
-    %%    \cref{ch:multipeak} than "stray peaks are inconvenient."
-    %%  - Prior art on removing spurious signal \cite{pelzer_removal_2021}
-    %%  - The redundancy argument, one sentence, details deferred: with more
-    %%    peaks than the three that \cref{intro:multipeak} requires, corrupted
-    %%    regions can be both detected and *replaced* with projected values
-    %%    rather than merely masked \cite{porter_adaptively_2026}.
+    When imaging densely populated samples, it is virtually impossible to illuminate only a single crystal. Any crystal upstream or downstream of the target that happens to satisfy \cref{eq:braggk} at a nearby orientation will cast its own reflection onto the detector, superimposed on the intended measurement. These parasitic reflections---``aliens,'' in the working vocabulary of the field---corrupt the diffraction pattern in a way that iterative phase retrieval has no means of recognizing, since the algorithm has no reason to believe that any part of the measured intensity belongs to something other than the object.
 
-    \subsection{Convergence and error metrics}\label{intro:open-metrics}
-    prose here
-    %% ~0.75 page.
-    %%  - \cref{intro:phaseretrieval} lists algorithms but no stopping rule,
-    %%    and that omission is real rather than an oversight of the exposition:
-    %%    HIO/ER has no algorithmic stopping criterion, so the field runs on
-    %%    fixed recipes and lengthens them when they fail.
-    %%  - Chi-square discriminates poorly between true and false solutions in
-    %%    noise; free log-likelihood as a principled alternative
-    %%    \cite{favre-nicolin_free_2020}. PRTF measures resolution, not
-    %%    convergence.
-    %%  - Cross-peak consistency as an independent check available only to
-    %%    multipeak methods, and used differently by
-    %%    \cite{hofmann_micro-beam_2017} (phase reliability),
-    %%    \cite{wilkin_experimental_2021} (the 53% figure), and
-    %%    \cite{porter_adaptively_2026}.
-    %%  - Tie back to the caveat paragraph in \cref{intro:demonstrations}: no
-    %%    shared benchmark, therefore no honest method comparison. State it as
-    %%    an open problem for the field.
-    %%  - \todo{EHD: confirm whether the expected histogram deviation metric
-    %%    proposed in \cite{porter_tipping_2023} ships in \cref{ch:multipeak}
-    %%    or \cref{ch:cohere}, or remains unpublished. If delivered, it
-    %%    belongs here with a forward reference; if not, move it to
-    %%    \cref{ch:conclusion} and say plainly that it is unfinished.}
+    The problem has become more pressing for a specific and slightly ironic reason. Isolated crystals have long been a favorite target of BCDI in part because a sparse sample is far easier to align. Once orientation mapping made densely populated samples tractable (\cref{intro:alignment}), the sample density that alignment had previously suppressed became the limiting factor. The difficulty, in other words, is a direct consequence of the previous solution rather than a coincidence. Methods exist for removing spurious signal from BCDI data \cite{pelzer_removal_2021}, but masking discards information along with the corruption.\footnote{I would love to coin the phrase ``throwing out the fringes with the alien,'' but I doubt it would catch on.} Multipeak measurements offer something better: a corrupted region can be both detected and replaced with a value projected from the remaining peaks, rather than simply excised. That is the subject of \cref{ch:multipeak} \cite{porter_adaptively_2026}.
 
     \subsection{Software, reproducibility, and throughput} \label{intro:open-software}
-    prose here
-    %% ~0.75 page. -> \cref{ch:cohere}
-    %%  - The landscape is a set of single-group codes with incompatible data
-    %%    models \cite{newton_bonsu_2012, favre-nicolin_pynx_2020,
-    %%     maddali_siddharth-maddaliphaser_2020,
-    %%     maddali_siddharth-maddalimrbcdi_2022,
-    %%     frosik_advancedphotonsourcecohere_2024}
-    %%  - Consequences worth naming: results are hard to reproduce across
-    %%    groups; new methods are hard to compare (see \cref{intro:metrics});
-    %%    and every new student re-implements the same preprocessing before
-    %%    doing anything original.
-    %%  - Acceleration, streaming, near-real-time analysis
-    %%    \cite{babu_deep_2023, chan_rapid_2021}
-    %%  - Machine-learned phase retrieval and denoising
-    %%    \cite{cherukara_ai-enabled_2020, harder_deep_2021,
-    %%     yao_autophasenn_2022, kandel_efficient_2021, hoidn_physics_2023,
-    %%     chu_using_2024, masto_patching-based_2024, yue_physics-inspired_2025}
-    %%    and defect classification straight from diffraction
-    %%    \cite{lim_convolutional_2021, judge_defect_2023,
-    %%     yildiz_automated_2024, wu_three-dimensional_2021}
-    %%  - FAIR ASSESSMENT, and worth stating rather than hedging: these
-    %%    methods are fast and, so far, demonstrated overwhelmingly on single
-    %%    peaks and simulated data. Multipeak reconstruction remains an
-    %%    iterative-algorithm problem, which is why \cref{ch:cohere} is about
-    %%    infrastructure rather than about learning.
+    BCDI analysis software has developed as a collection of codes written within individual research groups, each with its own data model, file conventions, and assumptions about beamline geometry \cite{newton_bonsu_2012, favre-nicolin_pynx_2020, maddali_siddharth-maddaliphaser_2020, maddali_siddharth-maddalimrbcdi_2022, frosik_advancedphotonsourcecohere_2024}. This is not an uncommon way for a young field to grow, but it has consequences worth acknowledging. Results are difficult to reproduce across groups, since reproducing a result may mean reimplementing an entire preprocessing pipeline that was never fully described. New methods are difficult to compare for the same reason, and every student entering the field spends their first months rebuilding the same data-loading and geometry-correction machinery before they can attempt anything original.
+
+    There is active work on throughput, including GPU acceleration, streaming analysis, and near-real-time reconstruction at the beamline \cite{babu_deep_2023, chan_rapid_2021}, as well as a substantial and growing body of machine-learning approaches to phase retrieval \cite{cherukara_ai-enabled_2020, harder_deep_2021, yao_autophasenn_2022, kandel_efficient_2021, hoidn_physics_2023, chu_using_2024, masto_patching-based_2024, yue_physics-inspired_2025} and to classifying defects directly from diffraction patterns \cite{lim_convolutional_2021, judge_defect_2023, yildiz_automated_2024, wu_three-dimensional_2021}. Some of these methods are truly remarkable for their speed and accuracy. It is worth stating plainly, however, that they have so far been demonstrated overwhelmingly on simulated, single-peak data.
 
     \subsection{Fourth-generation sources}\label{intro:open-sources}
-    prose here
-    %% ~0.5 page.
-    %%  - APS-U and its peers \cite{fornek_advanced_2019,
-    %%    eriksson_diffraction-limited_2014, apsu_website_2022}
-    %%  - The double edge: orders of magnitude more coherent flux shortens
-    %%    exposures, which finally makes the multipeak dynamics missing from
-    %%    \cref{intro:revealed} plausible, while producing data faster than
-    %%    current pipelines can reconstruct it. Cheap algorithms and robust
-    %%    software stop being conveniences.
-    %%  - One sentence on the cost: higher flux worsens radiation pressure and
-    %%    beam-induced sample motion -- the concern raised in
-    %%    \cite{porter_tipping_2023} and studied in \cref{other:austo}.
+    The Advanced Photon Source and its peers are in the midst of upgrades that will increase the available coherent flux by roughly two orders of magnitude \cite{fornek_advanced_2019, eriksson_diffraction-limited_2014, apsu_website_2022}. For BCDI, this cuts both ways. Shorter exposures make multipeak dynamics---conspicuously missing from \cref{intro:mp-demos}---plausible for the first time, since the barrier there was measurement time rather than any limitation of the reconstruction. At the same time, data will arrive faster than current pipelines can reconstruct it, which turns cheap algorithms and robust software from conveniences into requirements. Another consequence is that more flux means more radiation pressure and more beam-induced sample motion, a concern that I considered in previous work \cite{porter_tipping_2023} and investigate directly in \cref{other:austo}.
 
-    \subsection{Training the people who will do this}\label{intro:open-training}
-    prose here
-    %% ~0.5 page. -> \cref{ch:245}
-    %%  - Argue it as a field-level bottleneck rather than a courtesy:
-    %%    coherent imaging has essentially no undergraduate on-ramp, so the
-    %%    pool of people who can run these experiments is set by who happens
-    %%    to join the right research group.
-    %%  - Connect it to the subsection above, which is what earns it a place
-    %%    in a physics introduction: the upgrades deliver far more beamtime
-    %%    without delivering more people trained to use it.
-    %%  - \cite{porter_coherent_2025, porter_jacioneinteractive-cdi_2023}
+    \subsection{Training new scientists}\label{intro:open-training}
+    The last obstacle is not a technical one. Coherent imaging has essentially no undergraduate on-ramp. Because traditional microscopy is generally as good or better than CDI for optical wavelengths, the latter appears in no standard curriculum, and lives only at a handful of facilities worldwide. The practical consequence is that the population of people who can run these experiments is determined almost entirely by who happens to join the right research group, which is a poor way to staff a field. This becomes a genuine bottleneck when read alongside the preceding section: the source upgrades will deliver a great deal more beamtime without delivering anyone new who is trained to use it. \Cref{ch:245} describes a curriculum developed for BYU's advanced undergraduate laboratory that lets students conduct genuine coherent diffraction imaging experiments with tabletop optics \cite{porter_coherent_2025}, together with software written to make the mechanics of phase retrieval visible to a newcomer \cite{porter_jacioneinteractive-cdi_2023}.
 
 \section{Outline}\label{intro:outline}
-    This thesis describes my contributions to X-ray crystallography, with an emphasis on multipeak BCDI. This work has enabled the application of strain microscopy to samples that were once considered too difficult to attempt. \Cref{ch:intro} has introduced the key history, principles, motivations, and open challenges underlying the work described in later chapters. \Cref{ch:multipeak,ch:cohere,ch:245} inclusive are reproductions of journal articles that describe my primary scientific accomplishments as a Ph.D. candidate. These have been re-typeset to allow for a single consistent bibliography. \Cref{ch:other} describes significant contributions to and from projects for which I was not a principal investigator. \Cref{ch:conclusion} concludes this dissertation and describes a promising experiment planned for the months after my departure. This document also includes several appendices which may prove useful for the students who will carry this project forward after me.
+    This thesis describes my contributions to X-ray crystallography, with an emphasis on multipeak BCDI. This work has enabled the application of strain microscopy to samples that were once considered too difficult to attempt. \Cref{ch:intro} has introduced the key history, principles, motivations, and open challenges underlying the work described in later chapters. \Cref{ch:multipeak,ch:cohere,ch:245} inclusive are reproductions of journal articles that describe my primary scientific accomplishments as a Ph.D. candidate. These have been re-typeset to provide a consistent bibliography and formatting. \Cref{ch:other} describes significant contributions to and from projects for which I was not a principal investigator. \Cref{ch:conclusion} concludes this dissertation by describing what my work has helped to enable: a promising experiment planned for the months after my departure. The document also includes several appendices which may prove useful for the students who will carry this project forward after me.
     
 \chapter{Adaptively coupled phase retrieval in multipeak Bragg coherent diffraction imaging} \label{ch:multipeak}
 \chaptermark{Adaptively coupled phase retrieval in multipeak BCDI}
